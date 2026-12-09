@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import ROOT
 import textwrap
+import math
 
 """
 plots_helperFunctions.py
@@ -664,6 +665,271 @@ def vecs_to_tgraph(f, xname, yname, name):
     g.SetName(name)
     keep(g)
     return g
+
+
+# =====================================================================
+# Two relativistic Breit-Wigners (port of Roo2BW) + Bernstein-in-q background
+# Drop this block into plots_helperFunctions.py (it uses ROOT and keep()
+# from that file). If you already added breakup_q / bernstein_formula,
+# replace them with the versions below.
+# =====================================================================
+
+M_KS, M_PIP = 0.497611, 0.13957   # GeV (K_S, pi+)
+
+# C++ core: same math as Roo2BW::evaluate, breakupMomentum, barrierFactor.
+# Declared once into cling so TF1 formula strings can call it.
+_KSTAR2BW_CPP = r"""
+#ifndef KSTAR2BW_DECLARED
+#define KSTAR2BW_DECLARED
+#include <cmath>
+#include <complex>
+namespace kstar2bw {
+
+inline double breakupMomentum(double m0, double m1, double m2) {
+  double l = m0*m0*m0*m0 + m1*m1*m1*m1 + m2*m2*m2*m2
+           - 2.0*m0*m0*m1*m1 - 2.0*m0*m0*m2*m2 - 2.0*m1*m1*m2*m2;
+  return std::sqrt(std::fabs(l)) / (2.0*m0);
+}
+
+// Blatt-Weisskopf, R = 1 fm (0.1973 GeV^-1), same as Roo2BW
+inline double barrierFactor(double q, int L) {
+  double z = q*q / (0.1973*0.1973);
+  switch (L) {
+    case 0: return 1.0;
+    case 1: return std::sqrt(2.0*z / (z + 1.0));
+    case 2: return std::sqrt(13.0*z*z / ((z - 3.0)*(z - 3.0) + 9.0*z));
+  }
+  return 1.0;
+}
+
+// which: 0 = total, 1 = BW1 term, 2 = BW2 term, 3 = interference term
+inline double twoBW(double x,
+                    double m1, double w1, int L1,
+                    double m2, double w2, int L2,
+                    double scale, double phi, double rInt,
+                    double mA, double mB, int which) {
+  if (x <= 0.0) return 0.0;
+  double q01 = std::fabs(breakupMomentum(m1, mA, mB));
+  double q02 = std::fabs(breakupMomentum(m2, mA, mB));
+  double q   = std::fabs(breakupMomentum(x,  mA, mB));
+
+  double F01 = barrierFactor(q01, L1), F1 = barrierFactor(q, L1);
+  double F02 = barrierFactor(q02, L2), F2 = barrierFactor(q, L2);
+
+  // mass-dependent widths (no double-counting of barrier factor)
+  double g1 = w1*(m1/x)*(q/q01)*(F1*F1)/(F01*F01);
+  double g2 = w2*(m2/x)*(q/q02)*(F2*F2)/(F02*F02);
+
+  std::complex<double> bw1 = std::sqrt(x*g1/M_PI) / std::complex<double>(m1*m1 - x*x, -m1*g1);
+  std::complex<double> bw2 = std::sqrt(x*g2/M_PI) / std::complex<double>(m2*m2 - x*x, -m2*g2);
+
+  double t1 = std::norm(std::sqrt(1.0 - scale) * F1 * bw1);
+  double t2 = std::norm(std::sqrt(scale) * std::polar(1.0, phi) * F2 * bw2);
+  double t3 = 2.0*std::sqrt(t1)*std::sqrt(t2)*rInt*std::cos(std::arg(bw1) - std::arg(bw2) - phi);
+
+  switch (which) {
+    case 1: return t1;
+    case 2: return t2;
+    case 3: return t3;
+  }
+  return t1 + t2 + t3;
+}
+
+} // namespace kstar2bw
+#endif
+"""
+ROOT.gInterpreter.Declare(_KSTAR2BW_CPP)
+
+# fit configuration per TF1 name, so components/integrals rebuild the
+# exact same shape that was fitted (spins, daughter masses, Bernstein range)
+_KSTAR2BW_CFG = {}
+
+
+def breakup_q(m, mA=M_KS, mB=M_PIP):
+    """Two-body breakup momentum (Kallen), same as RooBernsteinQ / Roo2BW."""
+    lam = (m*m - (mA + mB)**2) * (m*m - (mA - mB)**2)
+    return abs(lam)**0.5 / (2.0 * m)
+
+
+def bernstein_formula(xmin, xmax, degree, par_offset=0, use_q=True,
+                      mA=M_KS, mB=M_PIP):
+    """Bernstein in linear mass; if use_q, multiplied by two-body phase space q(m)/m
+    so the background turns on at the K_S pi+ threshold."""
+    if use_q:
+        mth = mA + mB
+        if xmin < mth:
+            raise ValueError(f"xmin={xmin} is below threshold {mth:.4f}")
+        q  = f"sqrt(fabs((x*x - {mth**2}) * (x*x - {(mA - mB)**2}))) / (2*x)"
+        t  = f"(x - {mth}) / ({xmax} - {mth})"
+        ps = f"(({q}) / x)"
+    else:
+        t  = f"(x - {xmin}) / ({xmax} - {xmin})"
+        ps = "1"
+    poly = " + ".join(
+        f"[{par_offset + i}] * {math.comb(degree, i)} * pow({t}, {i}) * pow(1 - ({t}), {degree - i})"
+        for i in range(degree + 1)
+    )
+    return f"{ps} * ({poly})"
+
+
+def _twoBW_formula(which, spin1, spin2, mA, mB):
+    """TF1 string for the 2BW signal (params [0..7]); which: 0 total, 1 BW1, 2 BW2, 3 interference."""
+    return (f"[0]*kstar2bw::twoBW(x, [1], [2], {int(spin1)}, [3], [4], {int(spin2)}, "
+            f"[5], [6], [7], {mA}, {mB}, {int(which)})")
+
+
+def make_two_breitwigners_plus_bernstein(name, xmin, xmax, bern_degree=3,
+                                         amp=None,
+                                         mass1=None, width1=None, spin1=1,
+                                         mass2=None, width2=None, spin2=2,
+                                         scale=None, phi=None, rInt=None,
+                                         coeffs=None, use_q=True,
+                                         mA=M_KS, mB=M_PIP,
+                                         hist=None, fix_interference=False):
+    """
+    Two relativistic Breit-Wigners with mass-dependent widths and
+    Blatt-Weisskopf barrier factors (Roo2BW) + Bernstein background in q.
+
+    Parameter layout:
+        [0]  amp          overall signal scale
+        [1]  bw1_mass     K*(892)
+        [2]  bw1_width
+        [3]  bw2_mass     K*(1430)
+        [4]  bw2_width
+        [5]  bw2_frac     'scale' in Roo2BW: BW2 fraction, BW1 gets (1 - frac)
+        [6]  phi          relative phase
+        [7]  rInt         interference strength (0 = incoherent sum)
+        [8 .. 8+bern_degree]  Bernstein coefficients
+
+    Spins and daughter masses are fixed at build time (not fit parameters).
+    spin2=2 -> K2*(1430); use spin2=0 for K0*(1430) (then width2 ~ 0.27).
+    If hist is given, amp and Bernstein starting values are guessed from it.
+    """
+    formula = _twoBW_formula(0, spin1, spin2, mA, mB) + " + " + \
+              bernstein_formula(xmin, xmax, bern_degree, par_offset=8,
+                                use_q=use_q, mA=mA, mB=mB)
+    f = ROOT.TF1(name, formula, xmin, xmax)
+
+    m1 = mass1  if mass1  is not None else 0.89167
+    w1 = width1 if width1 is not None else 0.0514
+    m2 = mass2  if mass2  is not None else 1.4273
+    w2 = width2 if width2 is not None else 0.100
+    fr = scale  if scale  is not None else 0.2
+    ph = phi    if phi    is not None else 0.0
+    ri = rInt   if rInt   is not None else (0.0 if fix_interference else 0.5)
+
+    # --- starting amplitude: from histogram peak at m1 if available
+    if amp is None:
+        amp = 1000.0
+        if hist is not None:
+            unit = ROOT.kstar2bw.twoBW(m1, m1, w1, int(spin1), m2, w2, int(spin2),
+                                       fr, ph, ri, mA, mB, 0)
+            peak = hist.GetBinContent(hist.FindBin(m1))
+            if unit > 0 and peak > 0:
+                amp = 0.7 * peak / unit   # ~70% of the peak bin is signal
+
+    pars = [("amp", amp), ("bw1_mass", m1), ("bw1_width", w1),
+            ("bw2_mass", m2), ("bw2_width", w2), ("bw2_frac", fr),
+            ("phi", ph), ("rInt", ri)]
+    for i, (pname, val) in enumerate(pars):
+        f.SetParName(i, pname)
+        f.SetParameter(i, val)
+
+    f.SetParLimits(1, m1 - 0.05, m1 + 0.05)
+    f.SetParLimits(2, 0.01, 0.20)
+    f.SetParLimits(3, m2 - 0.10, m2 + 0.10)
+    f.SetParLimits(4, 0.02, 0.50)
+    f.SetParLimits(5, 0.0, 1.0)
+    f.SetParLimits(6, -math.pi, math.pi)
+    f.SetParLimits(7, 0.0, 1.0)
+    if fix_interference:
+        f.FixParameter(6, 0.0)
+        f.FixParameter(7, 0.0)
+
+    # --- Bernstein coefficients
+    if coeffs is None:
+        c0 = 1.0
+        if hist is not None and hist.GetNbinsX() > 0:
+            ib1, ib2 = hist.FindBin(xmin), hist.FindBin(xmax)
+            c0 = max(0.3 * hist.Integral(ib1, ib2) / max(ib2 - ib1 + 1, 1), 1e-3)
+        coeffs = [c0] * (bern_degree + 1)
+    for i, val in enumerate(coeffs):
+        f.SetParName(8 + i, f"bern_c{i}")
+        f.SetParameter(8 + i, val)
+
+    _KSTAR2BW_CFG[name] = dict(xmin=xmin, xmax=xmax, bern_degree=bern_degree,
+                               spin1=spin1, spin2=spin2, use_q=use_q, mA=mA, mB=mB)
+    keep(f)
+    return f
+
+
+def _component_tf1(f, which, name, xmin=None, xmax=None):
+    """Build one drawable component of a make_two_breitwigners_plus_bernstein TF1.
+    which: 1 BW1, 2 BW2, 3 interference, 'bern' background."""
+    cfg = _KSTAR2BW_CFG[f.GetName()]
+    lo = cfg["xmin"] if xmin is None else xmin
+    hi = cfg["xmax"] if xmax is None else xmax
+    if which == "bern":
+        # Bernstein mapping always uses the FIT range, even if drawn/integrated elsewhere
+        g = ROOT.TF1(name, bernstein_formula(cfg["xmin"], cfg["xmax"], cfg["bern_degree"],
+                                             use_q=cfg["use_q"], mA=cfg["mA"], mB=cfg["mB"]),
+                     lo, hi)
+        for i in range(cfg["bern_degree"] + 1):
+            g.SetParameter(i, f.GetParameter(8 + i))
+    else:
+        g = ROOT.TF1(name, _twoBW_formula(which, cfg["spin1"], cfg["spin2"],
+                                          cfg["mA"], cfg["mB"]), lo, hi)
+        for i in range(8):
+            g.SetParameter(i, f.GetParameter(i))
+    keep(g)
+    return g
+
+
+# for drawing the individual functions for the overall K* fit function
+def make_component_funcs_kstar_2bw(f):
+    """Returns (f_bw1, f_bw2, f_interference, f_bern). Interference can be negative."""
+    n = f.GetName()
+    return (_component_tf1(f, 1,      f"{n}_bw1"),
+            _component_tf1(f, 2,      f"{n}_bw2"),
+            _component_tf1(f, 3,      f"{n}_int"),
+            _component_tf1(f, "bern", f"{n}_bern"))
+
+
+# ------------------------------------------------------------
+# Figures of merit for BW1, BW2, interference and Bernstein
+# xmin/xmax here = integration window (can differ from the fit range)
+# ------------------------------------------------------------
+
+def fit_integral_bw1(f, xmin, xmax, bin_width=1.0):
+    return _component_tf1(f, 1, f"f_bw1_{f.GetName()}", xmin, xmax).Integral(xmin, xmax, 1e-6) / bin_width
+
+def fit_integral_bw2(f, xmin, xmax, bin_width=1.0):
+    return _component_tf1(f, 2, f"f_bw2_{f.GetName()}", xmin, xmax).Integral(xmin, xmax, 1e-6) / bin_width
+
+def fit_integral_interference(f, xmin, xmax, bin_width=1.0):
+    return _component_tf1(f, 3, f"f_int_{f.GetName()}", xmin, xmax).Integral(xmin, xmax, 1e-6) / bin_width
+
+def fit_integral_bernstein_q(f, xmin, xmax, bin_width=1.0):
+    return _component_tf1(f, "bern", f"f_bern_{f.GetName()}", xmin, xmax).Integral(xmin, xmax, 1e-6) / bin_width
+
+
+def compute_figureOfMerit_kstar_2bw(f, xmin, xmax, bin_width=1.0):
+    """
+    Signal = BW1 + BW2 + interference, Background = Bernstein.
+    Returns S1, S2, S_int, S, B, S/B, significance, purity.
+    """
+    S1   = fit_integral_bw1(f, xmin, xmax, bin_width)
+    S2   = fit_integral_bw2(f, xmin, xmax, bin_width)
+    Sint = fit_integral_interference(f, xmin, xmax, bin_width)
+    S    = S1 + S2 + Sint
+    B    = fit_integral_bernstein_q(f, xmin, xmax, bin_width)
+
+    SB           = S / B if B > 0 else 0.0
+    significance = S / (S + B)**0.5 if (S + B) > 0 else 0.0
+    purity       = S / (S + B) if (S + B) > 0 else 0.0
+
+    return S1, S2, Sint, S, B, SB, significance, purity
+
 
 
 # ------------------------------------------------------------
