@@ -2,7 +2,9 @@
 
 if ($#argv < 4) then
     echo "Usage: runHADD <minrun> <maxrun> <directory> <basename>"
-    echo "Example: runHADD 40856 42559 <directrory containing trees>/ tree_pipkslamb__B4_M16_M18"
+    echo "Example (Spring 2018): runHADD 40856 42559 <directrory containing trees>/ tree_pipkslamb__B4_M16_M18"
+    echo "Example (Fall   2018): runHADD 50685 51768 <directrory containing trees>/ tree_pipkslamb__B4_M16_M18"
+    echo "Example (Spring 2020): runHADD 71350 73266 <directrory containing trees>/ tree_pipkslamb__B4_M16_M18"
     exit 1
 endif
 
@@ -12,4 +14,4 @@ set DIR    = $3
 set BASE   = $4
 
 cd /work/halld/home/dbarton/gluex/scripts
-python3 /work/halld/home/dbarton/gluex/scripts/hadd_rcdb_mc.py $MINRUN $MAXRUN $DIR $BASE >& $DIR/runHADD_OUT.txt
+python3 /work/halld/home/dbarton/gluex/scripts/hadd_rcdb.py $MINRUN $MAXRUN $DIR $BASE >& $DIR/runHADD_OUT.txt

@@ -1,0 +1,8 @@
+hadd Target file: tree_pipkslamb__B4_M16_M18_gen_amp_V2_sum_PARA_135_40856_40856.root
+hadd compression setting for all output: 101
+hadd Source file 1: tree_pipkslamb__B4_M16_M18_gen_amp_V2_FSflat_040856_1215.root
+hadd Target path: tree_pipkslamb__B4_M16_M18_gen_amp_V2_sum_PARA_135_40856_40856.root:/
+hadd Target file: tree_pipkslamb__B4_M16_M18_gen_amp_V2_sum_40856_40856.root
+hadd compression setting for all output: 101
+hadd Source file 1: tree_pipkslamb__B4_M16_M18_gen_amp_V2_sum_PARA_135_40856_40856.root
+hadd Target path: tree_pipkslamb__B4_M16_M18_gen_amp_V2_sum_40856_40856.root:/

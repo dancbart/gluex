@@ -19,59 +19,53 @@ baseDir = "/work/halld/home/dbarton/gluex/scripts"
 #====================================================================================
 
 # -------------- Spring 2018 RECONSTRUCTED ---------------
-# workflow = "MC_pipkslamb_2018-01_phaseSpace_4Billion_FLATTEN"
+# workflow = "MC_pipkslamb_2018-01_phaseSpace_100M_FLATTEN"
 # template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
-# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS08192026/root/trees/"
-# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS08192026/root/trees/flatten/"
+# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/trees/"
+# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/trees/flatten/"
 # fileBaseName = "tree_pipkslamb__B4_M16_M18_gen_amp_V2"
-# # fileList = glob.glob(dataDir + f"{fileBaseName}_04????_???.root")
-# fileList = glob.glob(dataDir + f"{fileBaseName}_040856_????.root")
+# fileList = glob.glob(dataDir + f"{fileBaseName}_04????_*.root")
 
 
-# # -------------- Spring 2018 THROWN ---------------
-workflow = "MC_pipkslamb_2018-01_phaseSpace_4Billion_FLATTEN_THROWN"
-template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
-dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS08192026/root/thrown/"
-baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS08192026/root/thrown/flatten/"
-fileBaseName = "tree_thrown_gen_amp_V2"
-# fileList = glob.glob(dataDir + f"{fileBaseName}_04????_???.root")
-fileList = glob.glob(dataDir + f"{fileBaseName}_040856_????.root")
-
-# # # -------------- Fall 2018 RECONSTRUCTED ---------------
-# workflow = "MC_pipkslamb_2018-08_phaseSpace_2point6Billion_FLATTEN"
+# -------------- Spring 2018 THROWN ---------------
+# workflow = "MC_pipkslamb_2018-01_phaseSpace_100M_FLATTEN_THROWN"
 # template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
-# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS08192026/root/trees/"
-# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS08192026/root/trees/flatten/"
-# fileBaseName = "tree_pipkslamb__B4_M16_M18_gen_amp_V2"
-# # fileList = glob.glob(dataDir + f"{fileBaseName}_05????_???.root")
-# fileList = glob.glob(dataDir + f"{fileBaseName}_050697_????.root")
-
-# # -------------- Fall 2018 THROWN ---------------
-# workflow = "MC_pipkslamb_2018-08_phaseSpace_2point6Billion_FLATTEN_THROWN"
-# template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
-# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS08192026/root/thrown/"
-# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS08192026/root/thrown/flatten/"
+# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/"
+# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/"
 # fileBaseName = "tree_thrown_gen_amp_V2"
-# # fileList = glob.glob(dataDir + f"{fileBaseName}_05????_???.root")
-# fileList = glob.glob(dataDir + f"{fileBaseName}_050697_????.root")
+# fileList = glob.glob(dataDir + f"{fileBaseName}_04????_*.root")
 
-# # -------------- Spring 2020 RECONSTRUCTED ---------------
-# workflow = "MC_pipkslamb_2020-01_phaseSpace_8Billion_FLATTEN"
+# -------------- Fall 2018 RECONSTRUCTED ---------------
+# workflow = "MC_pipkslamb_2018-08_phaseSpace_75M_FLATTEN"
 # template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
-# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS08192026/root/trees/"
-# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS08192026/root/trees/flatten/"
+# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/trees/"
+# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/trees/flatten/"
 # fileBaseName = "tree_pipkslamb__B4_M16_M18_gen_amp_V2"
-# # fileList = glob.glob(dataDir + f"{fileBaseName}_07????_???.root")
-# fileList = glob.glob(dataDir + f"{fileBaseName}_07135?_???.root")
+# fileList = glob.glob(dataDir + f"{fileBaseName}_05????_*.root")
+
+# -------------- Fall 2018 THROWN ---------------
+# workflow = "MC_pipkslamb_2018-08_phaseSpace_75M_FLATTEN_THROWN"
+# template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
+# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/"
+# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/"
+# fileBaseName = "tree_thrown_gen_amp_V2"
+# fileList = glob.glob(dataDir + f"{fileBaseName}_05????_*.root")
+
+# -------------- Spring 2020 RECONSTRUCTED ---------------
+# workflow = "MC_pipkslamb_2020-01_phaseSpace_200M_FLATTEN"
+# template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
+# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/trees/"
+# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/trees/flatten/"
+# fileBaseName = "tree_pipkslamb__B4_M16_M18_gen_amp_V2"
+# fileList = glob.glob(dataDir + f"{fileBaseName}_07????_*.root")
 
 # -------------- Spring 2020 THROWN ---------------
-# workflow = "MC_pipkslamb_2020-01_phaseSpace_8Billion_FLATTEN_THROWN"
-# template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
-# dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS08192026/root/thrown/"
-# baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS08192026/root/thrown/flatten/"
-# fileBaseName = "tree_thrown_gen_amp_V2"
-# # fileList = glob.glob(dataDir + f"{fileBaseName}_07????_???.root")
-# fileList = glob.glob(dataDir + f"{fileBaseName}_07135?_???.root")
+workflow = "MC_pipkslamb_2020-01_phaseSpace_200M_FLATTEN_THROWN"
+template = baseDir + "/runFSFlattenSWIF2_TEMPLATE.sh"
+dataDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/"
+baseOutputDir = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/"
+fileBaseName = "tree_thrown_gen_amp_V2"
+fileList = glob.glob(dataDir + f"{fileBaseName}_07????_*.root")
 
 
 #====================================================================================

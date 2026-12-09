@@ -14,7 +14,8 @@ cd $DIR
 
 # Stage 1: hadd in chunks of 500
 i=0
-ls ${BASE}_*.root | split -l $CHUNKSIZE - chunk_filelist_
+# ls ${BASE}_*.root | split -l $CHUNKSIZE - chunk_filelist_
+find $DIR -maxdepth 1 -name "${BASE}_*.root" | split -l $CHUNKSIZE - chunk_filelist_
 
 for filelist in chunk_filelist_*; do
     hadd ${BASE}_chunk$(printf "%04d" $i).root $(cat $filelist) >& /dev/null
