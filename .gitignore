@@ -1,8 +1,11 @@
 scripts/hadd_rcdb.py
-KShortPipLambda/__pycache__/
+KShortPipLambda/libraries/__pycache__/
 archive/
 scripts/archive/
-calibrations/OUTPUT/
+calibrations/OUTPUT*
+KShortPipLambda/fitSourceFiles/
+KShortPipLambda/sdme/config_TEMP/
+KShortPipLambda/sdme/config_archive/
 KShortPipLambda/PWA/outputTrees/
 KShortPipLambda/PWA/fits/
 KShortPipLambda/archive/
@@ -42,7 +45,6 @@ KShortPipLambda/sdme/config/outPLOT*.txt
 *.so
 *.pcm
 *.png
-*.pdf
 .nfs*
 *.so.5
 *.root
