@@ -11,10 +11,19 @@ allPlots = "plots/sdme_plots_bkg_minus3DSB.pdf"
 # -----------------------------
 # Files / globals
 # -----------------------------
-t_bin = "#bf{-t = (0.3 - 0.5) GeV^{2}}" # t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
+t_bin = "#bf{-t = (0.1 - 0.3) GeV^{2}}" # t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
+
+
+# testing bern bkg fit parameters for specific t-bins now (11/30/26)
+FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkgBernstein_t0103_20261130_1355_TEST/KsPipLamb_ALL.root"
+# FND = ""
+# FND = ""
+# FND = ""
+# FND = ""
+# FND = ""
 
 # FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkg_0103_20260927_211600/KsPipLamb_ALL.root"
-FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkg_0305_20260927_211600/KsPipLamb_ALL.root"
+# FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkg_0305_20260927_211600/KsPipLamb_ALL.root"
 # FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkg_0507_20260927_211600/KsPipLamb_ALL.root"
 # FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkg_0710_20260927_211600/KsPipLamb_ALL.root"
 # FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkg_1015_20260927_211600/KsPipLamb_ALL.root"
@@ -941,11 +950,11 @@ def MKpi_plots(hist, pdf_path):
 
     # Draw largest first so smaller layers appear on top
     h_total.Draw("hist E")
-    h_acc_MC.Draw("hist E same")
+    # h_acc_MC.Draw("hist E same")
     h_data.Draw("pE same")
-    h_bkg_total.Draw("hist E same")
+    # h_bkg_total.Draw("hist E same")
     h_bern_only.Draw("hist E same")
-    h_3Dsidebands.Draw("hist E same")
+    # h_3Dsidebands.Draw("hist E same")
 
     draw_bottom_info_pad(
         pad_info,

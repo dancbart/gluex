@@ -5,10 +5,10 @@ set -e
 SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
 BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/scratch"
 WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
-PDF="$WORKDIR/plots/sdme_plots.pdf"
+PDF="$WORKDIR/plots/sdme_plots_bkg_minus3DSB.pdf"
 
 apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
-  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; pip3 install wurlitzer; python3 plots_sdme.py; sync; sleep 0.1"
+  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; pip3 install wurlitzer; python3 plots_sdme_bkg_minus3DSB.py; sync; sleep 0.1"
 
 # # Open the PDF on the host, fully detached
 # ( command -v xdg-open >/dev/null && nohup xdg-open "$PDF" >/dev/null 2>&1 ) \

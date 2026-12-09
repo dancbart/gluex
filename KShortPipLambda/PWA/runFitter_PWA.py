@@ -4,49 +4,49 @@ import os
 from subprocess import call
 from datetime import datetime
 
-workflow      = "FIT_pipkslamb_TwoPs_PWA"
-timestamp     = datetime.today().strftime("%Y%m%d_%H%M%S")  # e.g. 20260601_143022
+timestamp  = datetime.today().strftime("%Y%m%d_%H%M%S")
 
-baseDir       = "/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/"
-outputDir     = os.path.join(baseDir, "fits", "%s_%s" % (workflow, timestamp))
-configFile    = "/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/config/fit_PWA.cfg"
-num_fits      = 5
+baseDir    = "/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/"
+configDir  = "/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/config/"
+configFiles = sorted([f for f in os.listdir(configDir) if f.endswith(".cfg")])
 
+num_fits      = 30
 account       = "halld"
 partition     = "production"
 disk_space    = 6
-mem_requested = 1
-time_limit    = 5
-NCORES        = "1" # change to 4 (or higher?) if script uses multi-threading.
+mem_requested = 40
+time_limit    = 8
+NCORES        = "1"
 
-# Create farm_out subdirectory for this run
-os.makedirs(outputDir, exist_ok=True)
-farmoutDir = "/farm_out/dbarton/%s_%s" % (workflow, timestamp)
-# farmoutDir = os.path.join(outputDir, "%s_%s" % (workflow, timestamp))
-os.makedirs(farmoutDir, exist_ok=True)
+for configFile in configFiles:
 
-for fitNumber in range(1, num_fits + 1):
+    cfgName    = os.path.splitext(configFile)[0]
+    workflow   = "%s_%s" % (cfgName, timestamp)
+    configPath = os.path.join(configDir, configFile)
+    outputDir  = os.path.join(baseDir, "fits", workflow)
+    farmoutDir = "/farm_out/dbarton/%s" % workflow
 
-    # --- Write a per-fit wrapper bash script ---
-    jobName    = "%s_%s_fit%04d" % (workflow, timestamp, fitNumber)
-    scriptPath = os.path.join(outputDir, "run_fit_%04d.sh" % fitNumber)
-    logFile    = os.path.join(farmoutDir, "fit%04d_stdout.out" % fitNumber)
-    errFile    = os.path.join(farmoutDir, "fit%04d_stderr.err" % fitNumber)
+    os.makedirs(outputDir,  exist_ok=True)
+    os.makedirs(farmoutDir, exist_ok=True)
+
+    jobName    = "%s_allfits" % workflow
+    scriptPath = os.path.join(outputDir, "run_all_fits.sh")
+    logFile    = os.path.join(farmoutDir, "allfits_stdout.out")
+    errFile    = os.path.join(farmoutDir, "allfits_stderr.err")
 
     with open(scriptPath, "w") as f:
         f.write("#!/bin/bash\n\n")
-        f.write("echo \"=== Fit %d of %d ===\"\n" % (fitNumber, num_fits))
+        f.write("echo \"=== Running %d fits ===\"\n" % num_fits)
         f.write('echo "Start time: $(date +\'%Y-%m-%d %H:%M:%S\')"\n')
         f.write("echo \"\"\n\n")
         f.write("cd %s\n\n" % outputDir)
-        f.write("fit -r %d -c %s\n\n" % (fitNumber, configFile))
+        f.write("fit -r %d -c %s\n\n" % (num_fits, configPath))
         f.write("echo \"\"\n")
         f.write('echo "End time:   $(date +\'%Y-%m-%d %H:%M:%S\')"\n')
-        f.write("echo \"=== Fit %d complete ===\"\n" % fitNumber)
+        f.write("echo \"=== All fits complete ===\"\n")
 
     os.chmod(scriptPath, 0o755)
 
-    # --- Submit one job per fit, all under the same workflow ---
     cmd  = "swif2 add-job -workflow %s -account %s -partition %s" % (workflow, account, partition)
     cmd += " -name %s"      % jobName
     cmd += " -constraint el9"
@@ -61,11 +61,9 @@ for fitNumber in range(1, num_fits + 1):
     print("Submitting: %s -> %s" % (jobName, scriptPath))
     call(cmd, shell=True, stdout=None)
 
-print("\nDone. Submitted %d jobs under workflow: %s" % (num_fits, workflow))
-print("Output directory: %s" % outputDir)
-print("Logs:             /farm_out/dbarton/log_%s_fit*.log" % workflow)
+    print("\nDone. Submitted %d jobs under workflow: %s" % (num_fits, workflow))
+    print("Output directory: %s" % outputDir)
 
-# --- Start the workflow ---
-run_cmd = "swif2 run %s" % workflow
-print("\nStarting workflow: %s" % workflow)
-call(run_cmd, shell=True, stdout=None)
+    run_cmd = "swif2 run %s" % workflow
+    print("Starting workflow: %s\n" % workflow)
+    call(run_cmd, shell=True, stdout=None)

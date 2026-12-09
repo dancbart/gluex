@@ -11,11 +11,13 @@ allPlots = "plots/sdme_plots_minus3DSB.pdf"
 # -----------------------------
 # Files / globals
 # -----------------------------
-t_bin = "#bf{-t = (0.5 - 0.7) GeV^{2}}" # t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
+t_bin = "#bf{-t = (0.1 - 0.3) GeV^{2}}" # t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
+# t_bin = "#bf{-t = (0.1 - 1.0) GeV^{2}}, #theta_{K*}^{prod} (0.75 - 1.00)" # t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
+
 
 # FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_0103_20261020_121824/KsPipLamb_ALL.root"
 # FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_0305_20261020_121824/KsPipLamb_ALL.root"
-FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_0507_20261020_121824/KsPipLamb_ALL.root"
+# FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_0507_20261020_121824/KsPipLamb_ALL.root"
 # FND = ""
 # FND = ""
 # FND = ""
