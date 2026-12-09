@@ -1,5 +1,5 @@
 RunNo=$1
-OutputDir=OUTPUT/$RunNo
+OutputDir=/volatile/halld/home/dbarton/pipkslamb/calibrations/scratch/OUTPUT/$RunNo
 InputFile=$2
 cp -p ${InputFile} hd_root.root
 root -b -q 'gaussian_fits.C("hd_root.root",true)'
