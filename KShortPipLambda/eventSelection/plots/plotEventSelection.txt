@@ -2710,3 +2710,555 @@ Parameters:
 Notes:
   FOM integration range: (0.80, 1.00)
 
+======================================================================
+Timestamp:    2026-08-23 12:17:45
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   696.5520 / 53 = 13.1425
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =    1086.985106 +/- 10.181286
+  [1] voigt1_mean          =       0.900098 +/- 0.000337
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.082301 +/- 0.000952
+  [4] voigt2_amp           =     462.611926 +/- 11.797638
+  [5] voigt2_mean          =       1.414662 +/- 0.001206
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.134135 +/- 0.003596
+  [8] bern_c0              =       0.000000 +/- 0.784446
+  [9] bern_c1              =    2895.124521 +/- 63.519611
+  [10] bern_c2              =     333.886058 +/- 68.703856
+  [11] bern_c3              =     388.859375 +/- 49.474278
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-08-23 12:24:48
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   696.5520 / 53 = 13.1425
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =    1086.985106 +/- 10.181286
+  [1] voigt1_mean          =       0.900098 +/- 0.000337
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.082301 +/- 0.000952
+  [4] voigt2_amp           =     462.611926 +/- 11.797638
+  [5] voigt2_mean          =       1.414662 +/- 0.001206
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.134135 +/- 0.003596
+  [8] bern_c0              =       0.000000 +/- 0.784446
+  [9] bern_c1              =    2895.124521 +/- 63.519611
+  [10] bern_c2              =     333.886058 +/- 68.703856
+  [11] bern_c3              =     388.859375 +/- 49.474278
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-08-23 12:30:05
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   696.5520 / 53 = 13.1425
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =    1086.985106 +/- 10.181286
+  [1] voigt1_mean          =       0.900098 +/- 0.000337
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.082301 +/- 0.000952
+  [4] voigt2_amp           =     462.611926 +/- 11.797638
+  [5] voigt2_mean          =       1.414662 +/- 0.001206
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.134135 +/- 0.003596
+  [8] bern_c0              =       0.000000 +/- 0.784446
+  [9] bern_c1              =    2895.124521 +/- 63.519611
+  [10] bern_c2              =     333.886058 +/- 68.703856
+  [11] bern_c3              =     388.859375 +/- 49.474278
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-09-13 10:12:41
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   385.0342 / 52 = 7.4045
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =     243.232185 +/- 3.224251
+  [1] voigt1_mean          =       0.896644 +/- 0.000857
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.112247 +/- 0.001291
+  [4] voigt2_amp           =      96.533700 +/- 2.538814
+  [5] voigt2_mean          =       1.372057 +/- 0.003641
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.206006 +/- 0.007172
+  [8] bern_c0              =      35.242858 +/- 5.433594
+  [9] bern_c1              =       0.000003 +/- 0.640673
+  [10] bern_c2              =       0.000000 +/- 0.074836
+  [11] bern_c3              =       0.000000 +/- 0.049185
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-09-14 15:54:32
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   385.0342 / 52 = 7.4045
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =     243.232185 +/- 3.224251
+  [1] voigt1_mean          =       0.896644 +/- 0.000857
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.112247 +/- 0.001291
+  [4] voigt2_amp           =      96.533700 +/- 2.538814
+  [5] voigt2_mean          =       1.372057 +/- 0.003641
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.206006 +/- 0.007172
+  [8] bern_c0              =      35.242858 +/- 5.433594
+  [9] bern_c1              =       0.000003 +/- 0.640673
+  [10] bern_c2              =       0.000000 +/- 0.074836
+  [11] bern_c3              =       0.000000 +/- 0.049185
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-09-16 16:21:58
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   356.1851 / 52 = 6.8497
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =     230.176520 +/- 3.186476
+  [1] voigt1_mean          =       0.896827 +/- 0.000891
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.113551 +/- 0.001397
+  [4] voigt2_amp           =      91.285262 +/- 2.431621
+  [5] voigt2_mean          =       1.374206 +/- 0.003709
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.205988 +/- 0.007224
+  [8] bern_c0              =      34.016407 +/- 5.154962
+  [9] bern_c1              =       0.000000 +/- 0.580035
+  [10] bern_c2              =       0.000000 +/- 0.076020
+  [11] bern_c3              =       0.000000 +/- 0.049726
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-09-17 10:18:48
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   371.3808 / 52 = 7.1419
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =     240.346349 +/- 3.127916
+  [1] voigt1_mean          =       0.896227 +/- 0.000874
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.113994 +/- 0.001176
+  [4] voigt2_amp           =      94.434684 +/- 2.463552
+  [5] voigt2_mean          =       1.373486 +/- 0.003476
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.200708 +/- 0.006979
+  [8] bern_c0              =      32.125118 +/- 5.023456
+  [9] bern_c1              =       0.000000 +/- 0.667450
+  [10] bern_c2              =       0.000000 +/- 0.075733
+  [11] bern_c3              =       0.000000 +/- 0.049131
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-09-27 13:13:24
+Fit function: fitSig_kstar_2voigt_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.61, 2.3)
+Chi2 / NDF:   208.4751 / 52 = 4.0091
+Fit status:   1
+Parameters:
+  [0] voigt1_amp           =      60.623926 +/- 2.472973
+  [1] voigt1_mean          =       0.892304 +/- 0.001547
+  [2] voigt1_sigma         =       0.003000 +/- 0.000000
+  [3] voigt1_width         =       0.078807 +/- 0.004518
+  [4] voigt2_amp           =      20.492757 +/- 1.347045
+  [5] voigt2_mean          =       1.394522 +/- 0.006607
+  [6] voigt2_sigma         =       0.003000 +/- 0.000000
+  [7] voigt2_width         =       0.130500 +/- 0.010705
+  [8] bern_c0              =      22.131905 +/- 4.242897
+  [9] bern_c1              =       0.000031 +/- 0.013984
+  [10] bern_c2              =       0.000000 +/- 0.032953
+  [11] bern_c3              =       0.000000 +/- 0.021531
+Notes:
+  FOM integration range: (0.80, 1.00)
+
+======================================================================
+Timestamp:    2026-12-02 10:52:36
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   87.1795 / 50 = 1.7436
+Fit status:   1
+Parameters:
+  [0] amp                  =      72.168445 +/- 3.154395
+  [1] bw1_mass             =       0.886559 +/- 0.001564
+  [2] bw1_width            =       0.067458 +/- 0.004118
+  [3] bw2_mass             =       1.430145 +/- 0.006284
+  [4] bw2_width            =       0.114186 +/- 0.017132
+  [5] bw2_frac             =       0.059943 +/- 0.006790
+  [6] phi                  =      -3.062559 +/- 0.028727
+  [7] rInt                 =       1.000000 +/- 0.023034
+  [8] bern_c0              =      23.217713 +/- 4.127958
+  [9] bern_c1              =      62.699894 +/- 8.029452
+  [10] bern_c2              =       0.000000 +/- 0.325051
+  [11] bern_c3              =       0.000000 +/- 0.041752
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-02 10:56:32
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   87.1795 / 50 = 1.7436
+Fit status:   1
+Parameters:
+  [0] amp                  =      72.168445 +/- 3.154395
+  [1] bw1_mass             =       0.886559 +/- 0.001564
+  [2] bw1_width            =       0.067458 +/- 0.004118
+  [3] bw2_mass             =       1.430145 +/- 0.006284
+  [4] bw2_width            =       0.114186 +/- 0.017132
+  [5] bw2_frac             =       0.059943 +/- 0.006790
+  [6] phi                  =      -3.062559 +/- 0.028727
+  [7] rInt                 =       1.000000 +/- 0.023034
+  [8] bern_c0              =      23.217713 +/- 4.127958
+  [9] bern_c1              =      62.699894 +/- 8.029452
+  [10] bern_c2              =       0.000000 +/- 0.325051
+  [11] bern_c3              =       0.000000 +/- 0.041752
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-02 11:59:27
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   87.1795 / 50 = 1.7436
+Fit status:   1
+Parameters:
+  [0] amp                  =      72.163719 +/- 2.932200
+  [1] bw1_mass             =       0.886558 +/- 0.001570
+  [2] bw1_width            =       0.067456 +/- 0.003642
+  [3] bw2_mass             =       1.430145 +/- 0.005990
+  [4] bw2_width            =       0.114188 +/- 0.016768
+  [5] bw2_frac             =       0.059916 +/- 0.008231
+  [6] phi                  =      -3.063636 +/- 0.204879
+  [7] rInt                 =       1.000000 +/- 0.007335
+  [8] bern_c0              =      23.217717 +/- 4.003211
+  [9] bern_c1              =      62.700708 +/- 8.112587
+  [10] bern_c2              =       0.000000 +/- 0.320369
+  [11] bern_c3              =       0.000000 +/- 0.041179
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-02 12:03:52
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   87.1795 / 50 = 1.7436
+Fit status:   1
+Parameters:
+  [0] amp                  =      72.168445 +/- 3.154395
+  [1] bw1_mass             =       0.886559 +/- 0.001564
+  [2] bw1_width            =       0.067458 +/- 0.004118
+  [3] bw2_mass             =       1.430145 +/- 0.006284
+  [4] bw2_width            =       0.114186 +/- 0.017132
+  [5] bw2_frac             =       0.059943 +/- 0.006790
+  [6] phi                  =      -3.062559 +/- 0.028727
+  [7] rInt                 =       1.000000 +/- 0.023034
+  [8] bern_c0              =      23.217713 +/- 4.127958
+  [9] bern_c1              =      62.699894 +/- 8.029452
+  [10] bern_c2              =       0.000000 +/- 0.325051
+  [11] bern_c3              =       0.000000 +/- 0.041752
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-02 12:05:58
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   87.1795 / 50 = 1.7436
+Fit status:   1
+Parameters:
+  [0] amp                  =      72.168445 +/- 3.154395
+  [1] bw1_mass             =       0.886559 +/- 0.001564
+  [2] bw1_width            =       0.067458 +/- 0.004118
+  [3] bw2_mass             =       1.430145 +/- 0.006284
+  [4] bw2_width            =       0.114186 +/- 0.017132
+  [5] bw2_frac             =       0.059943 +/- 0.006790
+  [6] phi                  =      -3.062559 +/- 0.028727
+  [7] rInt                 =       1.000000 +/- 0.023034
+  [8] bern_c0              =      23.217713 +/- 4.127958
+  [9] bern_c1              =      62.699894 +/- 8.029452
+  [10] bern_c2              =       0.000000 +/- 0.325051
+  [11] bern_c3              =       0.000000 +/- 0.041752
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-02 12:08:42
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   87.1795 / 50 = 1.7436
+Fit status:   1
+Parameters:
+  [0] amp                  =      72.168445 +/- 3.154395
+  [1] bw1_mass             =       0.886559 +/- 0.001564
+  [2] bw1_width            =       0.067458 +/- 0.004118
+  [3] bw2_mass             =       1.430145 +/- 0.006284
+  [4] bw2_width            =       0.114186 +/- 0.017132
+  [5] bw2_frac             =       0.059943 +/- 0.006790
+  [6] phi                  =      -3.062559 +/- 0.028727
+  [7] rInt                 =       1.000000 +/- 0.023034
+  [8] bern_c0              =      23.217713 +/- 4.127958
+  [9] bern_c1              =      62.699894 +/- 8.029452
+  [10] bern_c2              =       0.000000 +/- 0.325051
+  [11] bern_c3              =       0.000000 +/- 0.041752
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-07 20:13:24
+Fit function: fitSig_kstar_2bw_bern_t0103
+Histogram:    hSig_effCorr_t0103
+Cut string:   CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   134.5736 / 46 = 2.9255
+Fit status:   1
+Parameters:
+  [0] amp                  =    9574.274237 +/- 441.155912
+  [1] bw1_mass             =       0.888379 +/- 0.001689
+  [2] bw1_width            =       0.070593 +/- 0.004740
+  [3] bw2_mass             =       1.428918 +/- 0.005303
+  [4] bw2_width            =       0.098892 +/- 0.007389
+  [5] bw2_frac             =       0.134430 +/- 0.007551
+  [6] phi                  =      -3.141591 +/- 0.501460
+  [7] rInt                 =       1.000000 +/- 0.004568
+  [8] bern_c0              =   32690.618659 +/- 2979.225801
+  [9] bern_c1              =       0.000802 +/- 35.030262
+  [10] bern_c2              =       0.000000 +/- 13.992882
+  [11] bern_c3              =       0.000000 +/- 5.120012
+Notes:
+  t-bin t0103: 0.1 < -t < 0.3
+  Efficiency-corrected data (reco MC / thrown MC per mass bin)
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-07 20:25:49
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   71.5826 / 50 = 1.4317
+Fit status:   1
+Parameters:
+  [0] amp                  =      64.403634 +/- 3.466292
+  [1] bw1_mass             =       0.887181 +/- 0.001498
+  [2] bw1_width            =       0.059441 +/- 0.003963
+  [3] bw2_mass             =       1.429408 +/- 0.006223
+  [4] bw2_width            =       0.114581 +/- 0.018617
+  [5] bw2_frac             =       0.068040 +/- 0.013091
+  [6] phi                  =      -3.066631 +/- 0.490493
+  [7] rInt                 =       1.000000 +/- 0.070487
+  [8] bern_c0              =     254.484178 +/- 23.354419
+  [9] bern_c1              =      43.755802 +/- 16.003612
+  [10] bern_c2              =       0.000000 +/- 1.581526
+  [11] bern_c3              =       0.000000 +/- 0.119027
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-08 09:34:24
+Fit function: fitSig_kstar_2bw_bern
+Histogram:    hSig
+Cut string:   CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   134.5736 / 46 = 2.9255
+Fit status:   1
+Parameters:
+  [0] amp                  =    9574.355780 +/- 440.000008
+  [1] bw1_mass             =       0.888379 +/- 0.001666
+  [2] bw1_width            =       0.070593 +/- 0.004794
+  [3] bw2_mass             =       1.428919 +/- 0.005189
+  [4] bw2_width            =       0.098892 +/- 0.007376
+  [5] bw2_frac             =       0.134432 +/- 0.007529
+  [6] phi                  =      -3.141593 +/- 0.007449
+  [7] rInt                 =       1.000000 +/- 0.004427
+  [8] bern_c0              =   32689.817879 +/- 2832.252980
+  [9] bern_c1              =       0.000246 +/- 92.550147
+  [10] bern_c2              =       0.000031 +/- 7.228995
+  [11] bern_c3              =       0.000004 +/- 4.528287
+Notes:
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-08 09:49:17
+Fit function: fitSig_kstar_2bw_bern_t0103
+Histogram:    hData_accCorr_t0103
+Cut string:   CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   134.5736 / 46 = 2.9255
+Fit status:   1
+Parameters:
+  [0] amp                  =    9574.346033 +/- 442.292348
+  [1] bw1_mass             =       0.888378 +/- 0.001684
+  [2] bw1_width            =       0.070594 +/- 0.004798
+  [3] bw2_mass             =       1.428919 +/- 0.005303
+  [4] bw2_width            =       0.098894 +/- 0.007347
+  [5] bw2_frac             =       0.134432 +/- 0.007548
+  [6] phi                  =      -3.141592 +/- 0.564888
+  [7] rInt                 =       1.000000 +/- 0.004600
+  [8] bern_c0              =   32690.059566 +/- 2974.721955
+  [9] bern_c1              =       0.000831 +/- 16.904139
+  [10] bern_c2              =       0.000000 +/- 13.953354
+  [11] bern_c3              =       0.000000 +/- 5.294183
+Notes:
+  t-bin t0103: 0.1 < -t < 0.3
+  Acceptance-corrected (EFF_MIN=0.001, 5 bins zeroed)
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-08 09:55:09
+Fit function: fitSig_kstar_2bw_bern_t0103
+Histogram:    hData_accCorr_t0103
+Cut string:   CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 2.2)
+Chi2 / NDF:   134.5736 / 46 = 2.9255
+Fit status:   1
+Parameters:
+  [0] amp                  =    9574.346033 +/- 442.292348
+  [1] bw1_mass             =       0.888378 +/- 0.001684
+  [2] bw1_width            =       0.070594 +/- 0.004798
+  [3] bw2_mass             =       1.428919 +/- 0.005303
+  [4] bw2_width            =       0.098894 +/- 0.007347
+  [5] bw2_frac             =       0.134432 +/- 0.007548
+  [6] phi                  =      -3.141592 +/- 0.564888
+  [7] rInt                 =       1.000000 +/- 0.004600
+  [8] bern_c0              =   32690.059566 +/- 2974.721955
+  [9] bern_c1              =       0.000831 +/- 16.904139
+  [10] bern_c2              =       0.000000 +/- 13.953354
+  [11] bern_c3              =       0.000000 +/- 5.294183
+Notes:
+  t-bin t0103: 0.1 < -t < 0.3
+  Acceptance-corrected (EFF_MIN=0.001, 5 bins zeroed)
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-08 10:01:37
+Fit function: fitSig_kstar_2bw_bern_t0103
+Histogram:    hData_accCorr_t0103
+Cut string:   CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 1.95)
+Chi2 / NDF:   60.8874 / 43 = 1.4160
+Fit status:   1
+Parameters:
+  [0] amp                  =    9048.148580 +/- 520.911654
+  [1] bw1_mass             =       0.889781 +/- 0.001619
+  [2] bw1_width            =       0.062655 +/- 0.004738
+  [3] bw2_mass             =       1.407142 +/- 0.006773
+  [4] bw2_width            =       0.144107 +/- 0.027212
+  [5] bw2_frac             =       0.155293 +/- 0.023082
+  [6] phi                  =       0.000000 +/- 0.000000
+  [7] rInt                 =       0.000000 +/- 0.000000
+  [8] bern_c0              =   33405.649481 +/- 3504.632044
+  [9] bern_c1              =    8844.529994 +/- 6459.786340
+  [10] bern_c2              =   12089.699057 +/- 6879.602206
+  [11] bern_c3              =       8.816579 +/- 6413.037438
+Notes:
+  t-bin t0103: 0.1 < -t < 0.3
+  Acceptance-corrected (EFF_MIN=0.001, 5 bins zeroed)
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 3
+
+======================================================================
+Timestamp:    2026-12-08 10:06:58
+Fit function: fitSig_kstar_2bw_bern_t0103
+Histogram:    hData_accCorr_t0103
+Cut string:   CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 1.95)
+Chi2 / NDF:   62.1620 / 44 = 1.4128
+Fit status:   1
+Parameters:
+  [0] amp                  =    8994.122291 +/- 555.047617
+  [1] bw1_mass             =       0.889658 +/- 0.001573
+  [2] bw1_width            =       0.061378 +/- 0.004490
+  [3] bw2_mass             =       1.408905 +/- 0.006113
+  [4] bw2_width            =       0.152848 +/- 0.028505
+  [5] bw2_frac             =       0.166763 +/- 0.022662
+  [6] phi                  =       0.000000 +/- 0.000000
+  [7] rInt                 =       0.000000 +/- 0.000000
+  [8] bern_c0              =   31430.547883 +/- 3051.022017
+  [9] bern_c1              =    7642.926092 +/- 5203.773229
+  [10] bern_c2              =     706.751887 +/- 1217.694301
+Notes:
+  t-bin t0103: 0.1 < -t < 0.3
+  Acceptance-corrected (EFF_MIN=0.001, 5 bins zeroed)
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 2
+
+======================================================================
+Timestamp:    2026-12-08 11:29:42
+Fit function: fitSig_kstar_2bw_bern_t0103
+Histogram:    hData_accCorr_t0103
+Cut string:   CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(rf,KShort,Lambda)
+Fit range:    (0.64, 1.95)
+Chi2 / NDF:   62.1620 / 44 = 1.4128
+Fit status:   1
+Parameters:
+  [0] amp                  =    8994.122291 +/- 555.047617
+  [1] bw1_mass             =       0.889658 +/- 0.001573
+  [2] bw1_width            =       0.061378 +/- 0.004490
+  [3] bw2_mass             =       1.408905 +/- 0.006113
+  [4] bw2_width            =       0.152848 +/- 0.028505
+  [5] bw2_frac             =       0.166763 +/- 0.022662
+  [6] phi                  =       0.000000 +/- 0.000000
+  [7] rInt                 =       0.000000 +/- 0.000000
+  [8] bern_c0              =   31430.547883 +/- 3051.022017
+  [9] bern_c1              =    7642.926092 +/- 5203.773229
+  [10] bern_c2              =     706.751887 +/- 1217.694301
+Notes:
+  t-bin t0103: 0.1 < -t < 0.3
+  Acceptance-corrected (EFF_MIN=0.001, 5 bins zeroed)
+  FOM integration range: (0.80, 1.00)
+  Relativistic 2BW (spin1=1, spin2=2) + Bernstein(q) deg 2
+

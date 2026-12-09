@@ -12,14 +12,28 @@
 
 using namespace RooFit;
 
+TString t_bin = "#bf{-t = (0.1 - 0.3) GeV^{2}}"; // t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
+
+TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0103.root";
+// TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0125.root";
+// TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0305.root";
+// TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0507.root";
+// TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0710.root";
+// TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t1015.root";
+// TString FND = "tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t1525.root";
+
+TString BASE    = "/volatile/halld/home/dbarton/pipkslamb/skims/";
+TString tbin_tag = FND(FND.Length()-10, 5); // last 5 characters of FND (e.g. t0103)
+
+
 void plots_roofit(){
 
-  TFile* eventSelectionCuts_KpiSystem = TFile::Open("/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem.root","READ");
+  TFile* eventSelectionCuts_KpiSystem = TFile::Open(BASE + FND, "READ");
   if(!eventSelectionCuts_KpiSystem || eventSelectionCuts_KpiSystem->IsZombie()){
     cout << "ERROR: could not open main file" << endl; return;
   }
 
-  TFile* eventSelectionCuts_KpiSystem_friendTree = TFile::Open("/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem.root.weight","READ");
+  TFile* eventSelectionCuts_KpiSystem_friendTree = TFile::Open(BASE + FND + ".weight", "READ");
   if(!eventSelectionCuts_KpiSystem_friendTree || eventSelectionCuts_KpiSystem_friendTree->IsZombie()){
     cout << "ERROR: could not open friend tree file" << endl; return;
   }
@@ -134,7 +148,7 @@ void plots_roofit(){
   RooAddPdf bern2BW("bern2BW","bern2BW", RooArgList(rel_intBW, bkg), sig2bkg);
 
   // ---- Write initial parameters BEFORE fitting ----
-  ofstream fitLog("/work/halld/home/dbarton/gluex/KShortPipLambda/fitting/plots/plots_rooFit_kStar_fitresult.txt");
+  ofstream fitLog("/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_fitresult_" + string(tbin_tag.Data()) + ".txt");
   fitLog << "======================================================" << endl;
   fitLog << "  Interfering 2 Relativistic Breit-Wigner + Bernstein" << endl;
   fitLog << "  M(Ks pi+) Fit Results" << endl;
@@ -300,8 +314,11 @@ void plots_roofit(){
   if(g_bkg)   cout << "Found curve_bkg" << endl;
   else        cout << "WARNING: curve_bkg not found" << endl;
 
-  TFile* outFile = new TFile("/work/halld/home/dbarton/gluex/KShortPipLambda/fitting/plots/plots_rooFit_kStar.root", "RECREATE");
+  TString OUTBASE = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/";
+  TFile* outFile = new TFile(OUTBASE + "plots_rooFit_kStar_" + tbin_tag + ".root", "RECREATE");
   h_Pwave->Write();
+  TNamed t_bin_label("t_bin", t_bin.Data());
+  t_bin_label.Write();
 
   // Write as TVectorD pairs -- these are pure ROOT with no RooFit ancestry
   if(g_total){
@@ -330,5 +347,5 @@ void plots_roofit(){
   TCanvas* fit_c = new TCanvas("fit","", 1200, 1400);
   fit_c->Draw();
   frame_intBW_P->Draw();
-  fit_c->Print("/work/halld/home/dbarton/gluex/KShortPipLambda/fitting/plots/plots_rooFit_kStar.pdf");
+  fit_c->Print(OUTBASE + "plots_rooFit_kStar_" + tbin_tag + ".pdf");
 }

@@ -1,0 +1,64 @@
+======================================================
+  Interfering 2 Relativistic Breit-Wigner + Bernstein
+  M(Ks pi+) Fit Results
+======================================================
+
+--- Initial Parameters (starting values) ---
+  massBW_1   = 0.8920  [0.6340, 1.2000]
+  widthBW_1  = 0.0485  [0.0200, 0.1500]
+  massBW_2   = 1.4300  [1.2000, 1.8000]
+  widthBW_2  = 0.1000  [0.0500, 0.3500]
+  scale      = 0.5900  [0.0000, 1.0000]
+  phase      = -2.0000  [-6.0000, 6.0000]
+  rInt       = 1.0000  [-inf, inf]
+  sig2bkg    = 0.6000  [0.0000, 1.0000]
+  coef0      = 0.1000  [0.0000, 5.0000]
+  coef1      = 1.0000  [-inf, inf]
+  coef2      = 0.5000  [0.0000, 5.0000]
+  coef3      = 0.1000  [0.0000, 5.0000]
+
+--- Figures of Merit (0.8, 1.0) GeV ---
+  Signal yield : 903.6
+  Background   : 252.9
+  S/B          : 3.572
+  Purity S/(S+B): 0.781
+--- Fit Convergence ---
+  Status     : 0
+  covQual    : 3  (accurate)
+  Converged  : YES
+  Edm        : 0.000072  (post-SumW2, not a convergence measure)
+  NLL value  : 1742.697149
+  Chi2/NDF   : 1.4133
+  Num invalid NLL : 0
+
+--- Parameters at limits ---
+  WARNING: coef0 = 0.000001 at [0.0000, 5.0000]
+  WARNING: coef2 = 4.999985 at [0.0000, 5.0000]
+
+--- Fitted Parameters ---
+  massBW_1   = 0.897559 +/- 0.001648 GeV
+  widthBW_1  = 0.061455 +/- 0.004048 GeV
+  massBW_2   = 1.430013 +/- 0.005888 GeV
+  widthBW_2  = 0.082132 +/- 0.017632 GeV
+  scale      = 0.294234 +/- 0.031569
+  phase      = 1.253958 +/- 0.352356 rad
+  sig2bkg    = 0.277527 +/- 0.016584
+  (fixed: coef1=1, rInt=1 [fully coherent])
+  coef0      = 0.000001 +/- 0.000512
+  coef2      = 4.999985 +/- 0.004786
+  coef3      = 3.700292 +/- 0.342566
+
+--- Correlations (|rho| > 0.5) ---
+  coef3      sig2bkg     +0.616
+  massBW_2   phase       +0.675
+  scale      sig2bkg     +0.642
+  scale      widthBW_2   +0.690
+  sig2bkg    widthBW_2   +0.674
+
+--- PDG Reference Values ---
+  K*(892):  mass = 0.89166 GeV,  width = 0.0485 GeV
+  K*(1410): mass = 1.421   GeV,  width = 0.236  GeV
+
+--- Fit Range ---
+  M(Ks pi+) in [0.634, 2.203] GeV
+======================================================

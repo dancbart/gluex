@@ -18,48 +18,46 @@
   coef3      = 0.1000  [0.0000, 5.0000]
 
 --- Figures of Merit (0.8, 1.0) GeV ---
-  Signal yield : 25315.5
-  Background   : 7467.2
-  S/B          : 3.390
-  Purity S/(S+B): 0.772
+  Signal yield : 14798.2
+  Background   : 4249.0
+  S/B          : 3.483
+  Purity S/(S+B): 0.777
 --- Fit Convergence ---
   Status     : 0
   covQual    : 3  (accurate)
   Converged  : YES
-  Edm        : 84.372817  (post-SumW2, not a convergence measure)
-  NLL value  : 10974.779302
-  Chi2/NDF   : 6.3318
+  Edm        : 0.000102  (post-SumW2, not a convergence measure)
+  NLL value  : 10400.441228
+  Chi2/NDF   : 3.1155
   Num invalid NLL : 0
 
 --- Parameters at limits ---
   none
 
 --- Fitted Parameters ---
-  massBW_1   = 0.893317 +/- 0.000478 GeV
-  widthBW_1  = 0.083384 +/- 0.001223 GeV
-  massBW_2   = 1.414046 +/- 0.002375 GeV
-  widthBW_2  = 0.137813 +/- 0.003323 GeV
-  scale      = 0.447688 +/- 0.004555
-  phase      = -1.889838 +/- 0.045705 rad
-  sig2bkg    = 0.521484 +/- 0.005852
+  massBW_1   = 0.892566 +/- 0.000481 GeV
+  widthBW_1  = 0.069129 +/- 0.001297 GeV
+  massBW_2   = 1.426235 +/- 0.002052 GeV
+  widthBW_2  = 0.111321 +/- 0.003865 GeV
+  scale      = 0.422826 +/- 0.007311
+  phase      = -2.168618 +/- 0.067378 rad
+  sig2bkg    = 0.464141 +/- 0.006787
   (fixed: coef1=1, rInt=1 [fully coherent])
-  coef0      = 0.061942 +/- 0.020227
-  coef2      = 0.332471 +/- 0.037493
-  coef3      = 0.110299 +/- 0.005737
+  coef0      = 0.043268 +/- 0.021721
+  coef2      = 0.622269 +/- 0.063729
+  coef3      = 0.298824 +/- 0.015849
 
 --- Correlations (|rho| > 0.5) ---
-  coef0      coef2       +0.832
-  coef0      coef3       +0.522
-  coef0      phase       -0.584
-  coef0      sig2bkg     +0.582
-  coef2      massBW_2    +0.522
-  coef2      phase       -0.681
-  coef3      phase       -0.510
-  massBW_1   massBW_2    -0.545
-  massBW_1   phase       +0.621
-  massBW_2   phase       -0.868
-  scale      widthBW_2   +0.745
-  sig2bkg    widthBW_1   +0.543
+  coef0      coef2       +0.797
+  coef0      coef3       +0.730
+  coef0      sig2bkg     +0.507
+  coef2      coef3       +0.611
+  coef2      phase       -0.518
+  coef3      sig2bkg     +0.664
+  massBW_2   phase       -0.783
+  scale      widthBW_2   +0.710
+  sig2bkg    widthBW_1   +0.547
+  sig2bkg    widthBW_2   +0.556
 
 --- PDG Reference Values ---
   K*(892):  mass = 0.89166 GeV,  width = 0.0485 GeV

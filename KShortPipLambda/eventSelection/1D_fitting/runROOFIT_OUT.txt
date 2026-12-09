@@ -1,9 +1,8 @@
-Info in <TUnixSystem::ACLiC>: creating shared library /work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/Roo2BW_cxx.so
-Main tree entries:   351243
-Friend tree entries: 351243
-bin1 content = 292.991 of 123099
-peak bin: content = 7912.78 +/- 86.5152
-effective entries = 122603 (raw = 351243)
+Main tree entries:   6157
+Friend tree entries: 6157
+bin1 content = 22 of 6156
+peak bin: content = 623 +/- 24.96
+effective entries = 6156 (raw = 6157)
 [#1] INFO:Fitting -- RooAbsPdf::fitTo(bern2BW) fixing normalization set for coefficient determination to observables in data
 [#1] INFO:Fitting -- using CPU computation library compiled with -mavx512
 [#1] INFO:Fitting -- RooAddition::defaultErrorLevel(nll_bern2BW_dataHist_P) Summation contains a RooNLLVar, using its error level
@@ -12,55 +11,73 @@ Minuit2Minimizer: Minimize with max-calls 5000 convergence for edm < 1 strategy 
 Info in <Minuit2>: MnSeedGenerator Computing seed using NumericalGradient calculator
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(bkg_Int[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(rel_intBW_Int[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
-Info in <Minuit2>: MnSeedGenerator Initial state: FCN =       30191.30341 Edm =       11310.46381 NCalls =     45
-Info in <Minuit2>: MnSeedGenerator Initial state  
-  Minimum value : 30191.30341
-  Edm           : 11310.46381
-  Internal parameters:	[     -1.287002218     -0.927295218     -1.287002218   -0.08845452519    -0.2355042367    -0.3398369095     0.1809864512     0.2013579208    -0.5962439085    -0.7297276562]	
-  Internal gradient  :	[      640.1304857     -849.4419896      -9604.57432     -7567.647321      3760.227657      847.0826628      12068.16352       16956.2138     -6585.365164      -7968.19383]	
+Info in <Minuit2>: MnSeedGenerator Initial state: FCN =      -162.7518198 Edm =      -19107.30947 NCalls =     41
+Info in <Minuit2>: NegativeG2LineSearch Doing a NegativeG2LineSearch since one of the G2 component is negative
+Info in <Minuit2>: MnSeedGenerator Negative G2 found - new state: 
+  Minimum value : -311.1134109
+  Edm           : 2165.304161
+  Internal parameters:	[    -0.9532630443     -0.927295218     -1.287002218   -0.08845452519    -0.2355042367    -0.3398369095     0.1809864512     0.2013579208    -0.5962439085    -0.7297276562]	
+  Internal gradient  :	[     -425.6202931      601.1397193       706.601956      1240.459021      978.9682096      884.6986805      1841.015472      90.92273632     -301.8348721     -282.6912952]	
   Internal covariance matrix:
-[[  0.00023711197              0              0              0              0              0              0              0              0              0]
- [              0  0.00017643345              0              0              0              0              0              0              0              0]
- [              0              0  5.3125732e-05              0              0              0              0              0              0              0]
- [              0              0              0  2.1295261e-06              0              0              0              0              0              0]
- [              0              0              0              0  1.4449052e-05              0              0              0              0              0]
- [              0              0              0              0              0  1.6439404e-05              0              0              0              0]
- [              0              0              0              0              0              0  3.5903992e-05              0              0              0]
- [              0              0              0              0              0              0              0  5.1160036e-05              0              0]
- [              0              0              0              0              0              0              0              0  0.00011439258              0]
- [              0              0              0              0              0              0              0              0              0  0.00023435151]]]
+[[   0.0057692675              0              0              0              0              0              0              0              0              0]
+ [              0    0.011432043              0              0              0              0              0              0              0              0]
+ [              0              0  0.00093756983              0              0              0              0              0              0              0]
+ [              0              0              0  2.5906307e-05              0              0              0              0              0              0]
+ [              0              0              0              0  0.00027067887              0              0              0              0              0]
+ [              0              0              0              0              0  0.00019021199              0              0              0              0]
+ [              0              0              0              0              0              0  0.00057981189              0              0              0]
+ [              0              0              0              0              0              0              0   0.0011040638              0              0]
+ [              0              0              0              0              0              0              0              0   0.0015763891              0]
+ [              0              0              0              0              0              0              0              0              0   0.0056400701]]]
+Info in <Minuit2>: MnSeedGenerator Initial state  
+  Minimum value : -311.1134109
+  Edm           : 2165.304161
+  Internal parameters:	[    -0.9532630443     -0.927295218     -1.287002218   -0.08845452519    -0.2355042367    -0.3398369095     0.1809864512     0.2013579208    -0.5962439085    -0.7297276562]	
+  Internal gradient  :	[     -425.6202931      601.1397193       706.601956      1240.459021      978.9682096      884.6986805      1841.015472      90.92273632     -301.8348721     -282.6912952]	
+  Internal covariance matrix:
+[[   0.0057692675              0              0              0              0              0              0              0              0              0]
+ [              0    0.011432043              0              0              0              0              0              0              0              0]
+ [              0              0  0.00093756983              0              0              0              0              0              0              0]
+ [              0              0              0  2.5906307e-05              0              0              0              0              0              0]
+ [              0              0              0              0  0.00027067887              0              0              0              0              0]
+ [              0              0              0              0              0  0.00019021199              0              0              0              0]
+ [              0              0              0              0              0              0  0.00057981189              0              0              0]
+ [              0              0              0              0              0              0              0   0.0011040638              0              0]
+ [              0              0              0              0              0              0              0              0   0.0015763891              0]
+ [              0              0              0              0              0              0              0              0              0   0.0056400701]]]
 Info in <Minuit2>: VariableMetricBuilder Start iterating until Edm is < 0.001 with call limit = 5000
-Info in <Minuit2>: VariableMetricBuilder    0 - FCN =       30191.30341 Edm =       11310.46381 NCalls =     45
-Info in <Minuit2>: VariableMetricBuilder    1 - FCN =       23576.99694 Edm =       377.0964327 NCalls =     73
-Info in <Minuit2>: VariableMetricBuilder    2 - FCN =       23264.56992 Edm =       110.3181524 NCalls =     97
-Info in <Minuit2>: VariableMetricBuilder    3 - FCN =       23074.95135 Edm =       43.59034064 NCalls =    122
-Info in <Minuit2>: VariableMetricBuilder    4 - FCN =       23017.49294 Edm =       12.88788362 NCalls =    144
-Info in <Minuit2>: VariableMetricBuilder    5 - FCN =       23000.33054 Edm =       5.826172349 NCalls =    166
-Info in <Minuit2>: VariableMetricBuilder    6 - FCN =       22984.27149 Edm =       3.907598568 NCalls =    190
-Info in <Minuit2>: VariableMetricBuilder    7 - FCN =       22979.28929 Edm =      0.6349592169 NCalls =    212
-Info in <Minuit2>: VariableMetricBuilder    8 - FCN =       22977.65426 Edm =       0.303688432 NCalls =    234
-Info in <Minuit2>: VariableMetricBuilder    9 - FCN =       22976.93506 Edm =        0.28067268 NCalls =    256
-Info in <Minuit2>: VariableMetricBuilder   10 - FCN =       22976.00117 Edm =     0.04138143969 NCalls =    278
-Info in <Minuit2>: VariableMetricBuilder   11 - FCN =       22975.93084 Edm =    0.004477008543 NCalls =    300
-Info in <Minuit2>: VariableMetricBuilder   12 - FCN =       22975.91874 Edm =     0.00582757261 NCalls =    322
-Info in <Minuit2>: VariableMetricBuilder   13 - FCN =       22975.88315 Edm =    0.008691910517 NCalls =    345
-Info in <Minuit2>: VariableMetricBuilder   14 - FCN =       22975.86985 Edm =   0.0002775522982 NCalls =    367
+Info in <Minuit2>: VariableMetricBuilder    0 - FCN =      -311.1134109 Edm =       2165.304161 NCalls =     70
+Info in <Minuit2>: VariableMetricBuilder    1 - FCN =       -907.700428 Edm =       383.4160895 NCalls =    107
+Info in <Minuit2>: VariableMetricBuilder    2 - FCN =      -1140.528319 Edm =       35.95315384 NCalls =    138
+Info in <Minuit2>: VariableMetricBuilder    3 - FCN =      -1202.521242 Edm =       11.43356756 NCalls =    163
+Info in <Minuit2>: VariableMetricBuilder    4 - FCN =      -1217.115812 Edm =       2.250921402 NCalls =    185
+Info in <Minuit2>: VariableMetricBuilder    5 - FCN =      -1220.802946 Edm =       1.676973664 NCalls =    207
+Info in <Minuit2>: VariableMetricBuilder    6 - FCN =      -1224.892885 Edm =      0.8736114526 NCalls =    230
+Info in <Minuit2>: VariableMetricBuilder    7 - FCN =       -1227.30121 Edm =      0.7382119601 NCalls =    255
+Info in <Minuit2>: VariableMetricBuilder    8 - FCN =      -1228.005546 Edm =      0.5809458266 NCalls =    276
+Info in <Minuit2>: VariableMetricBuilder    9 - FCN =      -1228.773203 Edm =      0.2281431404 NCalls =    299
+Info in <Minuit2>: VariableMetricBuilder   10 - FCN =      -1229.161353 Edm =      0.1042565684 NCalls =    321
+Info in <Minuit2>: VariableMetricBuilder   11 - FCN =      -1229.376747 Edm =     0.03599264106 NCalls =    343
+Info in <Minuit2>: VariableMetricBuilder   12 - FCN =      -1229.436301 Edm =    0.009466916343 NCalls =    365
+Info in <Minuit2>: VariableMetricBuilder   13 - FCN =      -1229.464729 Edm =    0.006459657366 NCalls =    387
+Info in <Minuit2>: VariableMetricBuilder   14 - FCN =       -1229.47586 Edm =    0.001059122308 NCalls =    409
+Info in <Minuit2>: VariableMetricBuilder   15 - FCN =      -1229.477205 Edm =   0.0001381128142 NCalls =    431
 Info in <Minuit2>: VariableMetricBuilder After Hessian
-Info in <Minuit2>: VariableMetricBuilder   15 - FCN =       22975.86985 Edm =   0.0002941338039 NCalls =    453
+Info in <Minuit2>: VariableMetricBuilder   16 - FCN =      -1229.477205 Edm =   0.0002483730814 NCalls =    517
 Minuit2Minimizer : Valid minimum - status = 0
-FVAL  = 22975.8698465727321
-Edm   = 0.000294133803916756269
-Nfcn  = 453
-coef0	  = 0.0548412	 +/-  0.0170705	(limited)
-coef2	  = 0.634701	 +/-  0.0485238	(limited)
-coef3	  = 0.259732	 +/-  0.0109058	(limited)
-massBW_1	  = 0.894572	 +/-  0.000399958	(limited)
-massBW_2	  = 1.41642	 +/-  0.001952	(limited)
-phase	  = -1.86273	 +/-  0.0348259	(limited)
-scale	  = 0.434272	 +/-  0.00488785	(limited)
-sig2bkg	  = 0.48336	 +/-  0.00544646	(limited)
-widthBW_1	  = 0.0825754	 +/-  0.00106944	(limited)
-widthBW_2	  = 0.136867	 +/-  0.00347147	(limited)
+FVAL  = -1229.47720514724688
+Edm   = 0.00024837308139840855
+Nfcn  = 517
+coef0	  = 0.252156	 +/-  0.0635676	(limited)
+coef2	  = 6.64853e-08	 +/-  0.0068271	(limited)
+coef3	  = 3.55867e-07	 +/-  0.00158521	(limited)
+massBW_1	  = 0.885783	 +/-  0.00117822	(limited)
+massBW_2	  = 1.42842	 +/-  0.00564628	(limited)
+phase	  = -2.5011	 +/-  0.159095	(limited)
+scale	  = 0.281136	 +/-  0.0239477	(limited)
+sig2bkg	  = 0.619631	 +/-  0.0200136	(limited)
+widthBW_1	  = 0.0759235	 +/-  0.00320092	(limited)
+widthBW_2	  = 0.112164	 +/-  0.0118861	(limited)
 Info in <Minuit2>: Minuit2Minimizer::Hesse Using max-calls 5000
 Info in <Minuit2>: Minuit2Minimizer::Hesse Hesse is valid - matrix is accurate
 Info in <Minuit2>: Minuit2Minimizer::Hesse Using max-calls 5000
@@ -68,7 +85,7 @@ Info in <Minuit2>: Minuit2Minimizer::Hesse Hesse is valid - matrix is accurate
 [#1] INFO:Fitting -- RooAbsPdf::fitTo(bern2BW) Calculating sum-of-weights-squared correction matrix for covariance matrix
 [#1] INFO:Minimization -- RooAbsMinimizerFcn::setOptimizeConst: deactivating const optimization
 
-  RooFitResult: minimized FCN value: 22975.9, estimated distance to minimum: 81.0743
+  RooFitResult: minimized FCN value: -1229.48, estimated distance to minimum: 0.00024858
                 covariance matrix quality: Full, accurate covariance matrix
                 Status : MINIMIZE=0 HESSE=0 HESSE=0 
 
@@ -85,16 +102,16 @@ Info in <Minuit2>: Minuit2Minimizer::Hesse Hesse is valid - matrix is accurate
 
     Floating Parameter  InitialValue    FinalValue +/-  Error     GblCorr.
   --------------------  ------------  --------------------------  --------
-                 coef0    1.0000e-01    5.4841e-02 +/-  1.60e-02  <none>
-                 coef2    5.0000e-01    6.3470e-01 +/-  4.65e-02  <none>
-                 coef3    1.0000e-01    2.5973e-01 +/-  9.76e-03  <none>
-              massBW_1    8.9200e-01    8.9457e-01 +/-  4.12e-04  <none>
-              massBW_2    1.4300e+00    1.4164e+00 +/-  2.21e-03  <none>
-                 phase   -2.0000e+00   -1.8627e+00 +/-  3.92e-02  <none>
-                 scale    5.9000e-01    4.3427e-01 +/-  4.58e-03  <none>
-               sig2bkg    6.0000e-01    4.8336e-01 +/-  4.24e-03  <none>
-             widthBW_1    4.8500e-02    8.2575e-02 +/-  1.02e-03  <none>
-             widthBW_2    1.0000e-01    1.3687e-01 +/-  3.25e-03  <none>
+                 coef0    1.0000e-01    2.5216e-01 +/-  6.36e-02  <none>
+                 coef2    5.0000e-01    6.6485e-08 +/-  4.26e-05  <none>
+                 coef3    1.0000e-01    3.5587e-07 +/-  4.75e-05  <none>
+              massBW_1    8.9200e-01    8.8578e-01 +/-  1.18e-03  <none>
+              massBW_2    1.4300e+00    1.4284e+00 +/-  5.64e-03  <none>
+                 phase   -2.0000e+00   -2.5011e+00 +/-  1.59e-01  <none>
+                 scale    5.9000e-01    2.8114e-01 +/-  2.40e-02  <none>
+               sig2bkg    6.0000e-01    6.1963e-01 +/-  2.00e-02  <none>
+             widthBW_1    4.8500e-02    7.5923e-02 +/-  3.20e-03  <none>
+             widthBW_2    1.0000e-01    1.1216e-01 +/-  1.19e-02  <none>
 
 status=0 covQual=3
 [#1] INFO:Eval -- RooRealVar::setRange(mass) new range named 'FOM' created with bounds [0.8,1]
@@ -102,7 +119,6 @@ status=0 covQual=3
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(bkg_Int[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(rel_intBW_Int[mass|FOM]_Norm[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(bkg_Int[mass|FOM]_Norm[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
-[#1] INFO:InputArguments -- RooAbsData::plotOn(dataHist_P) INFO: dataset has non-integer weights, auto-selecting SumW2 errors instead of Poisson errors
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(rel_intBW_Int[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
 [#1] INFO:NumericIntegration -- RooRealIntegral::init(bkg_Int[mass]) using numeric integrator RooIntegrator1D to calculate Int(mass)
 [#1] INFO:Plotting -- RooAbsPdf::plotOn(bern2BW) directly selected PDF components: (rel_intBW)
@@ -117,17 +133,8 @@ Fit log written.
 Found curve_total
 Found curve_sig
 Found curve_bkg
-SysError in <TFile::TFile>: file /work/halld/home/dbarton/gluex/KShortPipLambda/fitting/plots/plots_rooFit_kStar.root can not be opened No such file or directory
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (h_Pwave) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (curve_total_x) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (curve_total_y) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (curve_sig_x) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (curve_sig_y) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (curve_bkg_x) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (curve_bkg_y) has not been written.
-Error in <TROOT::WriteTObject>: The current directory (Rint) is not associated with a file. The object (figures_of_merit) has not been written.
-Chi2/NDF: 7.16675
-ERROR in TPDF::Open: Cannot open file:/work/halld/home/dbarton/gluex/KShortPipLambda/fitting/plots/plots_rooFit_kStar.pdf
+Chi2/NDF: 1.82105
+Info in <TCanvas::Print>: pdf file /work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t0103.pdf has been created
 /work/halld/home/dbarton/software/FSRoot/rootlogoff.FSROOT.C:6:64: error: 'FSTree' is not a class, namespace, or enumeration
 cout << "FSTree::clearChainCache()..." << endl;                FSTree::clearChainCache();
                                                                ^

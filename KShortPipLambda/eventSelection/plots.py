@@ -69,14 +69,16 @@ def main():
     # missingMassPlots_KStar_sidebands(allPlots)
     # massPlots_KStar_FINAL_SELECTION(allPlots)
     # massPlots_KStar_FSROOTrelativisticFit(allPlots)
+    massPlots_KStar_relROOFIT(allPlots)
     # massPlots_KStar_nonRelFIT(allPlots)
-    # massPlots_KStar_relROOFIT(allPlots)
-    massPlots_KStar_Signal_DATA_and_MC(allPlots)
+    # massPlots_KStar_Signal_DATA_and_MC(allPlots)
     # massPlots_KStar_DATA_and_MC_eventSelectionCuts(allPlots)
     # cosThetaGJ_KShort(allPlots)
     # cosThetaHelicity_KShort_eventSelectionPlot(allPlots)
     # cosThetaHelicity_KShort_eventSelectionPlot_WEIGHTED(allPlots)
     # cosThetaHelicity_KShort_ampToolsSkim(allPlots)
+    # cosThetaProduction_kStar_eventSelectionSkim(allPlots)
+    # cosThetaProduction_kStar_ampToolsSkim(allPlots)
     # cosTheta_vs_lambdaPi_eventSelection(allPlots)
     # cosTheta_vs_lambdaPi_ampToolsSkim(allPlots)
     # cosThetaHelicity_KShort_MC(allPlots)
@@ -92,7 +94,7 @@ def main():
 # Files
 # ------------------------------------------------------------
 # ------ Fit results histogram(s) for K Pi system
-FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar.root"
+# FND_fits = SEE PLOTTING FUNCTION BELOW (massPlots_KStar_relROOFIT) for the file used.
 
 # ------ Use to plot variables used as 'global' cuts (beam energy, unused shower, etc).  These are unskimmed files. ---------------------
 FND_unSkimmed = "/volatile/halld/home/dbarton/pipkslamb/data/sp18fa18sp20/tree_pipkslamb__B4_M16_M18_FSFlat_sum_*_sp18fa18sp20_40856_73266.root"
@@ -109,9 +111,14 @@ FND_eventSelectionCuts_MC_sp18fa18sp20 = "/volatile/halld/home/dbarton/pipkslamb
 FND_eventSelectionCuts_MC_sp18fa18sp20_THROWN = "/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_THROWN_MC_sp18fa18sp20.root"
 
 # ------ Use to plot final signal distributions that would be used for AmpTools fits (K*892 mass, angular distributions, etc.).  These are the ACTUAL trees fed into AmpTools.  ----
+# --- mandelstam t bins ---
 FND_signalSkims = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_ALLpols.root"
 FND_signalSkims_MC = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root"
 FND_signalSkims_MC_THROWN = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0103_sp18fa18sp20.root"
+# --- cosTheta bins ---
+FND_signalSkims_cosTheta = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_n100p100_ALLpols.root"
+FND_signalSkims_cosTheta_MC = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_n100p100.root"
+FND_signalSkims_cosTheta_MC_THROWN = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_????.root"
 
 # Label each plot as either DATA or Monte Carlo:
 def file_label(fname):
@@ -173,6 +180,9 @@ from plots_helperFunctions import (  # noqa: I001
     log_fit_results,
     vecs_to_tgraph,
     integral_between,
+    make_two_breitwigners_plus_bernstein,
+    make_component_funcs_kstar_2bw,
+    compute_figureOfMerit_kstar_2bw,
     draw_vertical_lines,
     draw_horizontal_lines,
     fs_get_th1,
@@ -3446,7 +3456,7 @@ def massPlots_KStar_FINAL_SELECTION(pdf_path):
 
     
 # ------------------------------------------------------------
-# KSTAR MASS -- FSRoot 2BW + thrown phase-space MC bkg, looped over t-bins
+# KSTAR MASS -- FSRoot FITS(2BW + phase-space_MC_as_bkg), looped over t-bins
 # ------------------------------------------------------------
 def massPlots_KStar_FSROOTrelativisticFit(pdf_path):
 
@@ -3471,45 +3481,21 @@ def massPlots_KStar_FSROOTrelativisticFit(pdf_path):
         p = panels[0]
         p["plot"].cd()
 
-        # ---- data (sideband-subtracted, acceptance-corrected) ----
-        hData_raw = fs_get_th1(
+        hData = fs_get_th1(
             FND_eventSelectionCuts_ALLpols,
             f"MASS({DecayingKShort},{PiPlus1})",
             BINS,
             f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})"
         )
-        hAccMC = fs_get_th1(
-            FND_eventSelectionCuts_MC_sp18fa18sp20,
-            f"MASS({DecayingKShort},{PiPlus1})",
-            BINS,
-            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(KShort,Lambda)"
-        )
-        hGenMC = fs_get_th1(
-            FND_eventSelectionCuts_MC_sp18fa18sp20_THROWN,
-            "MCMASS(2,3)",
-            BINS,
-            f"CUT({trange_thrown})"
-        )
 
-        hEfficiency = hAccMC.Clone(f"hEfficiency_{label}"); keep(hEfficiency)
-        hEfficiency.Divide(hGenMC)
-
-        EFF_MIN = 0.001
-        for i in range(1, hEfficiency.GetNbinsX() + 1):
-            if hGenMC.GetBinContent(i) == 0 or hEfficiency.GetBinContent(i) < EFF_MIN:
-                hEfficiency.SetBinContent(i, 0.0)
-                hEfficiency.SetBinError(i, 0.0)
-
-        hData_accCorr = hData_raw.Clone(f"hData_accCorr_{label}"); keep(hData_accCorr)
-        # hData_accCorr.Divide(hEfficiency)
-        hData_accCorr.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
-        hData_accCorr.SetYTitle("combos / 25 MeV")
-        hData_accCorr.SetLineColor(ROOT.kBlack)
-        hData_accCorr.SetMarkerStyle(20)
-        hData_accCorr.SetMarkerSize(0.7)
+        hData.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
+        hData.SetYTitle("combos / 25 MeV")
+        hData.SetLineColor(ROOT.kBlack)
+        hData.SetMarkerStyle(20)
+        hData.SetMarkerSize(0.7)
 
 
-        # ---- phase-space MC background function template (same binning + selection) ----
+        # # ---- phase-space MC background function template (same binning + selection) ----
         hMCbkg = fs_get_th1(
             FND_eventSelectionCuts_MC_sp18fa18sp20,
             f"MASS({DecayingKShort},{PiPlus1})",
@@ -3517,37 +3503,25 @@ def massPlots_KStar_FSROOTrelativisticFit(pdf_path):
             f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})"
         )
 
-        # ---- thrown phase-space MC background template ----
-        # hMCbkg = fs_get_th1(
-        #     FND_eventSelectionCuts_MC_sp18fa18sp20_THROWN,
-        #     f"MCMASS({DecayingKShort},{PiPlus1})",
-        #     BINS,
-        #     f"CUT({trange_thrown})"
-        # )
-
-        assert hData_accCorr.Integral() > 0,  f"data empty in {label}"
-        assert hMCbkg.Integral() > 0,         f"MC template empty in {label}"
-
         # ---- FSRoot fit: total = sig(2 rel. BW) + bkg(MC template) ----
         ROOT.FSFitUtilities.clear()
         ROOT.FSFitUtilities.createFunction(ROOT.FSFit2RELBW("sig", FIT_LO, FIT_HI))
-        ROOT.FSFitUtilities.setParameters("sig", 50.0, 0.892, 0.050, 20.0, 1.430, 0.100, 0.0)
+        ROOT.FSFitUtilities.setParameters("sig", 50.0, 0.892, 0.050, 20.0, 1.430, 0.100, 0.00)
         ROOT.FSFitUtilities.fixParameter("sig:M1", 0.892)
         ROOT.FSFitUtilities.fixParameter("sig:W1", 0.050)
         ROOT.FSFitUtilities.fixParameter("sig:M2", 1.430)
         ROOT.FSFitUtilities.fixParameter("sig:W2", 0.100)
 
         ROOT.FSFitUtilities.createFunction(ROOT.FSFitHIST("bkg", hMCbkg))
-        ROOT.FSFitUtilities.setParameters("bkg", 0.007)
+        ROOT.FSFitUtilities.setParameters("bkg", 0.0001)
 
         ROOT.FSFitUtilities.createFunction("total", "sig+bkg")
-        ROOT.FSFitUtilities.createDataSet("data", hData_accCorr)
+        ROOT.FSFitUtilities.createDataSet("data", hData)
         ROOT.FSFitUtilities.createMinuit("minuit")
         ROOT.FSFitUtilities.addFitComponent("minuit", "data", "total")
         ROOT.FSFitUtilities.migrad("minuit")
         ROOT.FSFitUtilities.showParameters("total")
 
-        S_scale = ROOT.FSFitUtilities.getParameterValue("bkg:S")
         N1      = ROOT.FSFitUtilities.getParameterValue("sig:N1")
         N2      = ROOT.FSFitUtilities.getParameterValue("sig:N2")
         phi12   = ROOT.FSFitUtilities.getParameterValue("sig:PHI12")
@@ -3559,43 +3533,28 @@ def massPlots_KStar_FSROOTrelativisticFit(pdf_path):
         f_sig   = ROOT.FSFitUtilities.getTF1("sig");   keep(f_sig)
         f_bkg   = ROOT.FSFitUtilities.getTF1("bkg");   keep(f_bkg)
 
-        h_total = hData_accCorr.Clone(f"h_fit_total_{label}"); h_total.Reset(); keep(h_total)
-        h_sig   = hData_accCorr.Clone(f"h_fit_sig_{label}");   h_sig.Reset();   keep(h_sig)
-        h_bkg   = hData_accCorr.Clone(f"h_fit_bkg_{label}");   h_bkg.Reset();   keep(h_bkg)
+        f_bkg.SetLineColor(ROOT.kRed - 3)
+        f_bkg.SetFillColorAlpha(ROOT.kRed - 4, 0.60); f_bkg.SetFillStyle(1001)
+        f_sig.SetLineColor(ROOT.kBlue - 3)
+        f_sig.SetFillColorAlpha(ROOT.kBlue, 0.30);    f_sig.SetFillStyle(1001)
+        f_total.SetLineColor(ROOT.kGreen - 6)
+        f_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50); f_total.SetFillStyle(1001)
 
-        h_total.Add(f_total)
-        h_sig.Add(f_sig)
-        h_bkg.Add(f_bkg)
-
-        h_bkg.SetLineColor(ROOT.kRed - 3)
-        h_bkg.SetFillColorAlpha(ROOT.kRed - 4, 0.60); h_bkg.SetFillStyle(1001)
-        h_sig.SetLineColor(ROOT.kBlue - 3)
-        h_sig.SetFillColorAlpha(ROOT.kBlue, 0.30);    h_sig.SetFillStyle(1001)
-        h_total.SetLineColor(ROOT.kGreen - 6)
-        h_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50); h_total.SetFillStyle(1001)
-
-        ymax = max(hData_accCorr.GetMaximum(), h_total.GetMaximum())
-        hData_accCorr.SetMaximum(1.2 * ymax)
-        hData_accCorr.SetMinimum(0.0)
-
-        hData_accCorr.Draw("pE")
-        h_total.Draw("hist same")
-        h_sig.Draw("hist same")
-        h_bkg.Draw("hist same")
-        hData_accCorr.Draw("pE same")
+        hData.Draw("pE")
+        f_total.Draw("hist same")
+        f_sig.Draw("hist same")
+        f_bkg.Draw("hist same")
+        hData.Draw("pE same")
         p["plot"].Modified(); p["plot"].Update()
-
-        integral_data     = integral_between(hData_accCorr, 0.8, 1.0)
-        integral_totalFit = integral_between(h_total, 0.8, 1.0)
 
         draw_info_pad(
             p["info_main"],
             file_label(FND_eventSelectionCuts_ALLpols),
             legend_items=[
-                (hData_accCorr, f"Data (int 0.8-1.0: {integral_data:.0f})", "pE"),
-                (h_sig,  "Fit signal: 2 rel. BW (interfering)", "f"),
-                (h_bkg,  f"Fit bkg: phase-space MC (S={S_scale:.2f})", "f"),
-                (h_total, f"Total fit: (int 0.8-1.0: {integral_totalFit:.0f})", "f"),
+                (hData, f"Data (int: {integral_between(hData, 0.5, 2.0):.0f})", "pE"),
+                (f_sig,  f"Fit signal: 2 rel. BW (interfering) {integral_between(f_sig, 0.5, 2.0):.0f}", "f"),
+                (f_bkg,  f"Fit bkg: phase-space MC {integral_between(f_bkg, 0.5, 2.0):.0f}", "f"),
+                (f_total, f"Total fit: (int 0.8-1.0: {integral_between(f_total, 0.5, 2.0):.0f})", "f"),
             ],
             notes=[
                 (0.08, f"#bf{{Current t-bin:}} {t_lo} < -t < {t_hi} GeV^{{2}}"),
@@ -3629,261 +3588,461 @@ def massPlots_KStar_FSROOTrelativisticFit(pdf_path):
             notes_step=0.10,
         )
 
-        # fout = ROOT.TFile("plots/kstar_relbw_hists.root", "RECREATE")
-        # hData_accCorr.Write("hData_accCorr")
-        # hEfficiency.Write("hEfficiency")
-        # hGenMC.Write("hGenMC_thrown")
-        # hMCbkg.Write("hMCbkg_template")
-        # h_sig.Write("h_fit_sig")
-        # h_bkg.Write("h_fit_bkg")
-        # h_total.Write("h_fit_total")
-        # f_total.Write("f_total")       # the TF1s too, if you want the fit curves
-        # f_sig.Write("f_sig")
-        # f_bkg.Write("f_bkg")
-        # fout.Close()
-
         c.Print(pdf_path)
         ROOT.FSHistogram.clearHistogramCache()
 
 
 # ------------------------------------------------------------
-# KSTAR MASS PLOTS -- non-relativistic fit
-# ------------------------------------------------------------
-def massPlots_KStar_nonRelFIT(pdf_path):
-    c = ROOT.TCanvas("c_kstar_sidebands", "c_kstar_sidebands", 1000, 1300)
-    keep(c)
-
-    panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
-    p = panels[0]
-    p["plot"].cd()
-
-    hSig = fs_get_th1(
-        FND_eventSelectionCuts_ALLpols,
-        f"MASS({DecayingKShort},{PiPlus1})",
-        "(63,0.634,2.203)",
-        f"CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})"
-    )
-
-    hSig.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
-    hSig.SetYTitle("combos / 25 MeV")
-    hSig.SetLineColor(ROOT.kBlack)
-    hSig.Draw("pE")
-
-    integral_kStarSig  = integral_between(hSig,  0.634,2.203)
-
-    # ----- Fit setup (shared limits)
-    def _apply_kstar_limits(f):
-        f.FixParameter(2, 0.003) # voigt1 sigma - detector res only
-        f.SetParLimits(3, 0.030,  0.200) # voigt1 width - K*(892) PDG ~50 MeV
-        f.FixParameter(6, 0.003) # voigt2 sigma
-        f.SetParLimits(7, 0.050,  0.500) # voigt2 width - K*(1430) is broad
-        for i in range(4):
-            f.SetParLimits(8 + i, 0.0, 1e6)
-
-    def _make_kstar_fit(name, amp2=200.0):
-        return make_two_voigtians_plus_bernstein(
-            name=name, xmin=0.6, xmax=2.5, bern_degree=3,
-            amp1=1000.0, mean1=0.892, sigma1=0.002, width1=0.050,
-            amp2=400.0,  mean2=1.43,  sigma2=0.002, width2=0.200,
-            coeffs=[100.0, 100.0, 100.0, 100.0],
-        )
-
-    fitSig_kstar = _make_kstar_fit("fitSig_kstar_2voigt_bern", amp2=400.0)
-    _apply_kstar_limits(fitSig_kstar)
-    hSig.Fit(fitSig_kstar, "R0")
-    log_fit_results(fitSig_kstar,
-                    hist_name="hSig",
-                    cut_string=f"CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})",
-                    xmin=0.61, xmax=2.3,
-                    logFile=logFile,
-                    notes=["FOM integration range: (0.80, 1.00)"])
-    fitSig_kstar.SetLineColor(ROOT.kMagenta + 2)
-    fitSig_kstar.SetLineWidth(3)
-    fitSig_kstar.Draw("same")
-
-    fit_voigt1, fit_voigt2, fit_bern = make_component_funcs_kstar(fitSig_kstar, xmin=0.61, xmax=2.3, bern_degree=3)
-    fit_voigt1.SetLineColor(ROOT.kOrange)
-    fit_voigt1.SetLineStyle(ROOT.kDotted)
-    fit_voigt1.SetLineWidth(3)
-    fit_voigt2.SetLineColor(ROOT.kOrange)
-    fit_voigt2.SetLineStyle(ROOT.kDotted)
-    fit_voigt2.SetLineWidth(3)
-    fit_bern.SetLineColor(ROOT.kOrange + 7)
-    fit_bern.SetLineStyle(ROOT.kDotted)
-    fit_bern.SetLineWidth(2)
-    fit_voigt1.Draw("same")
-    fit_voigt2.Draw("same")
-    fit_bern.Draw("same")
-
-    p["plot"].Modified()
-    p["plot"].Update()
-
-    xmin, xmax = 0.80, 1.00
-    bin_width = hSig.GetXaxis().GetBinWidth(1)
-
-    S1_h2, S2_h2, S_h2, B_h2, SB_h2, significance_h2, purity_h2 = compute_figureOfMerit_kstar(
-        fitSig_kstar, xmin, xmax, bin_width=bin_width, bern_degree=3
-    )
-
-
-    draw_info_pad(
-        p["info_main"],
-        file_label(FND_eventSelectionCuts_ALLpols),
-        legend_items=[
-            (hSig,         f"M(Ks #pi^{{+}}) total int {integral_kStarSig:.0f} M(0.634,2.203)", "pE"),
-            (fitSig_kstar, "Fit: 2 Voigtians + Bernstein", "l"),
-            (fit_voigt1,   "Fit: Voigtian", "l"),
-            (fit_bern,     "Fit: Bernstein", "l"),
-        ],
-        notes=[
-            (0.08, "Non-relativistic fit"),
-            (0.08, "Integrals: M(Ks #pi^{+}) = (0.8, 1.0) GeV/c^{2}"),
-            (0.08, "K*(892) yield, Sig/Bkg, Purity S/(S+B):"),
-            (0.08, f"Sig. yield: {S1_h2:.0f}  S/B: {SB_h2:.2f}  Purity: {purity_h2:.2f}"),
-        ],
-        legend_box=(0.48, 0.18, 0.96, 0.84),
-        legend_text_size=0.10,
-        label_pos=(0.06, 0.90),
-        label_size=0.10,
-        notes_start_y=0.78,
-        notes_text_size=0.12,
-        notes_step=0.15,
-    )
-    draw_notes_pad(
-        p["info_notes"],
-        title="Cuts used",
-        notes=[
-            (0.08, "Global skim cuts: CUT(tRange0103,chi2DOF,unusedTracks,coherentPeak,targetZ)"),
-            (0.08, "Histogram cuts Sig:  CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)"),
-            (0.10, f"*CUTWT({sidebandCuts}). Sig: {S1_h2:.0f}, Bkg: {B_h2:.0f}"),
-        ],
-        title_pos=(0.06, 0.88),
-        title_size=0.11,
-        notes_start_y=0.72,
-        notes_text_size=0.060,
-        notes_step=0.09,
-    )
-
-    c.Print(pdf_path)
-
-
-# ------------------------------------------------------------
-# ROOFIT KSTAR MASS PLOTS -- RELATIVISTIC FITTING - ROOFIT
+# KSTAR MASS PLOTS -- relativistic 2 Breit-Wigners (Roo2BW port) + Bernstein(q), in-plotter TF1 fit
+# acceptance-corrected data, one page per t-bin
 # ------------------------------------------------------------
 def massPlots_KStar_relROOFIT(pdf_path):
-    c = ROOT.TCanvas("c_kstar_roofit", "c_kstar_roofit", 1000, 1300)
-    keep(c)
 
-    panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
-    p = panels[0]
-    p["plot"].cd()
-
-    roofit_file = ROOT.TFile.Open(FND_fits, "READ")
-    h_Pwave = roofit_file.Get("h_Pwave")
-    h_Pwave.SetDirectory(0)
-
-    curve_total = vecs_to_tgraph(roofit_file, "curve_total_x", "curve_total_y", "curve_total")
-    curve_sig   = vecs_to_tgraph(roofit_file, "curve_sig_x",   "curve_sig_y",   "curve_sig")
-    curve_bkg   = vecs_to_tgraph(roofit_file, "curve_bkg_x",   "curve_bkg_y",   "curve_bkg")
-
-    # Import figures of merit (calculated in C++ RooFit script)
-    fom = roofit_file.Get("figures_of_merit")
-    if fom:
-        S, B, SoverB, purity = fom[0], fom[1], fom[2], fom[3]
-    else:
-        print("WARNING: figures_of_merit not found in ROOT file - run C++ script first")
-        S, B, SoverB, purity = 0., 0., 0., 0.
-
-    roofit_file.Close()
-    keep(h_Pwave)
-
-    h_Pwave.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
-    h_Pwave.SetYTitle("combos / 25 MeV")
-    h_Pwave.SetLineColor(ROOT.kBlack)
-    h_Pwave.SetMinimum(-1.2 * abs(h_Pwave.GetMinimum()))
-    h_Pwave.Draw("pE")
-
-    if curve_total:
-        curve_total.SetLineColor(ROOT.kMagenta + 2)
-        curve_total.SetLineWidth(3)
-        curve_total.Draw("same")
-    if curve_sig:
-        curve_sig.SetLineColor(ROOT.kOrange)
-        curve_sig.SetLineStyle(ROOT.kDotted)
-        curve_sig.SetLineWidth(2)
-        curve_sig.Draw("same")
-    if curve_bkg:
-        curve_bkg.SetLineColor(ROOT.kOrange + 7)
-        curve_bkg.SetLineStyle(ROOT.kDotted)
-        curve_bkg.SetLineWidth(2)
-        curve_bkg.Draw("same")
-
-    integral_kStarSig = integral_between(h_Pwave, 0.634,2.203)
-
-    # draw_vertical_lines(h_Pwave, [0.8, 1.0])
-
-    p["plot"].Modified()
-    p["plot"].Update()
-
-    ylo = p["plot"].GetUymin()
-    yhi = p["plot"].GetUymax()
-    for x in [0.8, 1.0]:
-        ln = ROOT.TLine(x, ylo, x, yhi)
-        ln.SetLineColor(ROOT.kBlue)
-        ln.SetLineWidth(2)
-        ln.Draw("same")
-        keep(ln)
-
-    legend_items = [
-        (h_Pwave,     f"M(Ks #pi^{{+}}) total int {integral_kStarSig:.0f} M(0.634,2.203)", "pE"),
-        (curve_total, "Total Fit: interfering 2 RBW + Bernstein", "l") if curve_total else None,
-        (curve_sig,   "Fit: signal (2 Relativistic BW)",                "l") if curve_sig   else None,
-        (curve_bkg,   "Fit: background (Bernstein)",        "l") if curve_bkg   else None,
+    BINS = "(63,0.634,2.203)"
+    FIT_LO, FIT_HI = 0.64, 1.95        # fit range; FIT_LO must be above K_S pi+ threshold (0.6372)
+    FOM_LO, FOM_HI = 0.80, 1.00        # FOM integration window
+    BERN_DEGREE = 2
+    SPIN2 = 2                          # 2 = K2*(1430); 0 = K0*(1430) (then start width2 ~0.27)
+    FIX_INTERFERENCE = True           # True -> phi = rInt = 0 (incoherent sum)
+    EFF_MIN = 0.001                    # efficiency guard: below this, bin is dropped
+    PLOT_T_BINS = [
+        # ("t0125", "tRange0125", "tRangeTHROWN0125", 0.1, 2.5),
+        ("t0103", "tRange0103", "tRangeTHROWN0103", 0.1, 0.3),
+        # ("t0305", "tRange0305", "tRangeTHROWN0305", 0.3, 0.5),
+        # ("t0507", "tRange0507", "tRangeTHROWN0507", 0.5, 0.7),
+        # ("t0710", "tRange0710", "tRangeTHROWN0710", 0.7, 1.0),
+        # ("t1015", "tRange1015", "tRangeTHROWN1015", 1.0, 1.5),
+        # ("t1525", "tRange1525", "tRangeTHROWN1525", 1.5, 2.5),
     ]
-    legend_items = [item for item in legend_items if item is not None]
 
-    draw_info_pad(
-        p["info_main"],
-        file_label(FND_fits),
-        legend_items=legend_items,
-        notes=[
-            (0.08, "Relativistic BWs + Bernstein Poly (RooFit)"),
-            (0.08, "Integrals: M(Ks #pi^{+}) = (0.8, 1.0) GeV/c^{2}"),
-            (0.08, "K*(892) yield, Sig/Bkg, Purity S/(S+B):"),
-            (0.08, f"Sig. yield: {S:.0f}  S/B: {SoverB:.2f}  Purity: {purity:.2f}"),
-        ],
+    for (label, trange, trange_thrown, t_lo, t_hi) in PLOT_T_BINS:
 
-        # middle pad tweaks
-        legend_box=(0.43, 0.18, 0.96, 0.84),
-        legend_text_size=0.12,
+        c = ROOT.TCanvas(f"c_kstar_relbw_{label}", f"c_kstar_relbw_{label}", 1000, 1300)
+        keep(c)
 
-        label_pos=(0.06, 0.90),
-        label_size=0.16,
+        panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
+        p = panels[0]
+        p["plot"].cd()
 
-        notes_start_y=0.72,
-        notes_text_size=0.10,
-        notes_step=0.13,
-    )
-    draw_notes_pad(
-        p["info_notes"],
-        title="Cuts used",
-        notes=[
-            (0.08, "Global skim cuts: CUT(chi2DOF,unusedTracks,coherentPeak,targetZ)"),
-            (0.08, "Sig skim: CUT(tRange0103,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385)"),
-            (0.08, f"Friend tree skim: CUTWT(rf,KShort,Lambda). Sig: {S:.0f}, Bkg: {B:.0f}"),
-            (0.08, "Histogram cuts: none"),
-        ],
+        # ---- data (sideband-subtracted), accepted MC, thrown MC ----
+        hData_raw = fs_get_th1(
+            FND_eventSelectionCuts_ALLpols,
+            f"MASS({DecayingKShort},{PiPlus1})",
+            BINS,
+            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})"
+        )
+        hAccMC = fs_get_th1(
+            FND_eventSelectionCuts_MC_sp18fa18sp20,
+            f"MASS({DecayingKShort},{PiPlus1})",
+            BINS,
+            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(KShort,Lambda)"
+        )
+        hGenMC = fs_get_th1(
+            FND_eventSelectionCuts_MC_sp18fa18sp20_THROWN,
+            "MCMASS(2,3)",
+            BINS,
+            f"CUT({trange_thrown})"
+        )
 
-        # bottom pad tweaks
-        title_pos=(0.06, 0.88),
-        title_size=0.11,
+        # ---- efficiency = accepted / thrown, with guard ----
+        hEfficiency = hAccMC.Clone(f"hEfficiency_{label}"); keep(hEfficiency)
+        hEfficiency.Divide(hGenMC)
 
-        notes_start_y=0.72,
-        notes_text_size=0.10,
-        notes_step=0.12,
-    )
+        nkilled = 0
+        for i in range(1, hEfficiency.GetNbinsX() + 1):
+            if hGenMC.GetBinContent(i) == 0 or hEfficiency.GetBinContent(i) < EFF_MIN:
+                hEfficiency.SetBinContent(i, 0.0)
+                hEfficiency.SetBinError(i, 0.0)
+                nkilled += 1
+        print(f"[{label}] efficiency guard zeroed {nkilled} bins (EFF_MIN={EFF_MIN})")
 
-    c.Print(pdf_path)
+        # ---- acceptance-corrected data ----
+        hData_accCorr = hData_raw.Clone(f"hData_accCorr_{label}"); keep(hData_accCorr)
+        hData_accCorr.Divide(hEfficiency)
+        hData_accCorr.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
+        hData_accCorr.SetYTitle("corrected yield / 25 MeV")
+        hData_accCorr.SetLineColor(ROOT.kBlack)
+        hData_accCorr.SetMarkerStyle(20)
+        hData_accCorr.SetMarkerSize(0.7)
+        # hData_accCorr.SetMaximum(1.2 * hData_accCorr.GetMaximum())
+        b_lo, b_hi = hData_accCorr.FindBin(FIT_LO), hData_accCorr.FindBin(FIT_HI)
+        ymax = max(hData_accCorr.GetBinContent(i) for i in range(b_lo, b_hi + 1))
+        hData_accCorr.SetMinimum(0.0)
+        hData_accCorr.SetMaximum(1.2 * ymax)
+        hData_accCorr.Draw("pE")
+
+        # integral_kStarSig = integral_between(hData_accCorr, 0.634, 2.203)
+        integral_kStarSig = integral_between(hData_accCorr, FIT_LO, FIT_HI)
+
+        # ----- Fit: 2 relativistic BWs + Bernstein(q)
+        fitSig_kstar = make_two_breitwigners_plus_bernstein(
+            name=f"fitSig_kstar_2bw_bern_{label}", xmin=FIT_LO, xmax=FIT_HI, bern_degree=BERN_DEGREE,
+            mass1=0.89167, width1=0.0514, spin1=1,
+            mass2=1.4273,  width2=0.100,  spin2=SPIN2,
+            scale=0.2, use_q=True,
+            hist=hData_accCorr,              # guesses amp + Bernstein starting values
+            fix_interference=FIX_INTERFERENCE,
+        )
+        fitSig_kstar.SetParLimits(2, 0.030, 0.200)       # K*(892) width, PDG ~51 MeV
+        for i in range(BERN_DEGREE + 1):
+            fitSig_kstar.SetParLimits(8 + i, 0.0, 1e9)   # background >= 0; corrected scale is ~1/eff larger
+
+        bern_init = [fitSig_kstar.GetParameter(8 + i) for i in range(BERN_DEGREE + 1)]
+
+        hData_accCorr.Fit(fitSig_kstar, "R0")
+        log_fit_results(fitSig_kstar,
+                        hist_name=f"hData_accCorr_{label}",
+                        cut_string=f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})",
+                        xmin=FIT_LO, xmax=FIT_HI,
+                        logFile=logFile,
+                        notes=[f"t-bin {label}: {t_lo} < -t < {t_hi}",
+                               f"Acceptance-corrected (EFF_MIN={EFF_MIN}, {nkilled} bins zeroed)",
+                               f"FOM integration range: ({FOM_LO:.2f}, {FOM_HI:.2f})",
+                               f"Relativistic 2BW (spin1=1, spin2={SPIN2}) + Bernstein(q) deg {BERN_DEGREE}"])
+        fitSig_kstar.SetLineColor(ROOT.kMagenta + 2)
+        fitSig_kstar.SetLineWidth(3)
+        fitSig_kstar.Draw("same")
+
+        # components use the stored fit range/config automatically
+        fit_bw1, fit_bw2, fit_int, fit_bern = make_component_funcs_kstar_2bw(fitSig_kstar)
+        for fc in (fit_bw1, fit_bw2):
+            fc.SetLineColor(ROOT.kOrange)
+            fc.SetLineStyle(ROOT.kDotted)
+            fc.SetLineWidth(3)
+        fit_int.SetLineColor(ROOT.kAzure + 1)
+        fit_int.SetLineStyle(ROOT.kDashed)
+        fit_int.SetLineWidth(2)
+        fit_bern.SetLineColor(ROOT.kOrange + 7)
+        fit_bern.SetLineStyle(ROOT.kDotted)
+        fit_bern.SetLineWidth(2)
+        fit_bw1.Draw("same")
+        fit_bw2.Draw("same")
+        # if not FIX_INTERFERENCE:
+        #     fit_int.Draw("same")
+        fit_bern.Draw("same")
+        hData_accCorr.Draw("pE same")        # data points on top
+
+        p["plot"].Modified()
+        p["plot"].Update()
+
+        bin_width = hData_accCorr.GetXaxis().GetBinWidth(1)
+
+        # Bernstein coefficients for the notes pad
+        bern_init_str = ", ".join(f"{v:.1f}" for v in bern_init)
+        bern_fit_str  = ", ".join(
+            f"{fitSig_kstar.GetParameter(8 + i):.1f}#pm{fitSig_kstar.GetParError(8 + i):.1f}"
+            for i in range(BERN_DEGREE + 1)
+        )
+        c0_fit = fitSig_kstar.GetParameter(8)
+        bern_ratio_str = ", ".join(
+            f"c_{{{i}}} = {fitSig_kstar.GetParameter(8 + i) / c0_fit:.4f}"
+            for i in range(BERN_DEGREE + 1)
+        ) if c0_fit > 0 else "n/a"
+
+        S1_h2, S2_h2, Sint_h2, S_h2, B_h2, SB_h2, significance_h2, purity_h2 = compute_figureOfMerit_kstar_2bw(
+            fitSig_kstar, FOM_LO, FOM_HI, bin_width=bin_width
+        )
+
+        # integrals over the full fit range (the fit functions only exist there)
+        S1_full, S2_full, Sint_full, S_full, B_full, *_ = compute_figureOfMerit_kstar_2bw(
+            fitSig_kstar, FIT_LO, FIT_HI, bin_width=bin_width
+        )
+        fit_total_full = S_full + B_full
+
+        legend_items = [
+            (hData_accCorr, f"M(Ks #pi^{{+}}) acc.-corr. int {integral_kStarSig:.0f}", "pE"),
+            (fitSig_kstar,  f"Fit: 2 rel. BW + Bernstein(q), int {fit_total_full:.0f}", "l"),
+            (fit_bw1,       f"Fit: Breit-Wigner, int {S1_full:.0f}", "l"),
+            (fit_bern,      f"Fit: Bernstein(q), int {B_full:.0f}", "l"),
+        ]
+        # if not FIX_INTERFERENCE:
+        #     legend_items.insert(3, (fit_int, f"Fit: interference, int {Sint_full:.0f}", "l"))
+
+        draw_info_pad(
+            p["info_main"],
+            f"{file_label(FND_eventSelectionCuts_ALLpols)}   {t_lo} < -t < {t_hi} GeV^{{2}}",
+            legend_items=legend_items,
+            notes=[
+                (0.08, "Acceptance-corrected, relativistic fit"),
+                (0.08, f"Integrals: M(Ks #pi^{{+}}) = ({FOM_LO:.1f}, {FOM_HI:.1f}) GeV/c^{{2}}"),
+                (0.08, "K*(892) yield, Sig/Bkg, Purity S/(S+B):"),
+                (0.08, f"Sig. yield: {S1_h2:.0f}  S/B: {SB_h2:.2f}  Purity: {purity_h2:.2f}"),
+            ],
+            legend_box=(0.48, 0.18, 0.96, 0.84),
+            legend_text_size=0.10,
+            label_pos=(0.06, 0.90),
+            label_size=0.10,
+            notes_start_y=0.78,
+            notes_text_size=0.12,
+            notes_step=0.15,
+        )
+        draw_notes_pad(
+            p["info_notes"],
+            title="Cuts used",
+            notes=[
+                (0.08, f"Global skim cuts: CUT({trange},chi2DOF,unusedTracks,coherentPeak,targetZ)"),
+                (0.08, "Histogram cuts Sig:  CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)"),
+                (0.10, f"*CUTWT({sidebandCuts}). Sig: {S1_h2:.0f}, Bkg: {B_h2:.0f}"),
+                (0.08, f"Efficiency: acc. MC / thrown CUT({trange_thrown}), EFF_MIN={EFF_MIN}, {nkilled} bins zeroed"),
+                (0.08, f"Bernstein(q) c_{{i}}/c_{{0}} (for AmpTools): {bern_ratio_str}"),
+            ],
+            title_pos=(0.06, 0.88),
+            title_size=0.11,
+            notes_start_y=0.76,
+            notes_text_size=0.070,
+            notes_step=0.09,
+        )
+
+        c.Print(pdf_path)
+
+# # ------------------------------------------------------------
+# # KSTAR MASS PLOTS -- non-relativistic fit
+# # ------------------------------------------------------------
+# def massPlots_KStar_nonRelFIT(pdf_path):
+#     c = ROOT.TCanvas("c_kstar_sidebands", "c_kstar_sidebands", 1000, 1300)
+#     keep(c)
+
+#     panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
+#     p = panels[0]
+#     p["plot"].cd()
+
+#     hSig = fs_get_th1(
+#         FND_eventSelectionCuts_ALLpols,
+#         f"MASS({DecayingKShort},{PiPlus1})",
+#         "(63,0.634,2.203)",
+#         f"CUT(tRange0103,flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})"
+#     )
+
+#     hSig.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
+#     hSig.SetYTitle("combos / 25 MeV")
+#     hSig.SetLineColor(ROOT.kBlack)
+#     hSig.Draw("pE")
+
+#     integral_kStarSig  = integral_between(hSig,  0.634,2.203)
+
+#     # ----- Fit setup (shared limits)
+#     def _apply_kstar_limits(f):
+#         f.FixParameter(2, 0.003) # voigt1 sigma - detector res only
+#         f.SetParLimits(3, 0.030,  0.200) # voigt1 width - K*(892) PDG ~50 MeV
+#         f.FixParameter(6, 0.003) # voigt2 sigma
+#         f.SetParLimits(7, 0.050,  0.500) # voigt2 width - K*(1430) is broad
+#         for i in range(4):
+#             f.SetParLimits(8 + i, 0.0, 1e6)
+
+#     def _make_kstar_fit(name, amp2=200.0):
+#         return make_two_voigtians_plus_bernstein(
+#             name=name, xmin=0.6, xmax=2.5, bern_degree=3,
+#             amp1=1000.0, mean1=0.892, sigma1=0.002, width1=0.050,
+#             amp2=400.0,  mean2=1.43,  sigma2=0.002, width2=0.200,
+#             coeffs=[100.0, 100.0, 100.0, 100.0],
+#         )
+
+#     fitSig_kstar = _make_kstar_fit("fitSig_kstar_2voigt_bern", amp2=400.0)
+#     _apply_kstar_limits(fitSig_kstar)
+#     hSig.Fit(fitSig_kstar, "R0")
+#     log_fit_results(fitSig_kstar,
+#                     hist_name="hSig",
+#                     cut_string=f"CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})",
+#                     xmin=0.61, xmax=2.3,
+#                     logFile=logFile,
+#                     notes=["FOM integration range: (0.80, 1.00)"])
+#     fitSig_kstar.SetLineColor(ROOT.kMagenta + 2)
+#     fitSig_kstar.SetLineWidth(3)
+#     fitSig_kstar.Draw("same")
+
+#     fit_voigt1, fit_voigt2, fit_bern = make_component_funcs_kstar(fitSig_kstar, xmin=0.61, xmax=2.3, bern_degree=3)
+#     fit_voigt1.SetLineColor(ROOT.kOrange)
+#     fit_voigt1.SetLineStyle(ROOT.kDotted)
+#     fit_voigt1.SetLineWidth(3)
+#     fit_voigt2.SetLineColor(ROOT.kOrange)
+#     fit_voigt2.SetLineStyle(ROOT.kDotted)
+#     fit_voigt2.SetLineWidth(3)
+#     fit_bern.SetLineColor(ROOT.kOrange + 7)
+#     fit_bern.SetLineStyle(ROOT.kDotted)
+#     fit_bern.SetLineWidth(2)
+#     fit_voigt1.Draw("same")
+#     fit_voigt2.Draw("same")
+#     fit_bern.Draw("same")
+
+#     p["plot"].Modified()
+#     p["plot"].Update()
+
+#     xmin, xmax = 0.80, 1.00
+#     bin_width = hSig.GetXaxis().GetBinWidth(1)
+
+#     S1_h2, S2_h2, S_h2, B_h2, SB_h2, significance_h2, purity_h2 = compute_figureOfMerit_kstar(
+#         fitSig_kstar, xmin, xmax, bin_width=bin_width, bern_degree=3
+#     )
+
+
+#     draw_info_pad(
+#         p["info_main"],
+#         file_label(FND_eventSelectionCuts_ALLpols),
+#         legend_items=[
+#             (hSig,         f"M(Ks #pi^{{+}}) total int {integral_kStarSig:.0f} M(0.634,2.203)", "pE"),
+#             (fitSig_kstar, "Fit: 2 Voigtians + Bernstein", "l"),
+#             (fit_voigt1,   "Fit: Voigtian", "l"),
+#             (fit_bern,     "Fit: Bernstein", "l"),
+#         ],
+#         notes=[
+#             (0.08, "Non-relativistic fit"),
+#             (0.08, "Integrals: M(Ks #pi^{+}) = (0.8, 1.0) GeV/c^{2}"),
+#             (0.08, "K*(892) yield, Sig/Bkg, Purity S/(S+B):"),
+#             (0.08, f"Sig. yield: {S1_h2:.0f}  S/B: {SB_h2:.2f}  Purity: {purity_h2:.2f}"),
+#         ],
+#         legend_box=(0.48, 0.18, 0.96, 0.84),
+#         legend_text_size=0.10,
+#         label_pos=(0.06, 0.90),
+#         label_size=0.10,
+#         notes_start_y=0.78,
+#         notes_text_size=0.12,
+#         notes_step=0.15,
+#     )
+#     draw_notes_pad(
+#         p["info_notes"],
+#         title="Cuts used",
+#         notes=[
+#             (0.08, "Global skim cuts: CUT(tRange0103,chi2DOF,unusedTracks,coherentPeak,targetZ)"),
+#             (0.08, "Histogram cuts Sig:  CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)"),
+#             (0.10, f"*CUTWT({sidebandCuts}). Sig: {S1_h2:.0f}, Bkg: {B_h2:.0f}"),
+#         ],
+#         title_pos=(0.06, 0.88),
+#         title_size=0.11,
+#         notes_start_y=0.72,
+#         notes_text_size=0.060,
+#         notes_step=0.09,
+#     )
+
+#     c.Print(pdf_path)
+
+
+# ------------------------------------------------------------
+# OLD VERSION (REPLACED WITH HELPER FUNCTIONS 12/2/2026)
+# ROOFIT KSTAR MASS PLOTS -- RELATIVISTIC FITTING - ROOFIT
+# ------------------------------------------------------------
+# def massPlots_KStar_relROOFIT(pdf_path):
+#     c = ROOT.TCanvas("c_kstar_roofit", "c_kstar_roofit", 1000, 1300)
+#     keep(c)
+
+#     panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
+#     p = panels[0]
+#     p["plot"].cd()
+
+#     t_lo, t_hi = "0.1", "0.3"
+#     FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t0103.root"
+#     # FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t0305.root"
+#     # FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t0507.root"
+#     # FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t0710.root"
+#     # FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t1015.root"
+#     # FND_fits = "/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection/1D_fitting/plots/plots_rooFit_kStar_t1525.root"
+#     roofit_file = ROOT.TFile.Open(FND_fits, "READ")
+#     # t-range: must match the t-range in filename above, or else the legend will be wrong
+#     h_Pwave = roofit_file.Get("h_Pwave")
+#     h_Pwave.SetDirectory(0)
+
+#     curve_total = vecs_to_tgraph(roofit_file, "curve_total_x", "curve_total_y", "curve_total")
+#     curve_sig   = vecs_to_tgraph(roofit_file, "curve_sig_x",   "curve_sig_y",   "curve_sig")
+#     curve_bkg   = vecs_to_tgraph(roofit_file, "curve_bkg_x",   "curve_bkg_y",   "curve_bkg")
+
+#     # Import figures of merit (calculated in C++ RooFit script)
+#     fom = roofit_file.Get("figures_of_merit")
+#     if fom:
+#         S, B, SoverB, purity = fom[0], fom[1], fom[2], fom[3]
+#     else:
+#         print("WARNING: figures_of_merit not found in ROOT file - run C++ script first")
+#         S, B, SoverB, purity = 0., 0., 0., 0.
+
+#     roofit_file.Close()
+#     keep(h_Pwave)
+
+#     h_Pwave.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
+#     h_Pwave.SetYTitle("combos / 25 MeV")
+#     h_Pwave.SetLineColor(ROOT.kBlack)
+#     h_Pwave.SetMinimum(-1.2 * abs(h_Pwave.GetMinimum()))
+#     h_Pwave.Draw("pE")
+
+#     if curve_total:
+#         curve_total.SetLineColor(ROOT.kMagenta + 2)
+#         curve_total.SetLineWidth(3)
+#         curve_total.Draw("same")
+#     if curve_sig:
+#         curve_sig.SetLineColor(ROOT.kOrange)
+#         curve_sig.SetLineStyle(ROOT.kDotted)
+#         curve_sig.SetLineWidth(2)
+#         curve_sig.Draw("same")
+#     if curve_bkg:
+#         curve_bkg.SetLineColor(ROOT.kOrange + 7)
+#         curve_bkg.SetLineStyle(ROOT.kDotted)
+#         curve_bkg.SetLineWidth(2)
+#         curve_bkg.Draw("same")
+
+#     integral_kStarSig = integral_between(h_Pwave, 0.634,2.203)
+
+#     # draw_vertical_lines(h_Pwave, [0.8, 1.0])
+
+#     p["plot"].Modified()
+#     p["plot"].Update()
+
+#     ylo = p["plot"].GetUymin()
+#     yhi = p["plot"].GetUymax()
+#     for x in [0.8, 1.0]:
+#         ln = ROOT.TLine(x, ylo, x, yhi)
+#         ln.SetLineColor(ROOT.kBlue)
+#         ln.SetLineWidth(2)
+#         ln.Draw("same")
+#         keep(ln)
+
+#     legend_items = [
+#         (h_Pwave,     f"M(Ks #pi^{{+}}) total int {integral_kStarSig:.0f} M(0.634,2.203)", "pE"),
+#         (curve_total, "Total Fit: interfering 2 RBW + Bernstein", "l") if curve_total else None,
+#         (curve_sig,   "Fit: signal (2 Relativistic BW)",                "l") if curve_sig   else None,
+#         (curve_bkg,   "Fit: background (Bernstein)",        "l") if curve_bkg   else None,
+#     ]
+#     legend_items = [item for item in legend_items if item is not None]
+
+#     draw_info_pad(
+#         p["info_main"],
+#         file_label(FND_fits),
+#         legend_items=legend_items,
+#         notes=[
+#             (0.08, f"#bf{{Current t-bin:}} {t_lo} < -t < {t_hi} GeV^{{2}}"),
+#             (0.08, "Relativistic BWs + Bernstein Poly (RooFit)"),
+#             (0.08, "Integrals: M(Ks #pi^{+}) = (0.8, 1.0) GeV/c^{2}"),
+#             (0.08, "K*(892) yield, Sig/Bkg, Purity S/(S+B):"),
+#             (0.08, f"Sig. yield: {S:.0f}  S/B: {SoverB:.2f}  Purity: {purity:.2f}"),
+#         ],
+
+#         # middle pad tweaks
+#         legend_box=(0.43, 0.18, 0.96, 0.84),
+#         legend_text_size=0.12,
+
+#         label_pos=(0.06, 0.90),
+#         label_size=0.16,
+
+#         notes_start_y=0.72,
+#         notes_text_size=0.10,
+#         notes_step=0.13,
+#     )
+#     draw_notes_pad(
+#         p["info_notes"],
+#         title="Cuts used",
+#         notes=[
+#             (0.08, "Global skim cuts: CUT(chi2DOF,unusedTracks,coherentPeak,targetZ)"),
+#             (0.08, "Sig skim: CUT(tRange0305,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385)"),
+#             (0.08, f"Friend tree skim: CUTWT(rf,KShort,Lambda). Sig: {S:.0f}, Bkg: {B:.0f}"),
+#             (0.08, "Histogram cuts: none"),
+#         ],
+
+#         # bottom pad tweaks
+#         title_pos=(0.06, 0.88),
+#         title_size=0.11,
+
+#         notes_start_y=0.72,
+#         notes_text_size=0.10,
+#         notes_step=0.12,
+#     )
+
+#     c.Print(pdf_path)
 
 # ------------------------------------------------------------
 # KSTAR MASS PLOTS -- DATA and MONTE CARLO
@@ -4444,6 +4603,207 @@ def cosThetaHelicity_KShort_ampToolsSkim(pdf_path):
 
     c.Print(pdf_path)
 
+# ------- cosThetaProduction Event Selection plot --------
+# (production angle of K* in gamma-p CM frame)
+def cosThetaProduction_kStar_eventSelectionSkim(pdf_path):
+    c = ROOT.TCanvas("c_costheta_prod_data", "c_costheta_prod_data", 1000, 1300)
+    keep(c)
+
+    panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
+    p = panels[0]
+    p["plot"].cd()
+
+    COSTHETA_PROD        = f"PRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};GLUEXBEAM)"
+    COSTHETA_PROD_THROWN = f"MCPRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};MCGLUEXBEAM)"
+
+    h1 = fs_get_th1(
+        FND_eventSelectionCuts_ALLpols,
+        COSTHETA_PROD,
+        "(72,-1.0,1.0)",
+        "CUT()"
+    )
+    h2 = fs_get_th1(
+        FND_eventSelectionCuts_MC_sp18fa18sp20,
+        COSTHETA_PROD,
+        "(72,-1.0,1.0)",
+        "CUT()"
+    )
+    h3 = fs_get_th1(
+        FND_eventSelectionCuts_MC_sp18fa18sp20_THROWN,
+        COSTHETA_PROD_THROWN,
+        "(72,-1.0,1.0)",
+        "CUT()"
+    )
+
+    integral_data      = integral_between(h1, -1.0, 1.0)
+    integral_MC        = integral_between(h2, -1.0, 1.0)
+    integral_MC_THROWN = integral_between(h3, -1.0, 1.0)
+
+    XT = "cos#theta_{K*}^{prod} (#gamma p CM)"
+    for h in (h1, h2, h3):
+        h.SetXTitle(XT)
+        h.SetYTitle("Combos / bin")
+        h.GetXaxis().SetNdivisions(505)
+
+    h1.SetLineColor(ROOT.kBlack); h1.SetLineWidth(2)
+    h1.SetMarkerStyle(20); h1.SetMarkerColor(ROOT.kBlack); h1.SetMarkerSize(0.8)
+    h1.SetMinimum(0.0)
+
+    h2.SetLineColor(ROOT.kBlue - 3)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30); h2.SetFillStyle(1001)
+    # scale h2 to match h1 integral for visual comparison
+    h2.Scale(integral_data / integral_MC)
+
+    h3.SetLineColor(ROOT.kGreen - 6)
+    h3.SetFillColorAlpha(ROOT.kGreen - 2, 0.50); h3.SetFillStyle(1001)
+    # scale h3 to match h1 integral for visual comparison
+    h3.Scale(integral_data / integral_MC_THROWN)
+
+    h3.Draw("hist E")
+    h2.Draw("hist E same")
+    h1.Draw("pE same")
+
+    draw_info_pad(
+        p["info_main"],
+        "#bf{Event selection plot (Not acceptance-corrected)}",
+        legend_items=[(h1, "Data", "pE"),
+                      (h2, "Accpted MC", "f"),
+                      (h3, "THROWN MC", "f")],
+        notes=[
+            "K* production angle, #gamma p CM frame",
+            "NOT weighted",
+            "#bf{Data int. (-1.0, 1.0): }"   f"{integral_data:.0f}",
+            "#bf{MC int. (-1.0, 1.0): }"     f"{integral_MC:.0f}",
+            "#bf{THROWN int. (-1.0, 1.0): }" f"{integral_MC_THROWN:.0f}",
+        ],
+        legend_box=(0.55, 0.32, 0.95, 0.80),
+        legend_text_size=0.16,
+        label_pos=(0.06, 0.90),
+        label_size=0.14,
+        notes_start_y=0.66,
+        notes_text_size=0.14,
+        notes_step=0.12,
+    )
+
+    draw_notes_pad(
+        p["info_notes"],
+        title="Cuts used:",
+        notes=[
+            (0.08, "DATA & MC global (skim) cuts: CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,"),
+            (0.10, "targetZ)"),
+            (0.08, "Data skim cuts: CUT()"),
+            (0.08, "THROWN global cuts: CUT(coherentPeakTHROWN)"),
+            (0.08, "Variable: PRODCOSTHETA(K*;#Lambda;beam), boosted to #gamma p CM"),
+        ],
+        title_pos=(0.06, 0.88),
+        title_size=0.11,
+        notes_start_y=0.72,
+        notes_text_size=0.075,
+        notes_step=0.14,
+    )
+
+    c.Print(pdf_path)
+
+# ------- cosThetaProduction AMPTOOLS plot --------
+# (production angle of K* in gamma-p CM frame)
+def cosThetaProduction_kStar_ampToolsSkim(pdf_path):
+    c = ROOT.TCanvas("c_costheta_prod_data", "c_costheta_prod_data", 1000, 1300)
+    keep(c)
+
+    panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
+    p = panels[0]
+    p["plot"].cd()
+
+    COSTHETA_PROD        = f"PRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};GLUEXBEAM)"
+    COSTHETA_PROD_THROWN = f"MCPRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};MCGLUEXBEAM)"
+
+    h1 = fs_get_th1(
+        FND_signalSkims_cosTheta,
+        COSTHETA_PROD,
+        "(72,-1.0,1.0)",
+        "CUT()"
+    )
+    h2 = fs_get_th1(
+        FND_signalSkims_cosTheta_MC,
+        COSTHETA_PROD,
+        "(72,-1.0,1.0)",
+        "CUT()"
+    )
+    h3 = fs_get_th1(
+        FND_signalSkims_cosTheta_MC_THROWN,
+        COSTHETA_PROD_THROWN,
+        "(72,-1.0,1.0)",
+        "CUT()"
+    )
+
+    integral_data      = integral_between(h1, -1.0, 1.0)
+    integral_MC        = integral_between(h2, -1.0, 1.0)
+    integral_MC_THROWN = integral_between(h3, -1.0, 1.0)
+
+    XT = "cos#theta_{K*}^{prod} (#gamma p CM)"
+    for h in (h1, h2, h3):
+        h.SetXTitle(XT)
+        h.SetYTitle("Combos / bin")
+        h.GetXaxis().SetNdivisions(505)
+
+    h1.SetLineColor(ROOT.kBlack); h1.SetLineWidth(2)
+    h1.SetMarkerStyle(20); h1.SetMarkerColor(ROOT.kBlack); h1.SetMarkerSize(0.8)
+    h1.SetMinimum(0.0)
+
+    h2.SetLineColor(ROOT.kBlue - 3)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30); h2.SetFillStyle(1001)
+    # scale h2 to match h1 integral for visual comparison
+    h2.Scale(integral_data / integral_MC)
+
+    h3.SetLineColor(ROOT.kGreen - 6)
+    h3.SetFillColorAlpha(ROOT.kGreen - 2, 0.50); h3.SetFillStyle(1001)
+    # scale h3 to match h1 integral for visual comparison
+    h3.Scale(integral_data / integral_MC_THROWN)
+
+    h3.Draw("hist E")
+    h2.Draw("hist E same")
+    h1.Draw("pE same")
+
+    draw_info_pad(
+        p["info_main"],
+        "#bf{Amptools input files (Not acceptance-corrected, weighted)}",
+        legend_items=[(h1, "Data", "pE"),
+                      (h2, "Accepted MC", "f"),
+                      (h3, "THROWN MC", "f")],
+        notes=[
+            "K* production angle, #gamma p CM frame",
+            "NOT weighted",
+            "#bf{Data int. (-1.0, 1.0): }"   f"{integral_data:.0f}",
+            "#bf{MC int. (-1.0, 1.0): }"     f"{integral_MC:.0f}",
+            "#bf{THROWN int. (-1.0, 1.0): }" f"{integral_MC_THROWN:.0f}",
+        ],
+        legend_box=(0.55, 0.32, 0.95, 0.80),
+        legend_text_size=0.16,
+        label_pos=(0.06, 0.90),
+        label_size=0.14,
+        notes_start_y=0.66,
+        notes_text_size=0.14,
+        notes_step=0.12,
+    )
+
+    draw_notes_pad(
+        p["info_notes"],
+        title="Cuts used:",
+        notes=[
+            (0.08, "DATA & MC global (skim) cuts: CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,"),
+            (0.10, "targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892)"),
+            (0.08, "Data skim cuts: CUT(tRange0110,cosThetaRange_n100p100,rf,KShort,Lambda"),
+            (0.08, "THROWN hist cuts: CUT(tRange0110,cosThetaRange_n100p100,KShort,Lambda)"),
+            (0.08, "Variable: PRODCOSTHETA(K*;#Lambda;beam), boosted to #gamma p CM"),
+        ],
+        title_pos=(0.06, 0.88),
+        title_size=0.11,
+        notes_start_y=0.72,
+        notes_text_size=0.075,
+        notes_step=0.14,
+    )
+
+    c.Print(pdf_path)
 
 
 # ------- cosTheta vs Lambda Pi EVENT SELECTION SKIM --------

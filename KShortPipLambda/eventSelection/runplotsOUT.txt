@@ -1,4 +1,4 @@
-Starting runplots at Thu Aug 20 21:13:03 EDT 2026
+Starting runplots at Tue Dec  8 11:25:17 EST 2026
 
 *******************
 Loading environment
@@ -29,20 +29,28 @@ Re-Linking:
    SRC:  /app/PyAmpTools/utility/gluex_style.h
    DEST: /app/PyAmpTools/external/root/root-6.28.06-gcc11.5.0/include/gluex_style.h
 -- Added above modules to conda environment... ---
-    CREATING HISTOGRAM... FSRootHist:000001   100000000_1100    OKAY           (entries = 8542256)
-    CREATING HISTOGRAM... FSRootHist:000002   100000000_1100    OKAY           (entries = 209688)
-Info in <TCanvas::Print>: pdf file plots/plots.pdf has been created using the current canvas
-    CREATING HISTOGRAM... FSRootHist:000003   100000000_1100    OKAY           (entries = 8542256)
-    CREATING HISTOGRAM... FSRootHist:000004   100000000_1100    OKAY           (entries = 209688)
-    CREATING HISTOGRAM... FSRootHist:000005   100000000_1100    OKAY           (entries = 51788)
+FSTree WARNING:  overwriting four-vector named MCGLUEXBEAM
+Info in <TCanvas::Print>: pdf file plots/plots.pdf has been created
+    CREATING HISTOGRAM... FSRootHist:000001   100000000_1100    OKAY           (entries = 20530)
+    CREATING HISTOGRAM... FSRootHist:000002   100000000_1100    OKAY           (entries = 153064)
+    CREATING HISTOGRAM... FSRootHist:000003   100000000_1100    OKAY           (entries = 33245246)
+ FCN=62.162 FROM MIGRAD    STATUS=CONVERGED     375 CALLS         376 TOTAL
+                     EDM=5.81173e-07    STRATEGY= 1  ERROR MATRIX UNCERTAINTY   1.8 per cent
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  amp          8.99412e+03   5.55048e+02  -2.50592e-01   2.54497e-07
+   2  bw1_mass     8.89658e-01   1.57325e-03  -3.86890e-05  -1.76169e-02
+   3  bw1_width    6.13776e-02   4.49033e-03   9.00603e-06   2.52548e-04
+   4  bw2_mass     1.40891e+00   6.11275e-03  -7.10935e-06  -1.39665e-02
+   5  bw2_width    1.52848e-01   2.85054e-02  -4.92615e-05   5.61867e-03
+   6  bw2_frac     1.66763e-01   2.26618e-02   1.43884e-05  -5.55106e-03
+   7  phi          0.00000e+00     fixed    
+   8  rInt         0.00000e+00     fixed    
+   9  bern_c0      3.14305e+04   3.05102e+03   4.32866e-07   5.25709e-02
+  10  bern_c1      7.64293e+03   5.20377e+03   1.14128e-06  -3.02287e-01
+  11  bern_c2      7.06752e+02   1.21769e+03   2.52762e-07  -1.05375e-01
 Info in <TCanvas::Print>: Current canvas added to pdf file plots/plots.pdf
-    CREATING HISTOGRAM... FSRootHist:000006   100000000_1100    OKAY           (entries = 11460897)
-    CREATING HISTOGRAM... FSRootHist:000007   100000000_1100    OKAY           (entries = 459093)
-    CREATING HISTOGRAM... FSRootHist:000008   100000000_1100    OKAY           (entries = 38659)
-Info in <TCanvas::Print>: Current canvas added to pdf file plots/plots.pdf
-    CREATING HISTOGRAM... FSRootHist:000009   100000000_1100    OKAY           (entries = 8542256)
-    CREATING HISTOGRAM... FSRootHist:000010   100000000_1100    OKAY           (entries = 209688)
-Info in <TCanvas::Print>: Current canvas added to pdf file plots/plots.pdf and file closed
+Info in <TCanvas::Print>: pdf file plots/plots.pdf has been closed
 atiSetup| bash called python3
 
 ------------------------------------------------
@@ -67,4 +75,5 @@ atiSetup| minor warning: Unable to alias URtypes - doesn't exist under ROOT name
 atiSetup| minor warning: Unable to alias URConfig - doesn't exist under ROOT namespace
 atiSetup| minor warning: Unable to alias FSFitPrivate - doesn't exist under ROOT namespace
 atiSetup| minor warning: Unable to alias FSFitFunctions - doesn't exist under ROOT namespace
-Total execution time: 98.7 s
+[t0103] efficiency guard zeroed 5 bins (EFF_MIN=0.001)
+Total execution time: 229.1 s
