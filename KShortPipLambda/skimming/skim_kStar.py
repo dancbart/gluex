@@ -52,12 +52,15 @@ baseDir = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/"
 
 from cuts_kStar import (  # noqa: I001
     ALL_T_BINS, EVENT_SELECTION_T_BINS,
+    ALL_COS_THETA_BINS, COS_THETA_T_BINS,
     setup, setup_genmc,
     generalCuts_eventSelection, thrownCuts_eventSelection,
     KPiSystemCuts, KPiSystemCuts_weights,
     generalCuts_noT,
-    signalCuts, sidebandWeights, sidebandWeights_friendTree,
-    MC_signalCuts, MC_signalWeights_friendTree, MC_thrownCuts,
+    signalCuts, signalCuts_cosThetaBins,
+    sidebandWeights, sidebandWeights_cosThetaBins, sidebandWeights_friendTree,
+    MC_signalCuts, MC_signalCuts_cosThetaBins, MC_signalWeights_friendTree,
+    MC_thrownCuts, MC_thrownCuts_cosThetaBins,
 )
 
 T_BINS = ALL_T_BINS
@@ -238,6 +241,7 @@ def skim_K892_accmc_GENERAL_SKIMS():
 #           with createFriendTree for the weight column.
 # ---------------------------------------------------------
 
+# --- mandelstam t bins --- #
 def skim_K892_data_SIG_BKGND_SKIMS():
     setup(T_BINS, T_BIN_EVENT_SELECTION)
     for (label, t_cut_name, _, lo, hi) in T_BINS:
@@ -264,12 +268,41 @@ def skim_K892_data_SIG_BKGND_SKIMS():
         print(" ".join(cmd))
         subprocess.run(cmd, check=True)
 
+# --- COS_THETA BINS --- #
+def skim_K892_data_SIG_BKGND_SKIMS_cosTheta():
+    setup(T_BINS, T_BIN_EVENT_SELECTION)
+    for (t_label, t_cut_name, _, _lo, _hi) in COS_THETA_T_BINS:
+        for (cos_label, cosTheta_cut_name, _, _clo, _chi) in ALL_COS_THETA_BINS:
+            signalCuts_t      = signalCuts_cosThetaBins.format(t_cut_name=t_cut_name, cosTheta_cut_name=cosTheta_cut_name)
+            sidebandWeights_t = sidebandWeights_cosThetaBins.format(t_cut_name=t_cut_name, cosTheta_cut_name=cosTheta_cut_name)
+
+            signal_files = []
+            for (pol_label, _, general_out) in POLS_GENERAL:
+                signal_out = f"{baseDir}tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_{t_label}_{cos_label}_{pol_label}.root"
+                bkgnd_out  = f"{baseDir}tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_{t_label}_{cos_label}_{pol_label}.root"
+
+                ROOT.FSModeTree.skimTree(general_out, NT, "", signal_out, signalCuts_t)
+                ROOT.FSModeTree.skimTree(general_out, NT, "", bkgnd_out,  sidebandWeights_t)
+                friendTreeContents = [(ROOT.TString("weight"), ROOT.TString(sidebandWeights_friendTree))]
+                ROOT.FSModeTree.createFriendTree(bkgnd_out, NT, "", "weight", friendTreeContents)
+
+                signal_files.append(signal_out)
+
+            allpols_out = f"{baseDir}tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_{t_label}_{cos_label}_ALLpols.root"
+            if os.path.exists(allpols_out):
+                os.remove(allpols_out)
+            cmd = ["hadd", "-f", allpols_out] + signal_files
+            print(f"Merging cosTheta signal skims for {t_label} {cos_label}:")
+            print(" ".join(cmd))
+            subprocess.run(cmd, check=True)
+
 
 # ---------------------------------------------------------
 # AMPTOOLS MC SKIMS — loop over T_BINS
 # Reads from general-skim files (accmc) or raw thrown files (genmc).
 # ---------------------------------------------------------
 
+# --- mandelstam t bins --- #
 def skim_K892_accmc():
     """
     For each t-bin: signal skim + friend-tree weight from the
@@ -308,17 +341,60 @@ def skim_K892_genmc():
         print(" ".join(cmd))
         subprocess.run(cmd, check=True)
 
+# --- COS_THETA BINS --- #
+def skim_K892_accmc_cosTheta():
+    """
+    For each cosTheta bin (fixed t-bin from COS_THETA_T_BINS): signal skim +
+    friend-tree weight from the combined general-skim file.
+    """
+    setup(T_BINS, T_BIN_EVENT_SELECTION)
+    for (t_label, t_cut_name, _, _lo, _hi) in COS_THETA_T_BINS:
+        for (cos_label, cosTheta_cut_name, _, _clo, _chi) in ALL_COS_THETA_BINS:
+            MC_signalCuts_t = MC_signalCuts_cosThetaBins.format(t_cut_name=t_cut_name, cosTheta_cut_name=cosTheta_cut_name)
+
+            accmc_out = f"{baseDir}tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_{t_label}_{cos_label}.root"
+            ROOT.FSModeTree.skimTree(FND_generalCuts_MC_sp18fa18sp20, NT, "", accmc_out, MC_signalCuts_t)
+            friendTreeContentsMC = [(ROOT.TString("weight"), ROOT.TString(MC_signalWeights_friendTree))]
+            ROOT.FSModeTree.createFriendTree(accmc_out, NT, "", "weight", friendTreeContentsMC)
+
+
+def skim_K892_genmc_cosTheta():
+    """
+    For each cosTheta bin (fixed t-bin from COS_THETA_T_BINS): skim each thrown
+    period, then hadd into one genmc file per bin.
+    """
+    setup_genmc(T_BINS, T_BIN_EVENT_SELECTION)
+    for (t_label, _, thrown_t_cut_name, _lo, _hi) in COS_THETA_T_BINS:
+        for (cos_label, _, cosTheta_thrown_cut_name, _clo, _chi) in ALL_COS_THETA_BINS:
+            MC_thrownCuts_t = MC_thrownCuts_cosThetaBins.format(thrown_t_cut_name=thrown_t_cut_name, cosTheta_cut_name=cosTheta_thrown_cut_name)
+
+            period_files = []
+            for (period_label, _, fnd_thrown, _) in MC_PERIODS_GENERAL:
+                thrown_out = f"{baseDir}tree_pipkslamb_THROWN_SKIM_K892_{t_label}_{cos_label}_{period_label}.root"
+                print(f"Skimming cosTheta genmc [{t_label} {cos_label}] {period_label}: {fnd_thrown} --> {thrown_out}")
+                ROOT.FSModeTree.skimTree(fnd_thrown, NT, "", thrown_out, MC_thrownCuts_t)
+                period_files.append(thrown_out)
+
+            genmc_out = f"{baseDir}tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_{t_label}_{cos_label}_sp18fa18sp20.root"
+            cmd = ["hadd", "-f", genmc_out] + period_files
+            print(f"Merging cosTheta genmc skims for {t_label} {cos_label}:")
+            print(" ".join(cmd))
+            subprocess.run(cmd, check=True)
+
 
 def skim_K892():
     # skim_DATA_EVENT_SELECTION_SKIMS()
     # skim_MONTE_CARLO_EVENT_SELECTION_SKIMS()
     # skim_THROWN_MC_EVENT_SELECTION_SKIMS()
-    skim_DATA_KPI_SYSTEM_SKIMS()
+    # skim_DATA_KPI_SYSTEM_SKIMS()
     # skim_K892_data_GENERAL_SKIMS()
     # skim_K892_accmc_GENERAL_SKIMS()
     # skim_K892_data_SIG_BKGND_SKIMS()
+    # skim_K892_data_SIG_BKGND_SKIMS_cosTheta()
     # skim_K892_accmc()
+    # skim_K892_accmc_cosTheta()
     # skim_K892_genmc()
+    skim_K892_genmc_cosTheta()
 
 if __name__ == "__main__":
     skim_K892()

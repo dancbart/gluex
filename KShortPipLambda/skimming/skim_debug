@@ -1,0 +1,7 @@
+python3 << 'EOF'
+import sys
+sys.path.insert(0, '/work/halld/home/dbarton/gluex/KShortPipLambda/libraries')
+import importlib.util
+spec = importlib.util.find_spec('cuts_kStar')
+print(spec.origin)
+EOF

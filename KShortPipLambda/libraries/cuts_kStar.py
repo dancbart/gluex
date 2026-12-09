@@ -40,6 +40,8 @@ PiPlus2        = "2a"
 PiMinus1       = "2b"
 PiPlus1        = "3"
 
+GLUEXBEAM = "GLUEXBEAM"
+
 
 # =========================================================
 # MASTER T-BIN LISTS
@@ -61,12 +63,30 @@ EVENT_SELECTION_T_BINS = [
 
 ALL_T_BINS = [
     ("t0125", "tRange0125", "tRangeTHROWN0125", 0.1, 2.5),
+    ("t0110", "tRange0110", "tRangeTHROWN0110", 0.1, 1.0),
     ("t0103", "tRange0103", "tRangeTHROWN0103", 0.1, 0.3),
     ("t0305", "tRange0305", "tRangeTHROWN0305", 0.3, 0.5),
     ("t0507", "tRange0507", "tRangeTHROWN0507", 0.5, 0.7),
     ("t0710", "tRange0710", "tRangeTHROWN0710", 0.7, 1.0),
     ("t1015", "tRange1015", "tRangeTHROWN1015", 1.0, 1.5),
     ("t1525", "tRange1525", "tRangeTHROWN1525", 1.5, 2.5),
+]
+
+COS_THETA_T_BINS = [
+    ("t0110", "tRange0110", "tRangeTHROWN0110", 0.1, 1.0),
+    ("t0125", "tRange0125", "tRangeTHROWN0125", 0.1, 2.5),
+]
+
+ALL_COS_THETA_BINS = [
+    ("cosTheta_n100p100", "cosThetaRange_n100p100", "cosThetaRangeTHROWN_n100p100", -1.00,  1.00),
+    ("cosTheta_n100n075", "cosThetaRange_n100n075", "cosThetaRangeTHROWN_n100n075", -1.00, -0.75),
+    ("cosTheta_n075n050", "cosThetaRange_n075n050", "cosThetaRangeTHROWN_n075n050", -0.75, -0.50),
+    ("cosTheta_n050n025", "cosThetaRange_n050n025", "cosThetaRangeTHROWN_n050n025", -0.50, -0.25),
+    ("cosTheta_n025p000", "cosThetaRange_n025p000", "cosThetaRangeTHROWN_n025p000", -0.25,  0.00),
+    ("cosTheta_p000p025", "cosThetaRange_p000p025", "cosThetaRangeTHROWN_p000p025",  0.00,  0.25),
+    ("cosTheta_p025p050", "cosThetaRange_p025p050", "cosThetaRangeTHROWN_p025p050",  0.25,  0.50),
+    ("cosTheta_p050p075", "cosThetaRange_p050p075", "cosThetaRangeTHROWN_p050p075",  0.50,  0.75),
+    ("cosTheta_p075p100", "cosThetaRange_p075p100", "cosThetaRangeTHROWN_p075p100",  0.75,  1.00),
 ]
 
 
@@ -104,6 +124,12 @@ def setup(t_bins, event_selection_t_bins):
         ROOT.FSCut.defineCut(t_cut_name,
             f"abs(-1*MASS2(GLUEXTARGET,-{DecayingLambda}))>{lo} && "
             f"abs(-1*MASS2(GLUEXTARGET,-{DecayingLambda}))<{hi}")
+
+    # --- Production angle cut (between upper vertex (K*) and beam) ---
+    for (label, cosTheta_cut_name, _, lo, hi) in ALL_COS_THETA_BINS:
+        ROOT.FSCut.defineCut(cosTheta_cut_name,
+            f"PRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};GLUEXBEAM)>{lo} && "
+            f"PRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};GLUEXBEAM)<{hi}")
 
     # --- all other cuts ---
     ROOT.FSCut.defineCut("rf", "abs(RFDeltaT)<2.004", "abs(RFDeltaT)>6.0&&abs(RFDeltaT)<18.0", 1.0/6.0)
@@ -149,7 +175,15 @@ def setup_genmc(t_bins, event_selection_t_bins):
     for (label, _, thrown_t_cut_name, lo, hi) in t_bins + event_selection_t_bins:
         ROOT.FSCut.defineCut(thrown_t_cut_name,
             f"abs(-1*MCMASS2(GLUEXTARGET,-1))>{lo} && "
-            f"abs(-1*MCMASS2(GLUEXTARGET,-1))<{hi}")
+            f"abs(-1*MCMASS2(GLUEXTARGET,-1))<{hi}")            
+
+    # --- Production angle cut (between upper vertex (K*) and beam) ---
+    ROOT.FSTree.defineFourVector("MCGLUEXBEAM", "MCEnPB", "MCPxPB", "MCPyPB", "MCPzPB")
+    MCGLUEXBEAM = "MCGLUEXBEAM"
+    for (label, _, cosTheta_cut_name_THROWN, lo, hi) in ALL_COS_THETA_BINS:
+        ROOT.FSCut.defineCut(cosTheta_cut_name_THROWN,
+            f"MCPRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};{MCGLUEXBEAM})>{lo} && "
+            f"MCPRODCOSTHETA({DecayingKShort},{PiPlus1};{DecayingLambda};{MCGLUEXBEAM})<{hi}")
 
     # --- all other cuts ---
     ROOT.FSCut.defineCut("KShortTHROWN",
@@ -202,19 +236,23 @@ generalCuts_noT = "CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,fligh
 
 # Signal / sideband skims: t-bin cut strings built dynamically per bin inside loops.
 # Usage:  signalCuts_t = signalCuts.format(t_cut_name=t_cut_name)
-signalCuts                 = "CUT({t_cut_name},rf,KShort,Lambda)"
-sidebandWeights            = "CUT({t_cut_name})*CUTSBWT(rf,KShort,Lambda)"
-sidebandWeights_friendTree = "CUTSBWT(rf,KShort,Lambda)"  # no t_cut_name needed here
+signalCuts                    = "CUT({t_cut_name},rf,KShort,Lambda)"
+signalCuts_cosThetaBins       = "CUT({t_cut_name},{cosTheta_cut_name},rf,KShort,Lambda)"
+sidebandWeights               = "CUT({t_cut_name})*CUTSBWT(rf,KShort,Lambda)"
+sidebandWeights_cosThetaBins  = "CUT({t_cut_name},{cosTheta_cut_name})*CUTSBWT(rf,KShort,Lambda)"
+sidebandWeights_friendTree    = "CUTSBWT(rf,KShort,Lambda)"  # no t_cut_name needed here
 
 # MC signal skim.
 # Usage:  MC_signalCuts_t = MC_signalCuts.format(t_cut_name=t_cut_name)
-MC_signalCuts               = "CUT({t_cut_name},KShort,Lambda)"
+MC_signalCuts                 = "CUT({t_cut_name},KShort,Lambda)"
+MC_signalCuts_cosThetaBins    = "CUT({t_cut_name},{cosTheta_cut_name},KShort,Lambda)"
 # MC background skim not used — MC sideband weights applied to signal file via friend tree instead.
-MC_signalWeights_friendTree = "CUTWT(KShort,Lambda)"  # no t_cut_name needed here
+MC_signalWeights_friendTree   = "CUTWT(KShort,Lambda)"  # no t_cut_name needed here
 
 # MC thrown skim (no RF cut, no signal-cleaning cuts — preserves full phase space for acceptance corrections).
 # Usage:  MC_thrownCuts_t = MC_thrownCuts.format(thrown_t_cut_name=thrown_t_cut_name)
-MC_thrownCuts = "CUT({thrown_t_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN)"
+MC_thrownCuts                 = "CUT({thrown_t_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN)"
+MC_thrownCuts_cosThetaBins    = "CUT({thrown_t_cut_name},{cosTheta_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN)"
 
 # ----------- USE FOR EVENT SELECTION PLOTS ------------ #
 # Like signalCuts / MC_signalCuts but with selectKSTAR892 included,

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SIF="/w/halld-scshelf2101/lng/WORK/PyAmpTools9/pyamptools.sif"
+BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/scratch"
+WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/skimming"
+LOGFILE="$WORKDIR/rankLOG.txt"
+
+# ------------------------------------------------------------
+# If not already running in background, re-launch with nohup
+# ------------------------------------------------------------
+if [[ "${RUNRANKS_NOHUP:-0}" != "1" ]]; then
+    echo "Starting runRANKS in background..."
+    echo "Log file: $LOGFILE"
+
+    export RUNRANKS_NOHUP=1
+    nohup "$0" "$@" > "$LOGFILE" 2>&1 &
+
+    disown
+    exit 0
+fi
+
+# ------------------------------------------------------------
+# Actual work starts here (background process)
+# ------------------------------------------------------------
+echo "=================================================="
+echo "runRANKS started: $(date)"
+echo "Host: $(hostname)"
+echo "Working dir: $WORKDIR"
+echo "=================================================="
+
+apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
+  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 -u rank_kStar.py; sync; sleep 0.1"
+
+status=$?
+
+echo "=================================================="
+echo "runRANKS finished: $(date)"
+echo "Exit status: $status"
+echo "=================================================="
+
+exit $status

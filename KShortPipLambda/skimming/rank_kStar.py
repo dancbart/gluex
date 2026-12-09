@@ -88,7 +88,7 @@ def rank_accmc():
 
 
 def rank_kStar():
-    # rank_data()
+    rank_data()
     rank_accmc()
 
 

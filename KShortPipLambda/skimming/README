@@ -1,0 +1,4 @@
+To prepare datasets to be fed into analysis (plotting, fitting with AmpTools, etc.), do this first:
+
+1) run rank_kStar.py. This creates the friend trees which select the combo per event with the best Chi2.
+2) run skim_kStar.py.  This creates all the normal skimmed files (event selection skims, AmpTools input skims), and includes a cut for "best combo" utilizing the friend tree in 1) above.

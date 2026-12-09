@@ -1,5 +1,5 @@
 ==================================================
-runSKIMS started: Wed Oct 21 17:37:56 EDT 2026
+runSKIMS started: Fri Nov 13 10:48:37 EST 2026
 Host: ifarm2402.jlab.org
 Working dir: /work/halld/home/dbarton/gluex/KShortPipLambda/skimming
 ==================================================
@@ -57,161 +57,1339 @@ atiSetup| minor warning: Unable to alias URtypes - doesn't exist under ROOT name
 atiSetup| minor warning: Unable to alias URConfig - doesn't exist under ROOT namespace
 atiSetup| minor warning: Unable to alias FSFitPrivate - doesn't exist under ROOT namespace
 atiSetup| minor warning: Unable to alias FSFitFunctions - doesn't exist under ROOT namespace
+Skimming cosTheta genmc [t0110 cosTheta_n100p100] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp18.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0125.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp18.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>0.1&&abs(-1*MASS2(-1,GLUEXTARGET))<2.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<2.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	43,375,658
 
 Number of entries kept:
-	62,003
+	2,020,190
 
 Skim Ratio:
-	0.00467403
+	0.0465743
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0125.root.weight
+Skimming cosTheta genmc [t0110 cosTheta_n100p100] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_fa18.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0103.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_fa18.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>0.1&&abs(-1*MASS2(-1,GLUEXTARGET))<0.3))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<0.3))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	30,472,734
 
 Number of entries kept:
-	6,157
+	1,426,768
 
 Skim Ratio:
-	0.000464139
+	0.0468211
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0103.root.weight
+Skimming cosTheta genmc [t0110 cosTheta_n100p100] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp20.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0305.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp20.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>0.3&&abs(-1*MASS2(-1,GLUEXTARGET))<0.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>0.3&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<0.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	87,874,405
 
 Number of entries kept:
-	11,858
+	4,887,469
 
 Skim Ratio:
-	0.000893903
+	0.0556188
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0305.root.weight
+Merging cosTheta genmc skims for t0110 cosTheta_n100p100:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n100p100_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n100p100_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100p100_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n100p100_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_n100n075] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp18.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0507.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp18.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>0.5&&abs(-1*MASS2(-1,GLUEXTARGET))<0.7))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>0.5&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<0.7))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	43,375,658
 
 Number of entries kept:
-	11,380
+	0
 
 Skim Ratio:
-	0.00085787
+	0
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0507.root.weight
+Skimming cosTheta genmc [t0110 cosTheta_n100n075] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_fa18.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0710.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_fa18.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>0.7&&abs(-1*MASS2(-1,GLUEXTARGET))<1.0))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>0.7&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<1.0))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	30,472,734
 
 Number of entries kept:
-	13,300
+	0
 
 Skim Ratio:
-	0.00100261
+	0
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t0710.root.weight
+Skimming cosTheta genmc [t0110 cosTheta_n100n075] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp20.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t1015.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp20.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>1.0&&abs(-1*MASS2(-1,GLUEXTARGET))<1.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>1.0&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<1.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	87,874,405
 
 Number of entries kept:
-	11,594
+	0
 
 Skim Ratio:
-	0.000874002
+	0
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t1015.root.weight
+Merging cosTheta genmc skims for t0110 cosTheta_n100n075:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n100n075_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n100n075_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n100n075_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n100n075_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_n075n050] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp18.root
 
 Copying File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols.root (tree = ntFSGlueX_100000000_1100)
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
 To File:
-	/volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t1525.root
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp18.root
 
 Original selection criteria:
-	((abs(MASS(2)-0.4976)<0.03)&&(abs(MASS(1)-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&(MASS(1,3)>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*MASS2(-1,GLUEXTARGET))>1.5&&abs(-1*MASS2(-1,GLUEXTARGET))<2.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
 
 Modified selection criteria:
-	((abs((sqrt(pow(((EnP2)),2)-pow(((PxP2)),2)-pow(((PyP2)),2)-pow(((PzP2)),2)))-0.4976)<0.03)&&(abs((sqrt(pow(((EnP1)),2)-pow(((PxP1)),2)-pow(((PyP1)),2)-pow(((PzP1)),2)))-1.115)<0.010)&&(VeeLP2>2.0)&&(VeeLP1>2.0)&&((sqrt(pow(((EnP1+EnP3)),2)-pow(((PxP1+PxP3)),2)-pow(((PyP1+PyP3)),2)-pow(((PzP1+PzP3)),2)))>2.00)&&(abs(RFDeltaT)<2.004)&&(abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))>1.5&&abs(-1*(pow(((-EnP1+0.938272)),2)-pow(((-PxP1+0.0)),2)-pow(((-PyP1+0.0)),2)-pow(((-PzP1+0.0)),2)))<2.5))
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
 
 Number of entries to skim:
-	13,265,420
+	43,375,658
 
 Number of entries kept:
-	7,714
+	0
 
 Skim Ratio:
-	0.000581512
+	0
 
-creating friend tree in file:   /volatile/halld/home/dbarton/pipkslamb/skims/tree_pipkslamb__B4_M16_M18_EVENT_SELECTION_SKIM_ALLpols_KPiSystem_t1525.root.weight
+Skimming cosTheta genmc [t0110 cosTheta_n075n050] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_n075n050] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0110 cosTheta_n075n050:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n075n050_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n075n050_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n075n050_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n075n050_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_n050n025] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_n050n025] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_n050n025] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0110 cosTheta_n050n025:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n050n025_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n050n025_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n050n025_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n050n025_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_n025p000] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_n025p000] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_n025p000] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0110 cosTheta_n025p000:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n025p000_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n025p000_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_n025p000_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_n025p000_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_p000p025] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_p000p025] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_p000p025] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0110 cosTheta_p000p025:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p000p025_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p000p025_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p000p025_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p000p025_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_p025p050] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_p025p050] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0110 cosTheta_p025p050] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0110 cosTheta_p025p050:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p025p050_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p025p050_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p025p050_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p025p050_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_p050p075] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	4
+
+Skim Ratio:
+	9.22176e-08
+
+Skimming cosTheta genmc [t0110 cosTheta_p050p075] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	1
+
+Skim Ratio:
+	3.28162e-08
+
+Skimming cosTheta genmc [t0110 cosTheta_p050p075] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	4
+
+Skim Ratio:
+	4.55195e-08
+
+Merging cosTheta genmc skims for t0110 cosTheta_p050p075:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p050p075_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p050p075_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p050p075_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p050p075_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0110 cosTheta_p075p100] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	2,020,186
+
+Skim Ratio:
+	0.0465742
+
+Skimming cosTheta genmc [t0110 cosTheta_p075p100] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	1,426,767
+
+Skim Ratio:
+	0.0468211
+
+Skimming cosTheta genmc [t0110 cosTheta_p075p100] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<1.0))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<1.0))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	4,887,465
+
+Skim Ratio:
+	0.0556188
+
+Merging cosTheta genmc skims for t0110 cosTheta_p075p100:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p075p100_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p075p100_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0110_cosTheta_p075p100_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p075p100_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_n100p100] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	2,323,649
+
+Skim Ratio:
+	0.0535703
+
+Skimming cosTheta genmc [t0125 cosTheta_n100p100] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	1,641,504
+
+Skim Ratio:
+	0.053868
+
+Skimming cosTheta genmc [t0125 cosTheta_n100p100] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	5,623,069
+
+Skim Ratio:
+	0.0639898
+
+Merging cosTheta genmc skims for t0125 cosTheta_n100p100:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n100p100_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n100p100_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100p100_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n100p100_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_n100n075] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n100n075] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n100n075] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-1.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-1.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0125 cosTheta_n100n075:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n100n075_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n100n075_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n100n075_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n100n075_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_n075n050] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n075n050] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n075n050] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0125 cosTheta_n075n050:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n075n050_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n075n050_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n075n050_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n075n050_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_n050n025] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n050n025] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n050n025] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<-0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<-0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0125 cosTheta_n050n025:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n050n025_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n050n025_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n050n025_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n050n025_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_n025p000] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n025p000] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_n025p000] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>-0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>-0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0125 cosTheta_n025p000:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n025p000_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n025p000_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_n025p000_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_n025p000_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_p000p025] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_p000p025] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_p000p025] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.0&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.25)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.0&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.25)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Merging cosTheta genmc skims for t0125 cosTheta_p000p025:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p000p025_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p000p025_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p000p025_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p000p025_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_p025p050] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_p025p050] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	0
+
+Skim Ratio:
+	0
+
+Skimming cosTheta genmc [t0125 cosTheta_p025p050] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.25&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.5)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.25&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.5)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	1
+
+Skim Ratio:
+	1.13799e-08
+
+Merging cosTheta genmc skims for t0125 cosTheta_p025p050:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p025p050_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p025p050_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p025p050_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p025p050_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_p050p075] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	50,143
+
+Skim Ratio:
+	0.00115602
+
+Skimming cosTheta genmc [t0125 cosTheta_p050p075] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	35,683
+
+Skim Ratio:
+	0.00117098
+
+Skimming cosTheta genmc [t0125 cosTheta_p050p075] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.5&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<0.75)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.5&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<0.75)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	122,752
+
+Skim Ratio:
+	0.0013969
+
+Merging cosTheta genmc skims for t0125 cosTheta_p050p075:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p050p075_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p050p075_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p050p075_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p050p075_sp18fa18sp20.root:/
+Skimming cosTheta genmc [t0125 cosTheta_p075p100] sp18: /volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	43,375,658
+
+Number of entries kept:
+	2,273,506
+
+Skim Ratio:
+	0.0524143
+
+Skimming cosTheta genmc [t0125 cosTheta_p075p100] fa18: /volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_fa18.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/fall2018/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_fa18.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	30,472,734
+
+Number of entries kept:
+	1,605,821
+
+Skim Ratio:
+	0.052697
+
+Skimming cosTheta genmc [t0125 cosTheta_p075p100] sp20: /volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root --> /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp20.root
+
+Copying File:
+	/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS10092026/root/thrown/flatten/tree_thrown_gen_amp_V2_FSflat_sum.root (tree = ntFSGlueX_100000000_1100)
+To File:
+	/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp20.root
+
+Original selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)>0.75&&MCPRODCOSTHETA(2,3;1;MCGLUEXBEAM)<1.0)&&(MCMASS(2,3)>0.80&&MCMASS(2,3)<1.00)&&(abs(-1*MCMASS2(GLUEXTARGET,-1))>0.1&&abs(-1*MCMASS2(GLUEXTARGET,-1))<2.5))
+
+Modified selection criteria:
+	((MCEnPB>8.2&&MCEnPB<8.6)&&(FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))>0.75&&FSMath::prodcostheta((MCPxP2+MCPxP3),(MCPyP2+MCPyP3),(MCPzP2+MCPzP3),(MCEnP2+MCEnP3),(MCPxP1),(MCPyP1),(MCPzP1),(MCEnP1),(MCPxPB),(MCPyPB),(MCPzPB),(MCEnPB))<1.0)&&((sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))>0.80&&(sqrt(pow(((MCEnP2+MCEnP3)),2)-pow(((MCPxP2+MCPxP3)),2)-pow(((MCPyP2+MCPyP3)),2)-pow(((MCPzP2+MCPzP3)),2)))<1.00)&&(abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))>0.1&&abs(-1*(pow(((-MCEnP1+0.938272)),2)-pow(((-MCPxP1+0.0)),2)-pow(((-MCPyP1+0.0)),2)-pow(((-MCPzP1+0.0)),2)))<2.5))
+
+Number of entries to skim:
+	87,874,405
+
+Number of entries kept:
+	5,500,316
+
+Skim Ratio:
+	0.0625929
+
+Merging cosTheta genmc skims for t0125 cosTheta_p075p100:
+hadd -f /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p075p100_sp18fa18sp20.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_fa18.root /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp20.root
+hadd Target file: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p075p100_sp18fa18sp20.root
+hadd compression setting for all output: 1
+hadd Source file 1: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp18.root
+hadd Source file 2: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_fa18.root
+hadd Source file 3: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_THROWN_SKIM_K892_t0125_cosTheta_p075p100_sp20.root
+hadd Target path: /work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0125_cosTheta_p075p100_sp18fa18sp20.root:/
 ==================================================
-runSKIMS finished: Wed Oct 21 17:45:47 EDT 2026
+runSKIMS finished: Fri Nov 13 12:51:05 EST 2026
 Exit status: 0
 ==================================================
