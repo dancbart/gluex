@@ -7,7 +7,8 @@ from datetime import datetime
 timestamp  = datetime.today().strftime("%Y%m%d_%H%M%S")
 
 baseDir    = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/"
-configDir  = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config/"
+configDir  = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M064118/"
+fitFolder = "fits/K892_M064118"
 configFiles = sorted([f for f in os.listdir(configDir) if f.endswith(".cfg")])
 
 num_fits      = 30
@@ -23,7 +24,7 @@ for configFile in configFiles:
     cfgName    = os.path.splitext(configFile)[0]
     workflow   = "%s_%s" % (cfgName, timestamp)
     configPath = os.path.join(configDir, configFile)
-    outputDir  = os.path.join(baseDir, "fits", workflow)
+    outputDir  = os.path.join(baseDir, fitFolder, workflow)
     farmoutDir = "/farm_out/dbarton/%s" % workflow
 
     os.makedirs(outputDir,  exist_ok=True)

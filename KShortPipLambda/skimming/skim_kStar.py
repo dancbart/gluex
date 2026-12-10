@@ -118,6 +118,7 @@ POLS_GENERAL = [
     ("pol135", FND135, FND135_generalCuts),
 ]
 
+
 # MONTE-CARLO: Per-period general skims (no t-bin cut).
 FND_generalCuts_MC_sp18 = f"{baseDir}tree_pipkslamb__B4_M16_M18_GENERAL_SKIM_K892_MC_sp18.root"
 FND_generalCuts_MC_fa18 = f"{baseDir}tree_pipkslamb__B4_M16_M18_GENERAL_SKIM_K892_MC_fa18.root"
@@ -387,14 +388,14 @@ def skim_K892():
     # skim_MONTE_CARLO_EVENT_SELECTION_SKIMS()
     # skim_THROWN_MC_EVENT_SELECTION_SKIMS()
     # skim_DATA_KPI_SYSTEM_SKIMS()
-    # skim_K892_data_GENERAL_SKIMS()
-    # skim_K892_accmc_GENERAL_SKIMS()
-    # skim_K892_data_SIG_BKGND_SKIMS()
+    skim_K892_data_GENERAL_SKIMS()
+    skim_K892_accmc_GENERAL_SKIMS()
+    skim_K892_data_SIG_BKGND_SKIMS()
     # skim_K892_data_SIG_BKGND_SKIMS_cosTheta()
-    # skim_K892_accmc()
+    skim_K892_accmc()
     # skim_K892_accmc_cosTheta()
-    # skim_K892_genmc()
-    skim_K892_genmc_cosTheta()
+    skim_K892_genmc()
+    # skim_K892_genmc_cosTheta()
 
 if __name__ == "__main__":
     skim_K892()

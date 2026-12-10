@@ -157,6 +157,8 @@ def setup(t_bins, event_selection_t_bins):
         1.0)
     ROOT.FSCut.defineCut("selectKSTAR892",
         f"MASS({DecayingKShort},{PiPlus1})>0.80 && MASS({DecayingKShort},{PiPlus1})<1.00")
+    ROOT.FSCut.defineCut("selectKSTAR892_wide",
+        f"MASS({DecayingKShort},{PiPlus1})>0.64 && MASS({DecayingKShort},{PiPlus1})<1.18")
     ROOT.FSCut.defineCut("rejectSigma1385",
         f"MASS({DecayingLambda},{PiPlus1})>2.00")
     # Outside Lambda window — used to check for non-Lambda K*'s and understand K* background
@@ -196,6 +198,7 @@ def setup_genmc(t_bins, event_selection_t_bins):
         1.0)
     ROOT.FSCut.defineCut("coherentPeakTHROWN", "MCEnPB>8.2 && MCEnPB<8.6")
     ROOT.FSCut.defineCut("selectKSTAR892THROWN", "MCMASS(2,3)>0.80 && MCMASS(2,3)<1.00")
+    ROOT.FSCut.defineCut("selectKSTAR892THROWN_wide", "MCMASS(2,3)>0.64 && MCMASS(2,3)<1.18")
     ROOT.FSCut.defineCut("rejectSigma1385THROWN", "MCMASS(1,3)>2.00 && MCMASS(1,3)<4.0")
 
 
@@ -232,7 +235,10 @@ KPiSystemCuts_weights = "CUTWT(rf,KShort,Lambda)"
 # These are intermediate files to speed up iteration on signal cuts.
 # Toggle off skim_K892_data_GENERAL_SKIMS() and skim_K892_accmc_GENERAL_SKIMS()
 # safely — t-bin cuts are applied downstream in the signal/sideband loop.
-generalCuts_noT = "CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892)"
+# --- selectKSTAR892 Mass(0.8, 1.0) GeV cut --- #
+# generalCuts_noT = "CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892)"
+# --- selectKSTAR892_wide Mass(0.64, 1.18) GeV cut --- #
+generalCuts_noT = "CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892_wide)"
 
 # Signal / sideband skims: t-bin cut strings built dynamically per bin inside loops.
 # Usage:  signalCuts_t = signalCuts.format(t_cut_name=t_cut_name)
@@ -251,8 +257,8 @@ MC_signalWeights_friendTree   = "CUTWT(KShort,Lambda)"  # no t_cut_name needed h
 
 # MC thrown skim (no RF cut, no signal-cleaning cuts — preserves full phase space for acceptance corrections).
 # Usage:  MC_thrownCuts_t = MC_thrownCuts.format(thrown_t_cut_name=thrown_t_cut_name)
-MC_thrownCuts                 = "CUT({thrown_t_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN)"
-MC_thrownCuts_cosThetaBins    = "CUT({thrown_t_cut_name},{cosTheta_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN)"
+MC_thrownCuts                 = "CUT({thrown_t_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN_wide)"
+MC_thrownCuts_cosThetaBins    = "CUT({thrown_t_cut_name},{cosTheta_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN_wide)"
 
 # ----------- USE FOR EVENT SELECTION PLOTS ------------ #
 # Like signalCuts / MC_signalCuts but with selectKSTAR892 included,
