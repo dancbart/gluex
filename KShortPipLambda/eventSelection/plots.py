@@ -3598,9 +3598,9 @@ def massPlots_KStar_FSROOTrelativisticFit(pdf_path):
 # ------------------------------------------------------------
 def massPlots_KStar_relROOFIT(pdf_path):
 
-    BINS = "(63,0.634,2.203)"
-    FIT_LO, FIT_HI = 0.64, 1.95        # fit range; FIT_LO must be above K_S pi+ threshold (0.6372)
-    FOM_LO, FOM_HI = 0.80, 1.00        # FOM integration window
+    BINS = "(27,0.64,1.18)"
+    FIT_LO, FIT_HI = 0.64, 1.18        # fit range; FIT_LO must be above K_S pi+ threshold (0.6372)
+    FOM_LO, FOM_HI = 0.64, 1.18        # FOM integration window
     BERN_DEGREE = 2
     SPIN2 = 2                          # 2 = K2*(1430); 0 = K0*(1430) (then start width2 ~0.27)
     FIX_INTERFERENCE = True           # True -> phi = rInt = 0 (incoherent sum)
@@ -3624,43 +3624,28 @@ def massPlots_KStar_relROOFIT(pdf_path):
         p = panels[0]
         p["plot"].cd()
 
-        # ---- data (sideband-subtracted), accepted MC, thrown MC ----
+        # ---- data (signal region, NOT yet sideband-subtracted) ----
         hData_raw = fs_get_th1(
             FND_eventSelectionCuts_ALLpols,
             f"MASS({DecayingKShort},{PiPlus1})",
             BINS,
-            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT({sidebandCuts})"
+            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892_wide,rf,KShort,Lambda)"
         )
-        hAccMC = fs_get_th1(
-            FND_eventSelectionCuts_MC_sp18fa18sp20,
+
+        # ---- accidental/sideband background to subtract (same binning, same region cuts) ----
+        hBkg = fs_get_th1(
+            FND_eventSelectionCuts_ALLpols,
             f"MASS({DecayingKShort},{PiPlus1})",
             BINS,
-            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385)*CUTWT(KShort,Lambda)"
+            f"CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892_wide)*CUTSBWT({sidebandCuts})"
         )
-        hGenMC = fs_get_th1(
-            FND_eventSelectionCuts_MC_sp18fa18sp20_THROWN,
-            "MCMASS(2,3)",
-            BINS,
-            f"CUT({trange_thrown})"
-        )
+        keep(hBkg)
 
-        # ---- efficiency = accepted / thrown, with guard ----
-        hEfficiency = hAccMC.Clone(f"hEfficiency_{label}"); keep(hEfficiency)
-        hEfficiency.Divide(hGenMC)
-
-        nkilled = 0
-        for i in range(1, hEfficiency.GetNbinsX() + 1):
-            if hGenMC.GetBinContent(i) == 0 or hEfficiency.GetBinContent(i) < EFF_MIN:
-                hEfficiency.SetBinContent(i, 0.0)
-                hEfficiency.SetBinError(i, 0.0)
-                nkilled += 1
-        print(f"[{label}] efficiency guard zeroed {nkilled} bins (EFF_MIN={EFF_MIN})")
-
-        # ---- acceptance-corrected data ----
-        hData_accCorr = hData_raw.Clone(f"hData_accCorr_{label}"); keep(hData_accCorr)
-        hData_accCorr.Divide(hEfficiency)
+        # ---- background subtracted data ----
+        hData_accCorr = hData_raw.Clone(f"hData_sbSub_{label}"); keep(hData_accCorr)
+        hData_accCorr.Add(hBkg, -1.0)        # data - sideband  (Add with -1 = subtract)
         hData_accCorr.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
-        hData_accCorr.SetYTitle("corrected yield / 25 MeV")
+        hData_accCorr.SetYTitle("candidates / 20 MeV")
         hData_accCorr.SetLineColor(ROOT.kBlack)
         hData_accCorr.SetMarkerStyle(20)
         hData_accCorr.SetMarkerSize(0.7)
@@ -3686,6 +3671,8 @@ def massPlots_KStar_relROOFIT(pdf_path):
         fitSig_kstar.SetParLimits(2, 0.030, 0.200)       # K*(892) width, PDG ~51 MeV
         for i in range(BERN_DEGREE + 1):
             fitSig_kstar.SetParLimits(8 + i, 0.0, 1e9)   # background >= 0; corrected scale is ~1/eff larger
+            fitSig_kstar.SetParameter(5, 0.0)   # bw2_frac -> 0  (turn off 2nd BW)
+            fitSig_kstar.FixParameter(5, 0.0)
 
         bern_init = [fitSig_kstar.GetParameter(8 + i) for i in range(BERN_DEGREE + 1)]
 
@@ -3696,7 +3683,7 @@ def massPlots_KStar_relROOFIT(pdf_path):
                         xmin=FIT_LO, xmax=FIT_HI,
                         logFile=logFile,
                         notes=[f"t-bin {label}: {t_lo} < -t < {t_hi}",
-                               f"Acceptance-corrected (EFF_MIN={EFF_MIN}, {nkilled} bins zeroed)",
+                            #    f"Acceptance-corrected (EFF_MIN={EFF_MIN}, {nkilled} bins zeroed)",
                                f"FOM integration range: ({FOM_LO:.2f}, {FOM_HI:.2f})",
                                f"Relativistic 2BW (spin1=1, spin2={SPIN2}) + Bernstein(q) deg {BERN_DEGREE}"])
         fitSig_kstar.SetLineColor(ROOT.kMagenta + 2)
@@ -3751,7 +3738,7 @@ def massPlots_KStar_relROOFIT(pdf_path):
 
         legend_items = [
             (hData_accCorr, f"M(Ks #pi^{{+}}) acc.-corr. int {integral_kStarSig:.0f}", "pE"),
-            (fitSig_kstar,  f"Fit: 2 rel. BW + Bernstein(q), int {fit_total_full:.0f}", "l"),
+            (fitSig_kstar,  f"Total Fit: 1 BW + Bernstein(q), int {fit_total_full:.0f}", "l"),
             (fit_bw1,       f"Fit: Breit-Wigner, int {S1_full:.0f}", "l"),
             (fit_bern,      f"Fit: Bernstein(q), int {B_full:.0f}", "l"),
         ]
@@ -3763,8 +3750,8 @@ def massPlots_KStar_relROOFIT(pdf_path):
             f"{file_label(FND_eventSelectionCuts_ALLpols)}   {t_lo} < -t < {t_hi} GeV^{{2}}",
             legend_items=legend_items,
             notes=[
-                (0.08, "Acceptance-corrected, relativistic fit"),
-                (0.08, f"Integrals: M(Ks #pi^{{+}}) = ({FOM_LO:.1f}, {FOM_HI:.1f}) GeV/c^{{2}}"),
+                (0.08, "#bf{Not acceptance-corrected data}"),
+                (0.08, f"Integrals: M(Ks #pi^{{+}}) = ({FOM_LO:.2f}, {FOM_HI:.2f}) GeV/c^{{2}}"),
                 (0.08, "K*(892) yield, Sig/Bkg, Purity S/(S+B):"),
                 (0.08, f"Sig. yield: {S1_h2:.0f}  S/B: {SB_h2:.2f}  Purity: {purity_h2:.2f}"),
             ],
@@ -3780,10 +3767,10 @@ def massPlots_KStar_relROOFIT(pdf_path):
             p["info_notes"],
             title="Cuts used",
             notes=[
-                (0.08, f"Global skim cuts: CUT({trange},chi2DOF,unusedTracks,coherentPeak,targetZ)"),
-                (0.08, "Histogram cuts Sig:  CUT(flightLengthKShort,flightLengthLambda,rejectSigma1385)"),
-                (0.10, f"*CUTWT({sidebandCuts}). Sig: {S1_h2:.0f}, Bkg: {B_h2:.0f}"),
-                (0.08, f"Efficiency: acc. MC / thrown CUT({trange_thrown}), EFF_MIN={EFF_MIN}, {nkilled} bins zeroed"),
+                (0.08, "Global skim cuts: CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ)"),
+                (0.08, f"Histogram cuts Sig:  CUT(CUT({trange},flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892_wide,)"),
+                (0.10, f"rf,KShort,Lambda)*CUTWT({sidebandCuts}). Sig: {S1_h2:.0f}, Bkg: {B_h2:.0f}"),
+                # (0.08, f"Efficiency: acc. MC / thrown CUT({trange_thrown}), EFF_MIN={EFF_MIN}, {nkilled} bins zeroed"),
                 (0.08, f"Bernstein(q) c_{{i}}/c_{{0}} (for AmpTools): {bern_ratio_str}"),
             ],
             title_pos=(0.06, 0.88),

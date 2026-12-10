@@ -14,8 +14,8 @@ allPlots = "plots/sdme_plots_bkg_minus3DSB.pdf"
 t_bin = "#bf{-t = (0.1 - 0.3) GeV^{2}}" # t_bin label for plots.  MUST match the t_bin used to create the ROOT file.
 
 
-# testing bern bkg fit parameters for specific t-bins now (11/30/26)
-FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_bkgBernstein_t0103_20261130_1355_TEST/KsPipLamb_ALL.root"
+# testing bern bkg fit parameters for wider Kpi mass range and specific t-bins now (12/10/26)
+FND = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/fit_TwoPiAngles_allPol_BW_bkgBernstein_t0103_20261209_213323/KsPipLamb_ALL.root"
 # FND = ""
 # FND = ""
 # FND = ""
@@ -94,14 +94,6 @@ def get_hist_or_raise(root_file, name):
     h = h.Clone(name)
     h.SetDirectory(0)
     return h
-
-# DON'T USE THIS.  ADD THE HISTOGRAMS IN EACH INDIVIDUAL PLOT.
-# used in 'load_histograms' (below)
-# def _sum_hists(root_file, name1, name2):
-#     h1 = get_hist_or_raise(root_file, name1)
-#     h2 = get_hist_or_raise(root_file, name2)
-#     h1.Add(h2)
-#     return h1
 
 def load_histograms(filename):
     f = ROOT.TFile.Open(filename)
@@ -327,162 +319,64 @@ def cosTheta_plots(hist, pdf_path):
     h_accidental = cosThetabkg_sdme.Clone("h_accidental_cos")
     h_bern       = cosThetaacc_bernBkg.Clone("h_bern_cos")
 
-    # Layer 1 (bottom): accidental sidebands only
-    h_accidental.SetLineColor(ROOT.kRed - 3)
-    h_accidental.SetFillColorAlpha(ROOT.kRed - 4, 0.60)
+    # accidental sidebands
     h_accidental.SetFillStyle(1001)
 
-    # Layer 2 (middle): accidental + bernstein
+    # accidental + bernstein
     h_bkg_total = h_accidental.Clone("h_bkg_total_cos")
     h_bkg_total.Add(h_bern)
-    h_bkg_total.SetLineColor(ROOT.kBlue - 3)
-    h_bkg_total.SetFillColorAlpha(ROOT.kBlue, 0.30)
-    h_bkg_total.SetFillStyle(1001)
 
-    # Layer 3 (top): accidental + bernstein + signal MC
-    h_total = h_bkg_total.Clone("h_total_cos")
-    h_total.Add(h_acc)
-    h_total.SetLineColor(ROOT.kGreen - 6)
-    h_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50)
-    h_total.SetFillStyle(1001)
-
+    # signal MC
     h_acc.SetLineColor(ROOT.kBlue - 3)
     h_acc.SetFillColorAlpha(ROOT.kBlue, 0.30)
     h_acc.SetFillStyle(1001)
 
+    # Data minus background (accidental + bernstein)
     h_data_minus3DSB = h_data.Clone("h_data_minus3DSB")
+    h_data_minus3DSB.Sumw2()  # enable proper error propagation for Add()
     h_data_minus3DSB.Add(h_bkg_total, -1)
     h_data_minus3DSB.SetLineColor(ROOT.kBlack)
     h_data_minus3DSB.SetLineWidth(2)
-    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.SetMarkerStyle(20)
+    h_data_minus3DSB.SetMarkerSize(0.8)
     h_data_minus3DSB.SetTitle("")
     h_data_minus3DSB.SetXTitle("cos#theta_{K_{S}} (Helicity frame)")
-    h_data_minus3DSB.SetYTitle("Candidates / 0.01")
-    # h_data.GetYaxis().SetMaxDigits(1)
+    h_data_minus3DSB.SetYTitle("Candidates / 0.056")
 
     # Draw largest first so smaller layers appear on top
-    h_data_minus3DSB.Draw()
-    # h_total.Draw("hist E same")
+    ymax = max(h_data_minus3DSB.GetMaximum(), h_acc.GetMaximum())
+    h_data_minus3DSB.SetMaximum(1.15 * ymax)
+    # set minimum to zero.
+    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.Draw("pE")
     h_acc.Draw("hist E same")
-    # h_bkg_total.Draw("hist E same")
-    # h_accidental.Draw("hist E same")
 
     data_int = integral_between(h_data_minus3DSB, -1.0, 1.0)
     acc_int  = integral_between(h_acc,  -1.0, 1.0)
-    bkg_int  = integral_between(h_bkg_total, -1.0, 1.0)
 
     draw_bottom_info_pad(
         pad_info,
         label_text="Not acceptance-corrected",
         legend_items=[
-            (h_data_minus3DSB,       "data",                   "l"),
-            # (h_total,      "accmc + bkg",             "f"),
-            (h_acc,         "accmc",                   "f"),
-            # (h_bkg_total,  "accidental + poly",  "f"),
-            # (h_accidental, "3D SB bkg",     "f"),
+            (h_data_minus3DSB, f"Data ({data_int:.0f})", "pE"),
+            (h_acc,            f"Total fit ({acc_int:.0f})", "f"),
         ],
         notes=[
-            f"{t_bin}",
-            "Fit all Polarizations (0, 45, 90, 135)",
-            f"Data int: {data_int:.0f}  accmc: {(acc_int):.0f}",
+            f"Current Mand. t bin: {t_bin}",
+            "Data = data - (3D SB + Bernstein bkg)",
+            "Total fit = accepted MC weighted by fit",
             "#bf{DATA} & #bf{MC:} sp18, fa18, sp20.",
         ],
     )
 
     open_pdf(c1, pdf_path)        # ← FIRST: opens the PDF with c1
 
-    # # --- Efficiency-corrected data ---
-    # c4, pad_plot, pad_info = make_canvas_with_bottompad("c4_cosTheta_corrected", info_frac=0.22)
-    # pad_plot.cd()
-
-    # # Subtract both background components from data first
-    # h_data_bkgsub = h_data.Clone("h_data_bkgsub_cos")
-    # h_data_bkgsub.Add(h_accidental, -1)
-    # h_data_bkgsub.Add(h_bern, -1)
-
-    # h_corr = make_efficiency_corrected(
-    #     h_data_bkgsub, cosThetaacc_sdme, cosThetagen_sdme, "cosTheta"
-    # )
-    # h_corr.SetTitle("")
-    # h_corr.SetXTitle("cos#theta_{K_{S}} (Helicity frame)")
-    # h_corr.SetYTitle("Candidates / 0.01")
-    # h_corr.GetYaxis().SetMaxDigits(3)
-    # h_corr.SetLineColor(ROOT.kBlack)
-    # h_corr.SetLineWidth(2)
-    # h_corr.Draw("E")
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency-corrected data",
-    #     legend_items=[
-    #         (h_corr, "data", "l"),
-    #     ],
-    #     notes=[
-    #         f"{t_bin}",
-    #         "(data - bkg) / (accmc / genmc)",
-    #         f"Integral: {h_corr.Integral():.0f}",
-    #         f"Bkg subtracted: {integral_between(h_bkg_total,-1.,1.):.0f}",
-    #     ],
-    # )
-    # keep(c4)
-    # add_pdf_page(c4, pdf_path)    # ← SECOND: adds corrected plot as next page
-
-    # # -----------------------------
-    # # CosTheta EFFICIENCY
-    # # -----------------------------
-    # c2, pad_plot, pad_info = make_canvas_with_bottompad("c2_cosTheta_eff", info_frac=0.22)
-    # pad_plot.cd()
-
-    # legend_items = []
-    # notes = []
-
-    # # integrals to display in info pad
-    # acc_int = integral_between(cosThetaacc_sdme, -1.0, 0.5)
-    # gen_int  = integral_between(cosThetagen_sdme, -1.0, 0.5)
-
-    # if ROOT.TEfficiency.CheckConsistency(cosThetaacc_sdme, cosThetagen_sdme):
-    #     eff = ROOT.TEfficiency(cosThetaacc_sdme, cosThetagen_sdme)
-    #     eff.SetTitle(";cos#theta_{K_{S}} (Helicity frame);Efficiency")
-    #     eff.Draw("AP")
-    #     c2.Update()
-
-    #     graph = eff.GetPaintedGraph()
-    #     if graph:
-    #         graph.GetXaxis().SetTitle("cos#theta_{K_{S}} (Helicity frame)")
-    #         graph.GetYaxis().SetTitle("Efficiency (accmc / genmc)")
-    #         graph.GetYaxis().SetRangeUser(0.04, 0.06)
-    #         graph.GetYaxis().SetTitleSize(0.055)
-    #         graph.GetYaxis().SetTitleOffset(1.15)
-    #         graph.GetXaxis().SetTitleSize(0.055)
-    #         graph.GetXaxis().SetLabelSize(0.045)
-    #         graph.GetYaxis().SetLabelSize(0.045)
-
-    #     legend_items = [(graph if graph else cosThetaacc_sdme, "accmc / genmc", "p")]
-    #     notes = [
-    #         "",
-    #         f"Accepted MC integral: {acc_int:.0f}",
-    #         f"Generated MC integral: {gen_int:.0f}",
-    #         "#theta = (-1, 0.5)",
-    #     ]
-    # else:
-    #     notes = ["TEfficiency consistency check failed"]
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency",
-    #     legend_items=legend_items,
-    #     notes=notes,
-    # )
-
-    # add_pdf_page(c2, pdf_path)
-
 
 def phi_plots(hist, pdf_path):
-    phidat          = hist["phidat"]
-    phiacc_sdme     = hist["phiacc_sdme"]
-    phibkg_sdme     = hist["phibkg_sdme"]
-    phigen_sdme     = hist["phigen_sdme"]
-    phiacc_bernBkg  = hist["phiacc_bernBkg"]
+    phidat         = hist["phidat"]
+    phiacc_sdme    = hist["phiacc_sdme"]
+    phibkg_sdme    = hist["phibkg_sdme"]
+    phiacc_bernBkg = hist["phiacc_bernBkg"]
 
     c1, pad_plot, pad_info = make_canvas_with_bottompad("c_phi", info_frac=0.22)
     pad_plot.cd()
@@ -492,154 +386,59 @@ def phi_plots(hist, pdf_path):
     h_accidental = phibkg_sdme.Clone("h_phi_accidental")
     h_bern       = phiacc_bernBkg.Clone("h_phi_bern")
 
-    # Layer 1 (bottom): accidental sidebands only
-    h_accidental.SetLineColor(ROOT.kRed - 3)
-    h_accidental.SetFillColorAlpha(ROOT.kRed - 4, 0.60)
-    h_accidental.SetFillStyle(1001)
-
-    # Layer 2 (middle): accidental + bernstein
+    # accidental + bernstein (used only for the subtraction)
     h_bkg_total = h_accidental.Clone("h_phi_bkg_total")
     h_bkg_total.Add(h_bern)
-    h_bkg_total.SetLineColor(ROOT.kBlue - 3)
-    h_bkg_total.SetFillColorAlpha(ROOT.kBlue, 0.30)
-    h_bkg_total.SetFillStyle(1001)
 
+    # Total fit (accepted MC weighted by fit)
     h_acc.SetLineColor(ROOT.kBlue - 3)
     h_acc.SetFillColorAlpha(ROOT.kBlue, 0.30)
     h_acc.SetFillStyle(1001)
 
-    # Layer 3 (top): accidental + bernstein + signal MC
-    h_total = h_bkg_total.Clone("h_phi_total")
-    h_total.Add(h_acc)
-    h_total.SetLineColor(ROOT.kGreen - 6)
-    h_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50)
-    h_total.SetFillStyle(1001)
-
-    h_data_minus3DSB = h_data.Clone("h_data_minus3DSB")
+    # Data minus background (accidental + bernstein)
+    h_data_minus3DSB = h_data.Clone("h_phi_data_minus3DSB")
+    h_data_minus3DSB.Sumw2()  # enable proper error propagation for Add()
     h_data_minus3DSB.Add(h_bkg_total, -1)
     h_data_minus3DSB.SetLineColor(ROOT.kBlack)
     h_data_minus3DSB.SetLineWidth(2)
-    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.SetMarkerStyle(20)
+    h_data_minus3DSB.SetMarkerSize(0.8)
     h_data_minus3DSB.SetTitle("")
     h_data_minus3DSB.SetXTitle("#phi_{K_{s}} (rad) (Helicity frame)")
-    h_data_minus3DSB.SetYTitle("Candidates / 0.035")
-    # h_data.GetYaxis().SetMaxDigits(1)
+    h_data_minus3DSB.SetYTitle("Candidates / 10^{#circ}")
 
-    h_data_minus3DSB.Draw()
+    ymax = max(h_data_minus3DSB.GetMaximum(), h_acc.GetMaximum())
+    h_data_minus3DSB.SetMaximum(1.15 * ymax)
+    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.Draw("pE")
     h_acc.Draw("hist E same")
-    # h_total.Draw("hist E same")
-    # h_bkg_total.Draw("hist E same")
-    # h_accidental.Draw("hist E same")
+
+    data_int = h_data_minus3DSB.Integral()
+    acc_int  = h_acc.Integral()
 
     draw_bottom_info_pad(
         pad_info,
         label_text="Azimuthal angle of Ks",
         legend_items=[
-            (h_data_minus3DSB,       "data",                  "l"),
-            (h_acc,      "accmc",            "f"),
-            # (h_bkg_total,  "accidental + bernstein", "f"),
-            # (h_accidental, "3D SB bkg",    "f"),
+            (h_data_minus3DSB, f"Data ({data_int:.0f})",      "pE"),
+            (h_acc,            f"Total fit ({acc_int:.0f})",  "f"),
         ],
         notes=[
-            f"{t_bin}",
-            f"Data int: {h_data_minus3DSB.Integral():.0f}",
-            f"Acc int: {h_acc.Integral():.0f}",
-            # f"Bkg int: {h_bkg_total.Integral():.0f}",
+            f"Current Mand. t bin: {t_bin}",
+            "Data = data - (3D SB + Bernstein bkg)",
+            "Total fit = accepted MC weighted by fit",
+            "#bf{DATA} & #bf{MC:} sp18, fa18, sp20.",
         ],
     )
 
-    open_pdf(c1, pdf_path)
+    add_pdf_page(c1, pdf_path)
 
-    # # -----------------------------
-    # # Efficiency-corrected phi (background subtracted)
-    # # -----------------------------
-    # c_phi_corr, pad_plot, pad_info = make_canvas_with_bottompad("c_phi_corrected", info_frac=0.22)
-    # pad_plot.cd()
-
-    # h_data_bkgsub = h_data.Clone("h_phi_data_bkgsub")
-    # h_data_bkgsub.Add(h_accidental, -1)
-    # h_data_bkgsub.Add(h_bern, -1)
-
-    # h_corr = make_efficiency_corrected(h_data_bkgsub, phiacc_sdme, phigen_sdme, "phi")
-
-    # h_corr.SetTitle("")
-    # h_corr.SetXTitle("#phi_{K_{s}} (rad) (Helicity frame)")
-    # h_corr.SetYTitle("Candidates / 0.035")
-    # h_corr.GetYaxis().SetMaxDigits(3)
-    # h_corr.SetLineColor(ROOT.kBlack)
-    # h_corr.SetLineWidth(2)
-    # h_corr.Draw("E")
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency-corrected",
-    #     legend_items=[
-    #         (h_corr, "data", "l"),
-    #     ],
-    #     notes=[
-    #         f"{t_bin}",
-    #         "(data - bkg) / (accmc / genmc)",
-    #         f"Integral: {h_corr.Integral():.0f}",
-    #         f"Bkg subtracted: {h_bkg_total.Integral():.0f}",
-    #     ],
-    # )
-    # keep(c_phi_corr)
-    # add_pdf_page(c_phi_corr, pdf_path)
-
-    # # -----------------------------
-    # # Azimuthal EFFICIENCY
-    # # -----------------------------
-    # c2, pad_plot, pad_info = make_canvas_with_bottompad("c2_phi_eff", info_frac=0.22)
-    # pad_plot.cd()
-
-    # legend_items = []
-    # notes = []
-
-    # acc_int = integral_between(phiacc_sdme, -1.0, 0.5)
-    # gen_int = integral_between(phigen_sdme, -1.0, 0.5)
-
-    # if ROOT.TEfficiency.CheckConsistency(phiacc_sdme, phigen_sdme):
-    #     eff = ROOT.TEfficiency(phiacc_sdme, phigen_sdme)
-    #     eff.SetTitle(";#phi_{K_{S}} (Helicity frame);Efficiency")
-    #     eff.Draw("AP")
-    #     c2.Update()
-
-    #     graph = eff.GetPaintedGraph()
-    #     if graph:
-    #         graph.GetXaxis().SetTitle("#phi_{K_{S}} (Helicity frame)")
-    #         graph.GetYaxis().SetTitle("Efficiency (accmc / genmc)")
-    #         # graph.GetYaxis().SetRangeUser(0.1, 0.9)
-    #         graph.GetYaxis().SetTitleSize(0.055)
-    #         graph.GetYaxis().SetTitleOffset(1.15)
-    #         graph.GetXaxis().SetTitleSize(0.055)
-    #         graph.GetXaxis().SetLabelSize(0.045)
-    #         graph.GetYaxis().SetLabelSize(0.045)
-
-    #     legend_items = [(graph if graph else phiacc_sdme, "accmc / genmc", "p")]
-    #     notes = [
-    #         "",
-    #         f"Accepted MC integral: {acc_int:.0f}",
-    #         f"Generated MC integral: {gen_int:.0f}",
-    #         "#phi = (-1, 0.5)",
-    #     ]
-    # else:
-    #     notes = ["TEfficiency consistency check failed"]
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency",
-    #     legend_items=legend_items,
-    #     notes=notes,
-    # )
-
-    # add_pdf_page(c2, pdf_path)
 
 def bigPhi_plots(hist, pdf_path):
-    Phidat          = hist["Phidat"]
-    Phiacc_sdme     = hist["Phiacc_sdme"]
-    Phibkg_sdme     = hist["Phibkg_sdme"]
-    Phigen_sdme     = hist["Phigen_sdme"]
-    Phiacc_bernBkg  = hist["Phiacc_bernBkg"]
+    Phidat         = hist["Phidat"]
+    Phiacc_sdme    = hist["Phiacc_sdme"]
+    Phibkg_sdme    = hist["Phibkg_sdme"]
+    Phiacc_bernBkg = hist["Phiacc_bernBkg"]
 
     c1, pad_plot, pad_info = make_canvas_with_bottompad("c_bigPhi", info_frac=0.22)
     pad_plot.cd()
@@ -649,151 +448,59 @@ def bigPhi_plots(hist, pdf_path):
     h_accidental = Phibkg_sdme.Clone("h_bigPhi_accidental")
     h_bern       = Phiacc_bernBkg.Clone("h_bigPhi_bern")
 
-    h_accidental.SetLineColor(ROOT.kRed - 3)
-    h_accidental.SetFillColorAlpha(ROOT.kRed - 4, 0.60)
-    h_accidental.SetFillStyle(1001)
-
+    # accidental + bernstein (used only for the subtraction)
     h_bkg_total = h_accidental.Clone("h_bigPhi_bkg_total")
     h_bkg_total.Add(h_bern)
-    h_bkg_total.SetLineColor(ROOT.kBlue - 3)
-    h_bkg_total.SetFillColorAlpha(ROOT.kBlue, 0.30)
-    h_bkg_total.SetFillStyle(1001)
 
-    h_total = h_bkg_total.Clone("h_bigPhi_total")
-    h_total.Add(h_acc)
-    h_total.SetLineColor(ROOT.kGreen - 6)
-    h_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50)
-    h_total.SetFillStyle(1001)
-
+    # Total fit (accepted MC weighted by fit)
     h_acc.SetLineColor(ROOT.kBlue - 3)
     h_acc.SetFillColorAlpha(ROOT.kBlue, 0.30)
     h_acc.SetFillStyle(1001)
 
-    h_data_minus3DSB = h_data.Clone ("h_data_minus3DSB")
+    # Data minus background (accidental + bernstein)
+    h_data_minus3DSB = h_data.Clone("h_bigPhi_data_minus3DSB")
+    h_data_minus3DSB.Sumw2()  # enable proper error propagation for Add()
     h_data_minus3DSB.Add(h_bkg_total, -1)
     h_data_minus3DSB.SetLineColor(ROOT.kBlack)
     h_data_minus3DSB.SetLineWidth(2)
-    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.SetMarkerStyle(20)
+    h_data_minus3DSB.SetMarkerSize(0.8)
     h_data_minus3DSB.SetTitle("")
     h_data_minus3DSB.SetXTitle("#Phi_{K_{s}} (rad) (Helicity frame)")
-    h_data_minus3DSB.SetYTitle("Candidates / 0.035")
-    # h_data.GetYaxis().SetMaxDigits(1)
+    h_data_minus3DSB.SetYTitle("Candidates / 10^{#circ}")
 
-    h_data_minus3DSB.Draw()
+    ymax = max(h_data_minus3DSB.GetMaximum(), h_acc.GetMaximum())
+    h_data_minus3DSB.SetMaximum(1.15 * ymax)
+    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.Draw("pE")
     h_acc.Draw("hist E same")
-    # h_total.Draw("hist E same")
-    # h_bkg_total.Draw("hist E same")
-    # h_accidental.Draw("hist E same")
+
+    data_int = h_data_minus3DSB.Integral()
+    acc_int  = h_acc.Integral()
 
     draw_bottom_info_pad(
         pad_info,
         label_text="Polarization angle of Ks",
         legend_items=[
-            (h_data_minus3DSB,       "data",                  "l"),
-            (h_acc,      "accmc",            "f"),
-            # (h_bkg_total,  "accidental + bernstein", "f"),
-            # (h_accidental, "3D SB bkg",    "f"),
+            (h_data_minus3DSB, f"Data ({data_int:.0f})",      "pE"),
+            (h_acc,            f"Total fit ({acc_int:.0f})",  "f"),
         ],
         notes=[
-            f"{t_bin}",
-            f"Data int: {h_data_minus3DSB.Integral():.0f}",
-            f"Acc int: {h_acc.Integral():.0f}",
-            # f"Bkg int: {h_bkg_total.Integral():.0f}",
+            f"Current Mand. t bin: {t_bin}",
+            "Data = data - (3D SB + Bernstein bkg)",
+            "Total fit = accepted MC weighted by fit",
+            "#bf{DATA} & #bf{MC:} sp18, fa18, sp20.",
         ],
     )
 
-    open_pdf(c1, pdf_path)
+    add_pdf_page(c1, pdf_path)
 
-    # # -----------------------------
-    # # Efficiency-corrected Phi (background subtracted)
-    # # -----------------------------
-    # c_Phi_corr, pad_plot, pad_info = make_canvas_with_bottompad("c_bigPhi_corrected", info_frac=0.22)
-    # pad_plot.cd()
-
-    # h_data_bkgsub = h_data.Clone("h_bigPhi_data_bkgsub")
-    # h_data_bkgsub.Add(h_accidental, -1)
-    # h_data_bkgsub.Add(h_bern, -1)
-
-    # h_corr = make_efficiency_corrected(h_data_bkgsub, Phiacc_sdme, Phigen_sdme, "Phi")
-
-    # h_corr.SetTitle("")
-    # h_corr.SetXTitle("#Phi_{K_{s}} (rad) (Helicity frame)")
-    # h_corr.SetYTitle("Candidates / 0.035")
-    # h_corr.GetYaxis().SetMaxDigits(3)
-    # h_corr.SetLineColor(ROOT.kBlack)
-    # h_corr.SetLineWidth(2)
-    # h_corr.Draw("E")
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency-corrected",
-    #     legend_items=[
-    #         (h_corr, "data", "l"),
-    #     ],
-    #     notes=[
-    #         f"{t_bin}",
-    #         "(data - bkg) / (accmc / genmc)",
-    #         f"Integral: {h_corr.Integral():.0f}",
-    #         f"Bkg subtracted: {h_bkg_total.Integral():.0f}",
-    #     ],
-    # )
-    # keep(c_Phi_corr)
-    # add_pdf_page(c_Phi_corr, pdf_path)
-
-    # # -----------------------------
-    # # Polarization angle EFFICIENCY
-    # # -----------------------------
-    # c2, pad_plot, pad_info = make_canvas_with_bottompad("c2_bigPhi_eff", info_frac=0.22)
-    # pad_plot.cd()
-
-    # legend_items = []
-    # notes = []
-
-    # acc_int = integral_between(Phiacc_sdme, -3.0, 3.0)
-    # gen_int = integral_between(Phigen_sdme, -3.0, 3.0)
-
-    # if ROOT.TEfficiency.CheckConsistency(Phiacc_sdme, Phigen_sdme):
-    #     eff = ROOT.TEfficiency(Phiacc_sdme, Phigen_sdme)
-    #     eff.SetTitle(";#Phi_{K_{S}} (Helicity frame);Efficiency")
-    #     eff.Draw("AP")
-    #     c2.Update()
-
-    #     graph = eff.GetPaintedGraph()
-    #     if graph:
-    #         graph.GetXaxis().SetTitle("#Phi_{K_{S}} (Helicity frame)")
-    #         graph.GetYaxis().SetTitle("Efficiency (accmc / genmc)")
-    #         graph.GetYaxis().SetRangeUser(0.0, 0.1)
-    #         graph.GetYaxis().SetTitleSize(0.055)
-    #         graph.GetYaxis().SetTitleOffset(1.15)
-    #         graph.GetXaxis().SetTitleSize(0.055)
-    #         graph.GetXaxis().SetLabelSize(0.045)
-    #         graph.GetYaxis().SetLabelSize(0.045)
-
-    #     legend_items = [(graph if graph else Phiacc_sdme, "accmc / genmc", "p")]
-    #     notes = [
-    #         "Polarization angle.",
-    #         f"Accepted MC integral: {acc_int:.0f}",
-    #         f"Generated MC integral: {gen_int:.0f}",
-    #         "#Phi = (-3, 3)",
-    #     ]
-    # else:
-    #     notes = ["TEfficiency consistency check failed"]
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency (fitted trees)",
-    #     legend_items=legend_items,
-    #     notes=notes,
-    # )
-
-    # add_pdf_page(c2, pdf_path)
 
 def phi_minus_bigPhi_plots(hist, pdf_path):
-    psidat          = hist["psidat"]
-    psiacc_sdme     = hist["psiacc_sdme"]
-    psibkg_sdme     = hist["psibkg_sdme"]
-    psigen_sdme     = hist["psigen_sdme"]
-    psiacc_bernBkg  = hist["psiacc_bernBkg"]
+    psidat         = hist["psidat"]
+    psiacc_sdme    = hist["psiacc_sdme"]
+    psibkg_sdme    = hist["psibkg_sdme"]
+    psiacc_bernBkg = hist["psiacc_bernBkg"]
 
     c, pad_plot, pad_info = make_canvas_with_bottompad("c_psi", info_frac=0.22)
     pad_plot.cd()
@@ -803,98 +510,53 @@ def phi_minus_bigPhi_plots(hist, pdf_path):
     h_accidental = psibkg_sdme.Clone("h_psi_accidental")
     h_bern       = psiacc_bernBkg.Clone("h_psi_bern")
 
-    h_accidental.SetLineColor(ROOT.kRed - 3)
-    h_accidental.SetFillColorAlpha(ROOT.kRed - 4, 0.60)
-    h_accidental.SetFillStyle(1001)
-
+    # accidental + bernstein (used only for the subtraction)
     h_bkg_total = h_accidental.Clone("h_psi_bkg_total")
     h_bkg_total.Add(h_bern)
-    h_bkg_total.SetLineColor(ROOT.kBlue - 3)
-    h_bkg_total.SetFillColorAlpha(ROOT.kBlue, 0.30)
-    h_bkg_total.SetFillStyle(1001)
 
-    h_total = h_bkg_total.Clone("h_psi_total")
-    h_total.Add(h_acc)
-    h_total.SetLineColor(ROOT.kGreen - 6)
-    h_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50)
-    h_total.SetFillStyle(1001)
-
+    # Total fit (accepted MC weighted by fit)
     h_acc.SetLineColor(ROOT.kBlue - 3)
     h_acc.SetFillColorAlpha(ROOT.kBlue, 0.30)
     h_acc.SetFillStyle(1001)
 
-    h_data_minus3DSB = h_data.Clone("h_data_minus3DSB")
+    # Data minus background (accidental + bernstein)
+    h_data_minus3DSB = h_data.Clone("h_psi_data_minus3DSB")
+    h_data_minus3DSB.Sumw2()  # enable proper error propagation for Add()
     h_data_minus3DSB.Add(h_bkg_total, -1)
     h_data_minus3DSB.SetLineColor(ROOT.kBlack)
     h_data_minus3DSB.SetLineWidth(2)
-    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.SetMarkerStyle(20)
+    h_data_minus3DSB.SetMarkerSize(0.8)
     h_data_minus3DSB.SetTitle("")
     h_data_minus3DSB.SetXTitle("(#phi - #Phi)_{Ks} (rad) (Helicity frame)")
-    h_data_minus3DSB.SetYTitle("Candidates / 0.035")
-    # h_data.GetYaxis().SetMaxDigits(1)
+    h_data_minus3DSB.SetYTitle("Candidates / 10^{#circ}")
 
-    h_data_minus3DSB.Draw()
+    ymax = max(h_data_minus3DSB.GetMaximum(), h_acc.GetMaximum())
+    h_data_minus3DSB.SetMaximum(1.15 * ymax)
+    h_data_minus3DSB.SetMinimum(0)
+    h_data_minus3DSB.Draw("pE")
     h_acc.Draw("hist E same")
-    # h_total.Draw("hist E same")
-    # h_bkg_total.Draw("hist E same")
-    # h_accidental.Draw("hist E same")
+
+    data_int = h_data_minus3DSB.Integral()
+    acc_int  = h_acc.Integral()
 
     draw_bottom_info_pad(
         pad_info,
         label_text="azimuthal - pol. angle",
         legend_items=[
-            (h_data_minus3DSB,       "data",                  "l"),
-            (h_acc,      "accmc",            "f"),
-            # (h_bkg_total,  "accidental + bernstein", "f"),
-            # (h_accidental, "3D SB bkg",    "f"),
+            (h_data_minus3DSB, f"Data ({data_int:.0f})",      "pE"),
+            (h_acc,            f"Total fit ({acc_int:.0f})",  "f"),
         ],
         notes=[
-            f"{t_bin}",
-            f"Data int: {h_data_minus3DSB.Integral():.0f}",
-            f"Acc int: {h_acc.Integral():.0f}",
-            # f"Bkg int: {h_bkg_total.Integral():.0f}",
+            f"Current Mand. t bin: {t_bin}",
+            "Data = data - (3D SB + Bernstein bkg)",
+            "Total fit = accepted MC weighted by fit",
+            "#bf{DATA} & #bf{MC:} sp18, fa18, sp20.",
         ],
     )
 
-    open_pdf(c, pdf_path)
+    add_pdf_page(c, pdf_path)
 
-    # # -----------------------------
-    # # Efficiency-corrected psi (background subtracted)
-    # # -----------------------------
-    # c_psi_corr, pad_plot, pad_info = make_canvas_with_bottompad("c_psi_corrected", info_frac=0.22)
-    # pad_plot.cd()
-
-    # h_data_bkgsub = h_data.Clone("h_psi_data_bkgsub")
-    # h_data_bkgsub.Add(h_accidental, -1)
-    # h_data_bkgsub.Add(h_bern, -1)
-
-    # h_corr = make_efficiency_corrected(h_data_bkgsub, psiacc_sdme, psigen_sdme, "psi")
-
-    # h_corr.SetTitle("")
-    # h_corr.SetXTitle("(#phi - #Phi)_{Ks} (rad) (Helicity frame)")
-    # h_corr.SetYTitle("Candidates / 0.035")
-    # h_corr.GetYaxis().SetMaxDigits(3)
-    # h_corr.SetLineColor(ROOT.kBlack)
-    # h_corr.SetLineWidth(2)
-    # h_corr.Draw("E")
-
-    # draw_bottom_info_pad(
-    #     pad_info,
-    #     label_text="Efficiency-corrected",
-    #     legend_items=[
-    #         (h_corr, "data", "l"),
-    #     ],
-    #     notes=[
-    #         f"{t_bin}",
-    #         "(data - bkg) / (accmc / genmc)",
-    #         f"Integral: {h_corr.Integral():.0f}",
-    #         f"Bkg subtracted: {h_bkg_total.Integral():.0f}",
-    #     ],
-    # )
-    # keep(c_psi_corr)
-    # add_pdf_page(c_psi_corr, pdf_path)
-
-    # # close_pdf(c_psi_corr,pdf_path)  # ← fixed: was close_pdf(pdf_path)
 
 def MKpi_plots(hist, pdf_path):
     MKpidat         = hist["MKpidat"]
@@ -907,35 +569,16 @@ def MKpi_plots(hist, pdf_path):
 
     h_data        = MKpidat.Clone("h_MKpi_data")
     h_3Dsidebands = MKpibkg_sdme.Clone("h_MKpi_3D_SB")
-    h_bern       = MKpiacc_bernBkg.Clone("h_MKpi_bern")
+    h_bern        = MKpiacc_bernBkg.Clone("h_MKpi_bern")
     h_acc         = MKpiacc_sdme.Clone("h_MKpi_acc")
 
-    # Layer 1 (data)
-    h_data.SetLineColor(ROOT.kBlack)
-
-    # Layer 2 (bottom): accidental sidebands only
-    h_3Dsidebands.SetLineColor(ROOT.kRed - 3)
-    h_3Dsidebands.SetFillColorAlpha(ROOT.kRed - 4, 0.60)
-    h_3Dsidebands.SetFillStyle(1001)
-
-    # Layer 3 (middle): accidental + bernstein
-    h_bkg_total = h_3Dsidebands.Clone("h_MKpi_bkg_total")
-    h_bkg_total.Add(h_bern)
-    h_bkg_total.SetLineColor(ROOT.kBlue - 3)
-    h_bkg_total.SetFillColorAlpha(ROOT.kBlue, 0.30)
-    h_bkg_total.SetFillStyle(1001)
-
-    # Layer 4 (top): accidental + bernstein + signal MC
-    h_total = h_bkg_total.Clone("h_MKpi_total")
-    h_total.Add(h_acc)
-    h_total.SetLineColor(ROOT.kGreen - 6)
-    h_total.SetFillColorAlpha(ROOT.kGreen - 2, 0.50)
-    h_total.SetFillStyle(1001)
-
-    h_acc_MC = h_acc.Clone("h_MKpi_acc")
-    h_acc_MC.SetLineColor(ROOT.kBlue - 3)
-    h_acc_MC.SetFillColorAlpha(ROOT.kBlue, 0.30)
-    h_acc_MC.SetFillStyle(1001)
+    # Data with 3D sideband accidentals subtracted
+    h_data_minus3DSB = h_data.Clone("h_MKpi_data_minus3DSB")
+    h_data_minus3DSB.Sumw2()   # ensure errors propagate through the subtraction
+    h_data_minus3DSB.Add(h_3Dsidebands, -1)
+    h_data_minus3DSB.SetLineColor(ROOT.kBlack)
+    h_data_minus3DSB.SetMarkerStyle(20)
+    h_data_minus3DSB.SetMarkerSize(0.8)
 
     # Bernstein alone for display
     h_bern_only = h_bern.Clone("h_MKpi_bern_only")
@@ -943,31 +586,39 @@ def MKpi_plots(hist, pdf_path):
     h_bern_only.SetFillColorAlpha(ROOT.kViolet - 2, 0.50)
     h_bern_only.SetFillStyle(1001)
 
-    h_total.SetTitle("")
-    h_total.SetXTitle("M(Ks #pi^{+}) [GeV/c^{2}]")
-    h_total.SetYTitle("Candidates / 40 MeV")
-    h_total.SetMinimum(0)
+    # Total Fit (Signal MC + Bernstein)
+    h_totalFit = h_acc.Clone("h_MKpi_totalFit")
+    h_totalFit.Add(h_bern_only)
+    h_totalFit.SetLineColor(ROOT.kBlue - 3)
+    h_totalFit.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h_totalFit.SetFillStyle(1001)
+
+
+    h_totalFit.SetTitle("")
+    h_totalFit.SetXTitle("M(Ks #pi^{+}) [GeV/c^{2}]")
+    h_totalFit.SetYTitle("Candidates / 20 MeV")
+    h_totalFit.SetMinimum(0)
 
     # Draw largest first so smaller layers appear on top
-    h_total.Draw("hist E")
-    # h_acc_MC.Draw("hist E same")
-    h_data.Draw("pE same")
-    # h_bkg_total.Draw("hist E same")
+    ymax = max(h_totalFit.GetMaximum(), h_data_minus3DSB.GetMaximum())
+    h_totalFit.SetMaximum(1.15 * ymax)
+    h_totalFit.Draw("hist E")
+    h_data_minus3DSB.Draw("pE same")
     h_bern_only.Draw("hist E same")
-    # h_3Dsidebands.Draw("hist E same")
 
     draw_bottom_info_pad(
         pad_info,
         label_text="M(Ks #pi^{+}) SDME fit",
         legend_items=[
-            (h_data, f"Data (Int: {h_data.Integral():.0f})", "pE"),
-            (h_total, f"Total fit (Int: {h_total.Integral():.0f})", "f"),
-            (h_bern_only,  f"poly only (Int: {h_bern_only.Integral():.0f})", "f"),
-            (h_acc_MC, f"accmc (Int: {h_acc_MC.Integral():.0f})", "f"),
-            (h_3Dsidebands, f"3D_SB (Int: {h_3Dsidebands.Integral():.0f})", "f"),
+            (h_data_minus3DSB, f"Data (Int: {h_data_minus3DSB.Integral():.0f})", "pE"),
+            (h_totalFit, f"Total fit (Int: {h_totalFit.Integral():.0f})", "f"),
+            (h_bern_only,  f"Backgnd (Int: {h_bern_only.Integral():.0f})", "f"),
         ],
         notes=[
-            f"{t_bin}",
+            f"Current Mand. t bin: {t_bin}",
+            "Data are 3D_Bkg-sideband-subtracted",
+            "Total fit = Breit-Wigner + Backgnd",
+            "''Backgnd'' is a Bernstein polynomial",
         ],
     )
 
