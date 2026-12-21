@@ -10,8 +10,6 @@ ROOT.gROOT.SetBatch(True)
 from pyamptools import atiSetup
 atiSetup.setup(globals(), use_fsroot=True)
 
-#this is a test
-
 parser = argparse.ArgumentParser(
     prog="plots_sdme.py",
     description="SDME fit plots for ONE outputTree folder. For normal use run the wrapper makePlots_sdme, "
