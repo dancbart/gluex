@@ -1,34 +1,46 @@
 #!/usr/bin/env bash
 set -e
 
+WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
+SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
+BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/w/halld-scshelf2101/home/dbarton/gluex,/scratch"
+SCRIPT="plot_sdme_fits_vsCosTheta.py"   # must be in $WORKDIR
+# Fallback if the script doesn't print "Wrote <path>"
+DEFAULT_PDF="$WORKDIR/plots/sdme_vs_cos.pdf"
+
 # ----- USER INPUT -----
 if [ -z "$1" ]; then
 	echo "Usage:"
-	echo "  makeFitPlots path/to/fitFolder1/ [path/to/fitFolder2/ ...]"
-	echo "  Add --ref hao to overlay Hao's K+pi0 results (default: mine)"
+	echo "  $(basename "$0") path/to/fitFolder1/ [path/to/fitFolder2/ ...] [options]"
+  echo "  Options: --parity | -o FILE (relative to $WORKDIR) | --recursive | --xmin/--xmax"
+	echo "  Full option list: see argparse in $WORKDIR/$SCRIPT"
 	exit 1
 fi
 
-# Resolve positional folder args to absolute paths against your real cwd,
+# Resolve existing file/folder args to absolute paths against your real cwd,
 # so relative names work regardless of where the container cd's to.
+# Option values (e.g. '--tmin 0.5') are passed through untouched.
 resolved=()
 for a in "$@"; do
-  if [[ "$a" == -* ]]; then
-    resolved+=("$a")
-  else
+  if [[ "$a" != -* && -e "$a" ]]; then
     resolved+=("$(readlink -f -- "$a")")
+  else
+    resolved+=("$a")
   fi
 done
 set -- "${resolved[@]}"
 
-SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
-BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/w/halld-scshelf2101/home/dbarton/gluex,/scratch"
-WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
-# Output PDF is fixed (matches plot_sdme_fits.py default)
-PDF="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/plots/sdme_fit_plots_vsCosTheta.pdf"
-
+set -o pipefail
+LOGTMP=$(mktemp)
 apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
-  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 plot_sdme_fits_vsCosTheta.py $(printf '%q ' "$@"); sync; sleep 0.1"
+  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 $SCRIPT $(printf '%q ' "$@"); sync; sleep 0.1" \
+  | tee "$LOGTMP"
+
+# Use the script's "Wrote <path>" line if present; relative paths are relative to $WORKDIR
+PDF=$(grep -o "^Wrote .*" "$LOGTMP" | tail -1 | cut -d' ' -f2- || true)
+rm -f "$LOGTMP"
+[[ -n "$PDF" && "$PDF" != /* ]] && PDF="$WORKDIR/$PDF"
+PDF="${PDF:-$DEFAULT_PDF}"
 
 # Open PDF after container exits
 if [[ -f "$PDF" ]]; then

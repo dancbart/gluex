@@ -9,9 +9,9 @@ Workflow
 --------
 Point it at a folder containing one .fit file per t-bin:
 
-    python plot_sdme_fits.py /path/to/fit_folder
-    python plot_sdme_fits.py /path/to/fit_folder -o plots/sdme_fit_plots.pdf
-    python plot_sdme_fits.py /path/to/fit_folder --fixed-ranges --recursive
+    python plot_sdme_fits.py /path/to/fit_folder --zlm-csv /path/to/sdme_from_zlm_combined.csv
+    python plot_sdme_fits.py /path/to/fit_folder --zlm-csv <csv> -o plots/sdme_fit_plots.pdf
+    python plot_sdme_fits.py /path/to/fit_folder --zlm-csv <csv> --fixed-ranges --recursive
 
 The -t range of each bin is parsed from the filename token 't<lo><hi>', where
 each pair of digits is read as tenths of GeV^2 (e.g. 't0103' -> -t = 0.1-0.3),
@@ -84,10 +84,18 @@ def load_my_zlm_ref(csv_path, variant):
         ref[p].sort(key=lambda x: x[0])
     return ref
 
-MY_CSV = "/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/sdme_from_zlm_combined.csv"
-MY_PONLY   = load_my_zlm_ref(MY_CSV, "onlyPwave_BW")
-MY_SP_BW   = load_my_zlm_ref(MY_CSV, "SPwave_BW")
-MY_SP_NOBW = load_my_zlm_ref(MY_CSV, "SPwave")
+MY_PONLY_BW_BKG = MY_PONLY_BW = MY_PONLY = MY_SP_BW = MY_SP_NOBW = {}   # filled from --zlm-csv in main()
+
+def load_my_refs(csv_path):
+    global MY_PONLY_BW_BKG, MY_PONLY_BW, MY_PONLY, MY_SP_BW, MY_SP_NOBW
+    if not os.path.isfile(csv_path):
+        sys.exit(f"ERROR: Zlm CSV not found: {csv_path}")
+    print(f"Zlm overlay CSV: {csv_path}")
+    MY_PONLY_BW_BKG = load_my_zlm_ref(csv_path, "onlyPwave_BW_bkgBernstein")
+    MY_PONLY_BW = load_my_zlm_ref(csv_path, "onlyPwave_BW")
+    MY_PONLY    = load_my_zlm_ref(csv_path, "onlyPwave")
+    MY_SP_BW    = load_my_zlm_ref(csv_path, "SPwave_BW")
+    MY_SP_NOBW  = load_my_zlm_ref(csv_path, "SPwave")
 
 
 # Schilling fits from Hao (09/30/2026)
@@ -263,9 +271,10 @@ def parity_asym_plot(fit_bins, out_path="plots/parity_asym.pdf",
         ]
     else:
         overlays = [
-            (MY_PONLY,   ROOT.kOrange+7, 25, -0.01, "Zlm P-only, BW"),
-            (MY_SP_BW,   ROOT.kBlue+1,   26,  0.01, "Zlm S+P, BW"),
-            (MY_SP_NOBW, ROOT.kRed+1,    32,  0.03, "Zlm S+P, no BW"),
+            (MY_PONLY_BW, ROOT.kOrange+7,    24, -0.03, "Zlm P-only, BW"),
+            (MY_PONLY,    ROOT.kViolet+1,    25, -0.01, "Zlm P-only, no BW"),
+            (MY_SP_BW,    ROOT.kBlue+1,      26,  0.01, "Zlm S+P, BW"),
+            (MY_SP_NOBW,  ROOT.kRed+1,       32,  0.03, "Zlm S+P, no BW"),
         ]
 
     c = ROOT.TCanvas("c_parity", "Parity asymmetry", 1100, 850)
@@ -458,9 +467,11 @@ def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
             ]
         else:  # mine
             overlays = [
-                (MY_PONLY,   ROOT.kOrange+7, 25, -0.01, "Zlm P-only, BW"),
-                (MY_SP_BW,   ROOT.kBlue+1,   26,  0.01, "Zlm S+P, BW"),
-                (MY_SP_NOBW, ROOT.kRed-1,    32,  0.03, "Zlm S+P, no BW"),
+                (MY_PONLY_BW_BKG, ROOT.kMagenta,  24, -0.03, "Zlm_{ wide } P-only #times BW + bkg"),
+                (MY_PONLY_BW, ROOT.kOrange+7,    24, -0.03, "Zlm_{ wide } P-only #times BW"),
+                (MY_PONLY,    ROOT.kViolet+1,    25, -0.01, "Zlm_{ wide } P-only, no BW"),
+                (MY_SP_BW,    ROOT.kBlue+1,      26,  0.01, "Zlm_{ wide } (S+P) #times BW"),
+                (MY_SP_NOBW,  ROOT.kRed+1,       32,  0.03, "Zlm_{ wide } (S+P), no BW"),
             ]
         
         for ref_dict, col, mk, dx, _lab in overlays:
@@ -490,8 +501,8 @@ def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
     leg.SetBorderSize(0)
     leg.SetFillStyle(0)
     leg.SetTextFont(132)   # in the i==2 / legend block
-    leg.SetTextSize(0.3)          # strip is short, so text size is large in its NDC
-    leg.AddEntry(gr, "Schilling (Ks Pi+), BW", "pe")
+    leg.SetTextSize(0.2)          # strip is short, so text size is large in its NDC
+    leg.AddEntry(gr, "SDME_{ wide }#times BW + Poly", "pe")
     for _d, _c, _m, _dx, lbl in overlays:
         if lbl in legend_handles:
             leg.AddEntry(legend_handles[lbl], lbl, "pe")
@@ -508,10 +519,27 @@ def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
 # -----------------------------------------------------------------------------
 # Main
 # -----------------------------------------------------------------------------
+
+USAGE = """%(prog)s FIT_DIR [FIT_DIR ...] --zlm-csv CSV [options]
+
+  FIT_DIR     TwoPiAngles (Schilling) fit folders, one per t-bin -> black points
+  --zlm-csv   sdme_from_zlm_combined.csv for the SAME mass window -> Zlm overlays
+
+  Make the CSV first, inside the mass-window folder:
+    cd /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M064118
+    makeSDME_from_zlm fit_PWA_*
+
+  Example:
+    python %(prog)s <TwoPiAngles fit folders> \\
+      --zlm-csv /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M064118/sdme_from_zlm_combined.csv \\
+      -o plots/sdme_M064118.pdf"""
+
 def main():
     ap = argparse.ArgumentParser(
-        description="Plot K*(892) SDMEs vs -t from a folder of AmpTools .fit files."
-    )
+        description="Plot K*(892) SDMEs vs -t from a folder of AmpTools .fit files.",
+        usage=USAGE, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--zlm-csv", required=True,
+                    help="Combined Zlm->SDME CSV from makeSDME_from_zlm (same mass window as FIT_DIR).")
     ap.add_argument("--ref", choices=["hao", "mine"], default="mine",
                     help="Overlay Hao's K+pi0 results (hao) or my own Zlm "
                          "projections (mine).")
@@ -535,6 +563,8 @@ def main():
                         "e.g. --t-range 0.1 0.3. Use if the bin can't be read "
                         "from the filename or config.")
     args = ap.parse_args()
+    if args.ref == "mine":
+        load_my_refs(args.zlm_csv)
     if args.parity and args.output == "plots/sdme_fit_plots.pdf":
         args.output = "plots/parity_asym.pdf"
 

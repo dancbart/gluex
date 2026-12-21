@@ -67,3 +67,95 @@ else
   rm -f "$COMBINED"
   echo "No per-folder CSVs found; combined file not written"
 fi
+
+# ----- Fit-quality summary -> sdme_from_zlm_combined_ANALYZE_RESULTS.out -----
+LOG="$PWD/sdme_from_zlm_combined.out"
+ANALYZE="$PWD/sdme_from_zlm_combined_ANALYZE_RESULTS.out"
+sleep 1   # let tee finish writing $LOG
+
+n_good=0; n_ok=0; n_bad=0
+table=""; details=""
+for d in "$@"; do
+  b=$(basename "$d")
+  # this bin's section of the log: from its "########## <folder>" line to the next one
+  seg=$(awk -v h="########## $d" '$0==h{f=1;next} /^##########/{f=0} f' "$LOG")
+
+  shopt -s nullglob; fits=("$d"/*.fit); shopt -u nullglob
+  total=${#fits[@]}
+  used=$(grep -o "^[0-9]* of [0-9]* fits used" <<< "$seg" | awk '{print $1}' | head -1)
+  used=${used:-0}
+  e2=$(grep -c "eMatrix status 2)" <<< "$seg" || true)   # Hessian forced pos-def
+  e1=$(grep -c "eMatrix status 1)" <<< "$seg" || true)   # approximate (diagonal) only
+  e0=$(grep -c "eMatrix status 0)" <<< "$seg" || true)   # not calculated
+  mf=$(grep -c "minuit status [1-9]" <<< "$seg" || true) # MIGRAD did not converge
+  keptline=$(grep -- "-lnL =" <<< "$seg" | head -1)
+  kept=$(grep -o -- "-lnL = [-0-9.e+]*" <<< "$keptline" | awk '{print $3}')
+  kst=$(grep -o "status [0-9]*/[0-9]*" <<< "$keptline" | awk '{print $2}')
+
+  # lowest -lnL among ALL restarts (incl. rejected)
+  lines=$(grep -H bestMinimum "${fits[@]}" 2>/dev/null | sort -k3 -g | head -3 || true)
+  best=$(awk 'NR==1{print $3}' <<< "$lines")
+  bestfile=$(head -1 <<< "$lines" | cut -d: -f1)
+  lower=""
+  if [[ -n "$kept" && -n "$best" ]] && awk -v k="$kept" -v b="$best" 'BEGIN{exit !(b < k - 0.5)}'; then
+    lower="$(basename "$bestfile") is $(awk -v k="$kept" -v b="$best" 'BEGIN{printf "%.3f", k-b}') below kept -lnL"
+  fi
+
+  # verdict
+  if [[ -z "$kept" ]] || grep -q "FAILED\|no converged fits" <<< "$seg"; then
+    verdict="BAD "; why="no usable fit (all restarts failed or script error)"; n_bad=$((n_bad+1))
+  elif [[ -n "$lower" ]]; then
+    verdict="BAD "; why="possible wrong minimum: $lower"; n_bad=$((n_bad+1))
+  elif [[ "$kst" != "0/3" ]]; then
+    verdict="BAD "; why="kept fit status $kst (expected 0/3)"; n_bad=$((n_bad+1))
+  elif [[ "$used" -eq "$total" ]]; then
+    verdict="GOOD"; why="all restarts converged, Hessian accurate"; n_good=$((n_good+1))
+  else
+    verdict="OK  "; why="$((total-used)) rejected (Hessian forced pos-def: $e2, approx only: $e1, not computed: $e0; MIGRAD failed: $mf); all on same minimum"
+    n_ok=$((n_ok+1))
+  fi
+  table+="$(printf '%s  %-45s %2s/%-2s converged | %s' "$verdict" "$b" "$used" "$total" "$why")"$'\n'
+
+  details+="== $b"$'\n'
+  details+="  kept:  -lnL = ${kept:-none}   (MINUIT status/eMatrix status = ${kst:-n/a})"$'\n'
+  details+="  rejected: Hessian forced pos-def (eMatrix 2): $e2 | approx only (eMatrix 1): $e1 | not computed (eMatrix 0): $e0 | MIGRAD failed (status!=0): $mf"$'\n'
+  details+="  lowest bestMinimum among all restarts:"$'\n'
+  [[ -n "$lines" ]] && details+="$(sed "s|^$d/||; s/^/    /" <<< "$lines")"$'\n'
+  [[ -n "$lower" ]] && details+="  WARNING: $lower"$'\n'
+done
+
+nbins=$#
+if   [[ $n_bad -gt 0 ]]; then overall="CHECK - $n_bad of $nbins bins BAD (see table)"
+elif [[ $n_ok  -gt 0 ]]; then overall="OK - all $nbins bins usable; $n_ok had rejected restarts on the same minimum"
+else                          overall="GOOD - all $nbins bins: every restart converged with an accurate Hessian"
+fi
+
+{
+  echo "OVERALL: $overall"
+  echo "         GOOD: $n_good   OK: $n_ok   BAD: $n_bad"
+  echo
+  echo "Fit-quality summary   $(date)"
+  echo "Run directory: $PWD"
+  echo
+  echo "### Per-bin verdict"
+  echo "#   GOOD = all restarts converged (MINUIT status 0) with an accurate Hessian (eMatrix 3)"
+  echo "#   OK   = kept fit is GOOD; some restarts rejected, none found a lower minimum"
+  echo "#   BAD  = no usable fit, kept fit not 0/3, or a rejected restart is > 0.5 lower in -lnL"
+  printf '%s' "$table"
+  echo
+  echo "### Rows per variant in $(basename "$COMBINED") (expect one per t-bin)"
+  tail -n +2 "$COMBINED" 2>/dev/null | cut -d, -f1 | sed 's/_t[0-9]\{4\}.*//' | sort | uniq -c
+  echo
+  echo "### Details per bin"
+  echo "#   eMatrix 3 = full accurate Hessian (positive-definite)"
+  echo "#   eMatrix 2 = full Hessian, but NOT positive-definite -> MINUIT forced it (errors unreliable)"
+  echo "#   eMatrix 1 = approximate (diagonal) only;  eMatrix 0 = not calculated"
+  echo "#   MINUIT status 0 = converged; 4 = MIGRAD failed (call limit / EDM not reached)"
+  printf '%s' "$details"
+  echo
+  echo "### Raw log lines"
+  grep -E "^##########|NOT converged|no converged fits|FAILED|fits used" "$LOG" || echo "  (none found)"
+} > "$ANALYZE"
+
+echo "OVERALL: $overall"
+echo "Fit-quality summary: $ANALYZE"

@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
 set -e
 
+WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
+SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
+BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/w/halld-scshelf2101/home/dbarton/gluex,/scratch"
+
+
 # ----- USER INPUT -----
 if [ -z "$1" ]; then
 	echo "Usage:"
-	echo "  makeFitPlots path/to/fitFolder1/ [path/to/fitFolder2/ ...]"
-	echo "  Add --ref hao to overlay Hao's K+pi0 results (default: mine)"
+	echo "  makeFitPlots <TwoPiAngles fit folders> --zlm-csv <sdme_from_zlm_combined.csv> [options]"
+	echo "  e.g. makeFitPlots fits/t* --zlm-csv .../PWA/fits/K892_M064118/sdme_from_zlm_combined.csv -o plots/sdme_M064118.pdf"
+	echo "  Full option list: see USAGE / argparse in $WORKDIR/plot_sdme_fits.py"
+	echo "  Run 'makeFitPlots -h' style help: python plot_sdme_fits.py -h (inside container)"
+  echo "  Options: --ref hao | --parity | -o FILE (relative to $WORKDIR) | --tmin/--tmax | --fixed-ranges"
 	exit 1
 fi
 
@@ -13,22 +21,25 @@ fi
 # so relative names work regardless of where the container cd's to.
 resolved=()
 for a in "$@"; do
-  if [[ "$a" == -* ]]; then
-    resolved+=("$a")
-  else
+  if [[ "$a" != -* && -e "$a" ]]; then
     resolved+=("$(readlink -f -- "$a")")
+  else
+    resolved+=("$a")
   fi
 done
 set -- "${resolved[@]}"
 
-SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
-BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/w/halld-scshelf2101/home/dbarton/gluex,/scratch"
-WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
-# Output PDF is fixed (matches plot_sdme_fits.py default)
-PDF="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/plots/sdme_fit_plots.pdf"
 
+set -o pipefail
+LOGTMP=$(mktemp)
 apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
-  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 plot_sdme_fits.py $(printf '%q ' "$@"); sync; sleep 0.1"
+  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 plot_sdme_fits.py $(printf '%q ' "$@"); sync; sleep 0.1" \
+  | tee "$LOGTMP"
+
+# plot_sdme_fits.py ends with "Wrote <path>"; relative paths are relative to $WORKDIR
+PDF=$(grep -o "^Wrote .*" "$LOGTMP" | tail -1 | cut -d' ' -f2-)
+rm -f "$LOGTMP"
+[[ -n "$PDF" && "$PDF" != /* ]] && PDF="$WORKDIR/$PDF"
 
 # Open PDF after container exits
 if [[ -f "$PDF" ]]; then
