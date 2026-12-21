@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -e
+
+SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
+BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/scratch"
+WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/PWA"
+JOBS=${JOBS:-4}
+
+usage() {
+cat <<'EOF'
+makePlots_pwa - make the PWA plot PDF for one or more outputTree folders
+
+USAGE
+  makePlots_pwa <outputTree_folder> [<outputTree_folder> ...]
+
+  Each argument is an outputTree fit FOLDER containing KsPipLamb_ALL.root.
+  Wildcards are fine (quote them or not). At least one folder is required.
+
+OUTPUT
+  /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/plots/pwa_<tag>_<stamp>.pdf
+  (one PDF per folder; an existing PDF with the same name is overwritten)
+
+EXAMPLES
+  From the mass folder in outputTrees:
+    cd /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/outputTrees/K892_M064118
+    makePlots_pwa 'fit_*bkgBernstein*'
+    makePlots_pwa fit_PWA_onlyPwave_BW_bkgBernstein_t0103_20261216_111600
+
+  From any directory (absolute paths):
+    makePlots_pwa /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/outputTrees/K892_M064118/fit_PWA_SPwave_BW_t0103_20261211_122151
+    makePlots_pwa '/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/outputTrees/K892_M0*/fit_*_t0103_*'
+
+OPTIONS / ENVIRONMENT
+  -h, --help     show this message
+  JOBS=N         parallel jobs (default 4), e.g.  JOBS=1 makePlots_pwa 'fit_*'
+EOF
+}
+case "${1:-}" in
+	-h|--help) usage; exit 0 ;;
+	-*) echo "Unknown option: $1"; echo; usage; exit 1 ;;
+esac
+if [ $# -eq 0 ]; then usage; exit 1; fi
+
+command -v apptainer >/dev/null || { echo "ERROR: apptainer not in PATH"; exit 1; }
+
+# ----- collect folders (shell-expanded or quoted wildcards) -----
+shopt -s nullglob
+IFS=, read -ra bound_dirs <<< "$BIND"
+found=()
+for a in "$@"; do
+	for d in $a; do
+		[ -d "$d" ] || continue
+		d=$(realpath -s "$d")
+		# bash may report the physical path (/w/halld-scshelf2101/...); the container only mounts /work/...
+		case $d in
+			/w/halld-scshelf2101/home/*) d=/work/halld/home/${d#/w/halld-scshelf2101/home/} ;;
+		esac
+		# the container can only see the BIND directories
+		ok=0
+		for b in "${bound_dirs[@]}"; do
+			[[ $d == "$b"/* ]] && ok=1
+		done
+		if [ "$ok" -eq 0 ]; then
+			echo "SKIP (not under a bound path, container can't see it): $d"
+			continue
+		fi
+		if [ -f "$d/KsPipLamb_ALL.root" ]; then
+			found+=("$d")
+		else
+			echo "SKIP (no KsPipLamb_ALL.root): $d"
+		fi
+	done
+done
+if [ ${#found[@]} -eq 0 ]; then echo "No matching folders."; exit 1; fi
+mapfile -t folders < <(printf '%s\n' "${found[@]}" | sort -u)
+echo "Plotting ${#folders[@]} folder(s) (JOBS=$JOBS):"
+printf '  %s\n' "${folders[@]}"
+
+# ----- one container run per folder -----
+FAILLOG=$(mktemp)
+export SIF BIND WORKDIR FAILLOG
+
+run_one() {
+	local folder=$1 tag
+	tag=$(basename "$folder" | sed -E 's/^fit_//')
+	if ! apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
+		bash -lc 'set -e; wd=$1; fd=$2; set --; cd "$wd"; source /etc/bash.bashrc; python3 plots_pwa.py "$fd"; sync; sleep 0.1' _ "$WORKDIR" "$folder" 2>&1 \
+		| sed "s|^|[$tag] |"; then
+		echo "$folder" >> "$FAILLOG"
+	fi
+}
+export -f run_one
+
+printf '%s\0' "${folders[@]}" | xargs -0 -n1 -P "$JOBS" bash -c 'set -o pipefail; run_one "$0"' || true
+
+if [ -s "$FAILLOG" ]; then
+	echo "FAILED:"; sed 's/^/  /' "$FAILLOG"
+	rm -f "$FAILLOG"; exit 1
+fi
+rm -f "$FAILLOG"
+echo "Done."

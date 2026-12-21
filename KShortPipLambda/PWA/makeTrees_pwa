@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+set -e
+
+usage() {
+cat <<'EOF'
+makeTrees_pwa - run TwoPsPlotter on PWA fit folders, then merge into KsPipLamb_ALL.root
+
+USAGE
+  makeTrees_pwa [fit_folder ...]
+
+  Each argument is a fit FOLDER (not the .fit file). Wildcards are fine, quoted or not.
+  With no arguments it uses every fit_* folder in the current directory.
+  The best-fit file is found automatically: twoPS_PWA_allPol.fit or twoPS_PWA_allPol_bkg.fit.
+
+OUTPUT
+  /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/outputTrees/<mass folder>/<fit folder name>/
+  <mass folder> (e.g. K892_M064118) is the name of the folder that CONTAINS the fit folder.
+  Folders that already have KsPipLamb_ALL.root are skipped.
+
+EXAMPLES
+  From the mass folder (usual way):
+    cd /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M064118
+    makeTrees_pwa 'fit_*bkgBernstein*'
+    makeTrees_pwa fit_PWA_onlyPwave_BW_bkgBernstein_t0103_20261216_111600
+    makeTrees_pwa                       # every fit_* folder here
+
+  From any directory (absolute paths):
+    makeTrees_pwa /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M064118/fit_PWA_onlyPwave_BW_bkgBernstein_t0103_20261216_111600
+    makeTrees_pwa '/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M064118/fit_PWA_SPwave_*'
+    makeTrees_pwa '/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M0*/fit_*_t0103_*'     # several mass folders
+
+OPTIONS / ENVIRONMENT
+  -h, --help     show this message
+  JOBS=N         number of parallel jobs (default 4), e.g.  JOBS=16 makeTrees_pwa 'fit_*'
+EOF
+}
+case "${1:-}" in
+	-h|--help) usage; exit 0 ;;
+	-*) echo "Unknown option: $1"; echo; usage; exit 1 ;;
+esac
+
+baseDir="/work/halld/home/dbarton/gluex/KShortPipLambda/PWA/outputTrees"
+JOBS=${JOBS:-4}          # parallel jobs; override with  JOBS=8 makeTrees_TwoPs_plotter_PWA ...
+PLOTTER="TwoPsPlotter"
+
+# best-fit file names, tried in order (bkg variant is used for the bkgBernstein folders)
+FIT_NAMES="twoPS_PWA_allPol.fit twoPS_PWA_allPol_bkg.fit"
+
+command -v "$PLOTTER" >/dev/null || { echo "ERROR: $PLOTTER not in PATH"; exit 1; }
+command -v hadd       >/dev/null || { echo "ERROR: hadd not in PATH"; exit 1; }
+
+pick_fit() {
+	local d=$1 n
+	for n in $FIT_NAMES; do
+		[ -f "$d/$n" ] && { echo "$d/$n"; return 0; }
+	done
+	return 1
+}
+
+process_one() {
+	local fitDir=$1
+	local massName name outDir fitFile
+	massName=$(basename "$(dirname "$fitDir")")        # e.g. K892_M064118
+	name=$(basename "$fitDir")
+	outDir="${baseDir}/${massName}/${name}"
+
+	[[ $massName == K892_M* ]] || { echo "SKIP (parent is not a K892_M... folder): $fitDir"; return 0; }
+	if ! fitFile=$(pick_fit "$fitDir"); then
+		echo "SKIP (no best-fit file): $fitDir"; return 0
+	fi
+	if [ -d "$outDir" ]; then
+		echo "SKIP (folder exists): $outDir"
+		echo "      Check the contents of that folder to make sure they're what you want."
+		return 0
+	fi
+
+	echo "Running: ${massName}/${name}"
+	mkdir -p "$outDir"
+	# the plotter writes <reaction>.root and params.txt/csv with bare filenames, so cd first
+	cd "$outDir"
+	"$PLOTTER" -f "$fitFile" -o "$outDir" -mcGen -bkgFile -txt -csv > outPLOT.txt 2>&1
+	hadd -f KsPipLamb_ALL.root KsPipLamb_00.root KsPipLamb_45.root KsPipLamb_90.root KsPipLamb_135.root > hadd.log 2>&1
+	echo "Done: $outDir"
+}
+export -f process_one pick_fit
+export baseDir PLOTTER FIT_NAMES
+
+# ----- collect fit folders (handles shell-expanded and quoted wildcards) -----
+shopt -s nullglob
+args=("$@")
+[ ${#args[@]} -eq 0 ] && args=("fit_*")
+found=()
+for a in "${args[@]}"; do
+	for d in $a; do
+		[ -d "$d" ] && found+=("$(realpath "$d")")
+	done
+done
+if [ ${#found[@]} -eq 0 ]; then
+	echo "No matching fit folders."; exit 1
+fi
+mapfile -t fitDirs < <(printf '%s\n' "${found[@]}" | sort -u)
+echo "Found ${#fitDirs[@]} fit folders (JOBS=$JOBS)"
+
+# ----- run -----
+printf '%s\0' "${fitDirs[@]}" | xargs -0 -n1 -P "$JOBS" bash -c 'set -e; process_one "$0"' || true
+
+# ----- summary -----
+nfail=0
+for d in "${fitDirs[@]}"; do
+	out="${baseDir}/$(basename "$(dirname "$d")")/$(basename "$d")"
+	if [ ! -f "$out/KsPipLamb_ALL.root" ]; then
+		echo "  NOT DONE: $d   (see $out/outPLOT.txt)"
+		nfail=$((nfail+1))
+	fi
+done
+echo "Finished. $((${#fitDirs[@]}-nfail)) ok, $nfail not done."

@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+set -e
+
+usage() {
+cat <<'EOF'
+makeTrees_sdme - run kpi_plotter on SDME fit folders, then merge into KsPipLamb_ALL.root
+
+USAGE
+  makeTrees_sdme [fit_folder ...]
+
+  Each argument is a fit FOLDER (not the .fit file). Wildcards are fine, quoted or not.
+  With no arguments it uses every fit_* folder in the current directory.
+
+OUTPUT
+  /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees/<mass folder>/<fit folder name>/
+  <mass folder> (e.g. K892_M064118) is the name of the folder that CONTAINS the fit folder.
+  Folders that already have KsPipLamb_ALL.root are skipped.
+
+EXAMPLES
+  From the mass folder (usual way):
+    cd /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/fits/K892_M064118
+    makeTrees_sdme 'fit_*BW*'
+    makeTrees_sdme fit_TwoPiAngles_allPol_BW_t0103_20261020_121824
+    makeTrees_sdme                      # every fit_* folder here
+
+  From any directory (absolute paths):
+    makeTrees_sdme /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/fits/K892_M064118/fit_TwoPiAngles_allPol_BW_t0103_20261020_121824
+    makeTrees_sdme '/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/fits/K892_M064118/fit_*bkgBernstein*'
+    makeTrees_sdme '/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/fits/K892_M0*/fit_*_t0103_*'   # several mass folders
+
+OPTIONS / ENVIRONMENT
+  -h, --help     show this message
+  JOBS=N         number of parallel jobs (default 4), e.g.  JOBS=1 makeTrees_sdme 'fit_*'
+EOF
+}
+case "${1:-}" in
+	-h|--help) usage; exit 0 ;;
+	-*) echo "Unknown option: $1"; echo; usage; exit 1 ;;
+esac
+
+baseDir="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/outputTrees"
+JOBS=${JOBS:-4}          # parallel jobs; override with  JOBS=1 makeTrees_kpi_plotter ...
+
+command -v kpi_plotter >/dev/null || { echo "ERROR: kpi_plotter not in PATH"; exit 1; }
+command -v hadd        >/dev/null || { echo "ERROR: hadd not in PATH"; exit 1; }
+
+# best-fit file = the .fit without a trailing _<number> (numbered ones are the other seeds)
+pick_fit() {
+	local d=$1 f
+	for f in "$d"/*.fit; do
+		[[ -f $f ]] || continue
+		[[ $f =~ _[0-9]+\.fit$ ]] && continue
+		echo "$f"; return 0
+	done
+	return 1
+}
+
+process_one() {
+	local fitDir=$1
+	local massName name outDir fitFile
+	massName=$(basename "$(dirname "$fitDir")")        # e.g. K892_M064118
+	name=$(basename "$fitDir")
+	outDir="${baseDir}/${massName}/${name}"
+
+	if ! fitFile=$(pick_fit "$fitDir"); then
+		echo "SKIP (no best-fit .fit): $fitDir"; return 0
+	fi
+	if [ -d "$outDir" ]; then
+		echo "SKIP (folder exists): $outDir"
+		echo "      Check the contents of that folder to make sure they're what you want."
+		return 0
+	fi
+
+	echo "Running: ${massName}/${name}"
+	mkdir -p "$outDir"
+	cd "$outDir"
+	kpi_plotter "$fitFile" > outPLOT.txt 2>&1
+	hadd -f KsPipLamb_ALL.root KsPipLamb_00.root KsPipLamb_45.root KsPipLamb_90.root KsPipLamb_135.root > hadd.log 2>&1
+	echo "Done: $outDir"
+}
+export -f process_one pick_fit
+export baseDir
+
+# ----- collect fit folders (handles shell-expanded and quoted wildcards) -----
+shopt -s nullglob
+args=("$@")
+[ ${#args[@]} -eq 0 ] && args=("fit_*")
+found=()
+for a in "${args[@]}"; do
+	for d in $a; do
+		[ -d "$d" ] && found+=("$(realpath "$d")")
+	done
+done
+if [ ${#found[@]} -eq 0 ]; then
+	echo "No matching fit folders."; exit 1
+fi
+mapfile -t fitDirs < <(printf '%s\n' "${found[@]}" | sort -u)
+echo "Found ${#fitDirs[@]} fit folders (JOBS=$JOBS)"
+
+# ----- run -----
+printf '%s\0' "${fitDirs[@]}" | xargs -0 -n1 -P "$JOBS" bash -c 'set -e; process_one "$0"' || true
+
+# ----- summary -----
+nfail=0
+for d in "${fitDirs[@]}"; do
+	out="${baseDir}/$(basename "$(dirname "$d")")/$(basename "$d")"
+	if [ ! -f "$out/KsPipLamb_ALL.root" ]; then
+		echo "  NOT DONE: $d   (see $out/outPLOT.txt)"
+		nfail=$((nfail+1))
+	fi
+done
+echo "Finished. $((${#fitDirs[@]}-nfail)) ok, $nfail not done."
