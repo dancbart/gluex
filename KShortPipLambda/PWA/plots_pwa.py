@@ -10,8 +10,6 @@ ROOT.gROOT.SetBatch(True)
 from pyamptools import atiSetup
 atiSetup.setup(globals(), use_fsroot=True)
 
-#this is a test
-
 parser = argparse.ArgumentParser(
     prog="plots_pwa.py",
     description="PWA fit plots for ONE outputTree folder. For normal use run the wrapper makePlots_pwa, "
@@ -96,18 +94,18 @@ def parse_config(path):
 
 CFG = parse_config(FND)
 allPlots = f"plots/pwa_{CFG.tag}_{CFG.stamp}.pdf"
-t_bin = f"#bf{{-t = ({CFG.tlo:.1f} - {CFG.thi:.1f}) GeV^{{2}}}}"
+t_bin = f"#bf{{#minust = ({CFG.tlo:.1f} #minus {CFG.thi:.1f}) GeV^{{2}}}}"
 
 
 def mass_label():
-    return f"M(Ks #pi^{{+}}) = ({CFG.mlo:.2f} - {CFG.mhi:.2f}) GeV/c^{{2}}"
+    return f"M(Ks #pi^{{+}}) = ({CFG.mlo:.2f} #minus {CFG.mhi:.2f}) GeV/c^{{2}}"
 
 
 def model_label():
-    waves = "S+P waves" if CFG.has_swave else "P-wave only"
-    bw = "BW#times" if CFG.has_bw else "no BW, "
+    waves = "S_{wave} + P_{wave}" if CFG.has_swave else "P only"
+    bw = "#timesBW" if CFG.has_bw else "no BW, "
     bkg = " + Bernstein Poly" if CFG.has_bkg else ""
-    return f"{bw}{waves}{bkg}"
+    return f"Model: {waves}{bw}{bkg}"
 
 def window_label():
     if CFG.c_lo is None:
@@ -427,9 +425,10 @@ def draw_fit_page(d, name, xtitle, ytitle, label, pdf_path, first=False, last=Fa
         d["bern"].Draw("hist E same")
     draw_waves(d)
 
-    waves = "S+P waves" if CFG.has_swave else "P waves"
+    waves = "S #plus P" if CFG.has_swave else "P"
+    bw = " #times BW" if CFG.has_bw else ""
     legend = [(h_data, f"Data (Int: {h_data.Integral():.0f})", "pE"),
-              (h_total, f"Total fit (Int: {h_total.Integral():.0f})", "f")]
+              (h_total, f"Total fit (Model) (Int: {h_total.Integral():.0f})", "f")]
     if d["bern"] is not None:
         legend.append((d["bern"], f"Bernstein Poly (Int: {d['bern'].Integral():.0f})", "f"))
     if d["S"] is not None:
@@ -437,12 +436,14 @@ def draw_fit_page(d, name, xtitle, ytitle, label, pdf_path, first=False, last=Fa
     legend += [(d["Pp1"], "P+1 wave", "l"), (d["P0"], "P0 wave", "l"),
                (d["Pm1"], "P-1 wave", "l"), (d["P"], "All P waves", "l")]
 
-    total_desc = f"Total fit = accmc ({waves})" + (" (incl. Bernstein)" if d["bern"] is not None else "")
+    total_desc = "Total fit = Model"
     w = window_label()
     draw_bottom_info_pad(
         pad_info, label, legend,
-        [f"{t_bin}",   f"{mass_label()}" + (f",  {w}" if w else ""), model_label(),
-         "Data = data - 3D SB", total_desc])
+        [f"{t_bin}",   f"{mass_label()}" + (f",  {w}" if w else ""), 
+        "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)",
+        model_label(),
+         ])
     keep(c)
     if first:
         open_pdf(c, pdf_path)
