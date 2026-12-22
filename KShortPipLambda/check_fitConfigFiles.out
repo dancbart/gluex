@@ -1,0 +1,1033 @@
+PART 1: check_cfgs summary  2026-12-21 14:17
+118 cfg files in 4 folders | 0 error(s), 0 warning(s) | file-existence check ON
+VERDICT: ALL CLEAN
+
+[PWA M064118]  /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/config_K892_M064118
+     6x  fit_PWA_SPwave   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_SPwave_BW   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_SPwave_BW_bkgBernstein   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_onlyPwave   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_onlyPwave_BW   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_onlyPwave_BW_bkgBernstein   t: 0103 0305 0507 0710 1015 1525
+    -> 36/36 cfgs clean
+
+[PWA M080100]  /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/config_K892_M080100
+     6x  fit_PWA_SPwave   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_SPwave_BW   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_SPwave_BW_bkgBernstein   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_onlyPwave   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_onlyPwave_BW   t: 0103 0305 0507 0710 1015 1525
+     6x  fit_PWA_onlyPwave_BW_bkgBernstein   t: 0103 0305 0507 0710 1015 1525
+    -> 36/36 cfgs clean
+
+[SDME M064118]  /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M064118
+     7x  fit_TwoPiAngles_allPol   t: 0103 0125 0305 0507 0710 1015 1525
+     7x  fit_TwoPiAngles_allPol_BW   t: 0103 0125 0305 0507 0710 1015 1525
+     7x  fit_TwoPiAngles_allPol_BW_bkgBernstein   t: 0103 0125 0305 0507 0710 1015 1525
+     1x  fit_TwoPiAngles_allPol_BW_cosTheta_t0110_p075p100   t: 0110
+     1x  fit_TwoPiAngles_allPol_cosTheta_t0110_p075p100   t: 0110
+    -> 23/23 cfgs clean
+
+[SDME M080100]  /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M080100
+     7x  fit_TwoPiAngles_allPol   t: 0103 0125 0305 0507 0710 1015 1525
+     7x  fit_TwoPiAngles_allPol_BW   t: 0103 0125 0305 0507 0710 1015 1525
+     7x  fit_TwoPiAngles_allPol_BW_bkgBernstein   t: 0103 0125 0305 0507 0710 1015 1525
+     1x  fit_TwoPiAngles_allPol_BW_cosTheta_t0110_p075p100   t: 0110
+     1x  fit_TwoPiAngles_allPol_cosTheta_t0110_p075p100   t: 0110
+    -> 23/23 cfgs clean
+
+Cross-check (same mass window, t-bin, cos window -> identical data and bkgnd trees):
+    OK
+
+Checks per cfg: define block (SIG/BKGND/BKGNDWT/ACCMC/ACCMCWT/GENMC x pol 0,45,90,135); trees in the right
+source dir (M080100 -> fitSourceFiles_K892_M080100, M064118 -> fitSourceFiles); t-bin, cos window and pol tag
+match cfg/macro names; weight = tree + .weight; bern_xmin/xmax = mass window; files exist.
+genmc == accmc is allowed (accepted-MC shortcut).
+
+---- end of summary (paste this part) ----  full per-cfg detail (PART 2) and file inventory (PART 3) follow ----
+
+PART 2: per-cfg detail (every cfg, including clean ones) - historical record of the trees each fit reads
+====================================================================================================
+
+### PWA M064118   /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/config_K892_M064118
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0103.cfg   t=0103   cfg mtime 2026-12-21 14:10  13.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0305.cfg   t=0305   cfg mtime 2026-12-21 14:10  13.1K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0507.cfg   t=0507   cfg mtime 2026-12-21 14:10  13.1K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0710.cfg   t=0710   cfg mtime 2026-12-21 14:10  13.1K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t1015.cfg   t=1015   cfg mtime 2026-12-21 14:10  13.1K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t1525.cfg   t=1525   cfg mtime 2026-12-21 14:10  13.1K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_SPwave_BW_t0103.cfg   t=0103   cfg mtime 2026-12-17 12:38  12.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:57  12.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:58  12.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:58  12.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:58  12.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:58  12.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0103.cfg   t=0103   cfg mtime 2026-12-10 08:00  11.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:58  11.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:59  11.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:59  11.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:59  11.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:59  11.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0103.cfg   t=0103   cfg mtime 2026-12-18 15:29  12.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0305.cfg   t=0305   cfg mtime 2026-12-16 11:12  12.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0507.cfg   t=0507   cfg mtime 2026-12-16 11:12  12.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0710.cfg   t=0710   cfg mtime 2026-12-16 11:13  12.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t1015.cfg   t=1015   cfg mtime 2026-12-16 11:13  12.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t1525.cfg   t=1525   cfg mtime 2026-12-17 13:08  12.0K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_t0103.cfg   t=0103   cfg mtime 2026-12-10 07:58  11.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:55  11.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:56  11.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:56  11.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t1015.cfg   t=1015   cfg mtime 2026-12-20 13:16  11.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:56  11.4K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0103.cfg   t=0103   cfg mtime 2026-12-09 21:23  10.6K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:56  10.6K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:57  10.6K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:57  10.6K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:57  10.6K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:57  10.6K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+
+### PWA M080100   /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/config_K892_M080100
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0103.cfg   t=0103   cfg mtime 2026-12-21 14:11  13.4K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0305.cfg   t=0305   cfg mtime 2026-12-21 14:11  13.4K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0507.cfg   t=0507   cfg mtime 2026-12-21 14:11  13.4K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t0710.cfg   t=0710   cfg mtime 2026-12-21 14:11  13.4K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t1015.cfg   t=1015   cfg mtime 2026-12-21 14:11  13.4K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_SPwave_BW_bkgBernstein_t1525.cfg   t=1525   cfg mtime 2026-12-21 14:12  13.4K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_SPwave_BW_t0103.cfg   t=0103   cfg mtime 2026-12-09 14:19  12.8K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:53  12.8K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:53  12.8K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:53  12.8K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:53  12.8K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_BW_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:53  12.8K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0103.cfg   t=0103   cfg mtime 2026-12-09 14:19  12.0K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:54  12.0K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:54  12.0K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:54  12.0K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:54  12.0K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_SPwave_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:54  12.0K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0103.cfg   t=0103   cfg mtime 2026-12-21 13:23  12.3K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0305.cfg   t=0305   cfg mtime 2026-12-20 13:18  12.3K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0507.cfg   t=0507   cfg mtime 2026-12-20 13:18  12.3K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t0710.cfg   t=0710   cfg mtime 2026-12-20 13:18  12.3K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t1015.cfg   t=1015   cfg mtime 2026-12-20 13:18  12.3K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_bkgBernstein_t1525.cfg   t=1525   cfg mtime 2026-12-20 13:18  12.3K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_PWA_onlyPwave_BW_t0103.cfg   t=0103   cfg mtime 2026-12-09 14:18  11.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:50  11.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:50  11.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:50  11.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:50  11.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_BW_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:51  11.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0103.cfg   t=0103   cfg mtime 2026-12-09 20:56  10.9K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0305.cfg   t=0305   cfg mtime 2026-12-20 11:51  10.9K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0507.cfg   t=0507   cfg mtime 2026-12-20 11:51  10.9K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t0710.cfg   t=0710   cfg mtime 2026-12-20 11:52  10.9K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t1015.cfg   t=1015   cfg mtime 2026-12-20 11:52  10.9K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_PWA_onlyPwave_t1525.cfg   t=1525   cfg mtime 2026-12-20 11:52  10.9K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+
+### SDME M064118   /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M064118
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0103.cfg   t=0103   cfg mtime 2026-12-19 10:43  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0125.cfg   t=0125   cfg mtime 2026-12-19 10:43  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0305.cfg   t=0305   cfg mtime 2026-12-19 10:43  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0507.cfg   t=0507   cfg mtime 2026-12-19 10:44  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0710.cfg   t=0710   cfg mtime 2026-12-19 10:44  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t1015.cfg   t=1015   cfg mtime 2026-12-19 10:44  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t1525.cfg   t=1525   cfg mtime 2026-12-19 10:44  8.7K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.64  bern_xmax=1.18  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_cosTheta_t0110_p075p100.cfg   t=0110   cfg mtime 2026-12-20 12:01  8.8K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0103.cfg   t=0103   cfg mtime 2026-12-09 11:50  7.8K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0103_sp18fa18sp20.root   [pol 0,45,90,135, same file]
+OK   fit_TwoPiAngles_allPol_BW_t0125.cfg   t=0125   cfg mtime 2026-12-20 12:02  8.3K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0305.cfg   t=0305   cfg mtime 2026-12-20 12:02  8.3K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0507.cfg   t=0507   cfg mtime 2026-12-20 12:03  8.3K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0710.cfg   t=0710   cfg mtime 2026-12-20 12:03  8.3K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t1015.cfg   t=1015   cfg mtime 2026-12-20 12:04  8.3K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t1525.cfg   t=1525   cfg mtime 2026-12-20 12:04  8.3K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_cosTheta_t0110_p075p100.cfg   t=0110   cfg mtime 2026-12-09 13:34  8.1K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p075p100_sp18fa18sp20.root   [pol 0,45,90,135, same file]
+OK   fit_TwoPiAngles_allPol_t0103.cfg   t=0103   cfg mtime 2026-12-20 12:05  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0125.cfg   t=0125   cfg mtime 2026-12-20 12:05  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0305.cfg   t=0305   cfg mtime 2026-12-20 12:05  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0507.cfg   t=0507   cfg mtime 2026-12-20 12:06  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0710.cfg   t=0710   cfg mtime 2026-12-20 12:07  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t1015.cfg   t=1015   cfg mtime 2026-12-20 12:07  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t1525.cfg   t=1525   cfg mtime 2026-12-20 12:07  8.2K
+      data   fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+
+### SDME M080100   /work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M080100
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0103.cfg   t=0103   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0125.cfg   t=0125   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0305.cfg   t=0305   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0507.cfg   t=0507   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t0710.cfg   t=0710   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t1015.cfg   t=1015   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_bkgBernstein_t1525.cfg   t=1525   cfg mtime 2026-12-20 13:19  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+      bern   bern_xmin=0.80  bern_xmax=1.00  bern_deg=2
+OK   fit_TwoPiAngles_allPol_BW_cosTheta_t0110_p075p100.cfg   t=0110   cfg mtime 2026-12-20 12:41  9.2K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0103.cfg   t=0103   cfg mtime 2026-12-20 12:41  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0125.cfg   t=0125   cfg mtime 2026-12-20 12:42  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0305.cfg   t=0305   cfg mtime 2026-12-20 12:42  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0507.cfg   t=0507   cfg mtime 2026-12-20 12:43  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t0710.cfg   t=0710   cfg mtime 2026-12-20 12:43  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t1015.cfg   t=1015   cfg mtime 2026-12-20 12:43  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_BW_t1525.cfg   t=1525   cfg mtime 2026-12-20 12:44  8.7K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_cosTheta_t0110_p075p100.cfg   t=0110   cfg mtime 2026-12-20 12:44  9.1K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0103.cfg   t=0103   cfg mtime 2026-12-20 12:45  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0125.cfg   t=0125   cfg mtime 2026-12-20 12:45  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0305.cfg   t=0305   cfg mtime 2026-12-20 12:45  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0507.cfg   t=0507   cfg mtime 2026-12-20 12:46  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t0710.cfg   t=0710   cfg mtime 2026-12-20 12:46  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t1015.cfg   t=1015   cfg mtime 2026-12-20 12:47  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+OK   fit_TwoPiAngles_allPol_t1525.cfg   t=1525   cfg mtime 2026-12-20 12:47  8.6K
+      data   fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      bkgnd  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_polN.root   [pol 0,45,90,135]
+      accmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      genmc  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root   [pol 0,45,90,135, same file]
+      (genmc == accmc)
+
+PART 3: file inventory (every distinct tree/weight file referenced by any cfg above)
+====================================================================================================
+     size  modified          path
+  2039.5M  2026-12-09 17:01  fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0103_sp18fa18sp20.root
+  4918.0M  2026-12-12 18:16  fitSourceFiles/tree_pipkslamb_SIGNAL_SKIM_K892_THROWN_t0110_cosTheta_p075p100_sp18fa18sp20.root
+     1.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol0.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol0.root.weight
+     1.8M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol135.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol135.root.weight
+     2.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol45.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol45.root.weight
+     1.8M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol90.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol90.root.weight
+     9.0M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol0.root
+     0.0M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol0.root.weight
+     8.7M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol135.root
+     0.0M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol135.root.weight
+     9.0M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol45.root
+     0.0M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol45.root.weight
+     8.6M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol90.root
+     0.0M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol90.root.weight
+    11.1M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol0.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol0.root.weight
+    10.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol135.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol135.root.weight
+    11.2M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol45.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol45.root.weight
+    10.7M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol90.root
+     0.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol90.root.weight
+     2.7M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol0.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol0.root.weight
+     2.5M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol135.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol135.root.weight
+     2.7M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol45.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol45.root.weight
+     2.6M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol90.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol90.root.weight
+     2.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol0.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol0.root.weight
+     2.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol135.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol135.root.weight
+     2.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol45.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol45.root.weight
+     2.2M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol90.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol90.root.weight
+     2.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol0.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol0.root.weight
+     2.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol135.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol135.root.weight
+     2.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol45.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol45.root.weight
+     2.2M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol90.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol90.root.weight
+     1.6M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol0.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol0.root.weight
+     1.7M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol135.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol135.root.weight
+     1.7M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol45.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol45.root.weight
+     1.7M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol90.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol90.root.weight
+     0.6M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol0.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol0.root.weight
+     0.6M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol135.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol135.root.weight
+     0.6M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol45.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol45.root.weight
+     0.6M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol90.root
+     0.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol90.root.weight
+    73.8M  2026-12-09 16:32  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root
+     0.0M  2026-12-09 16:32  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root.weight
+   485.3M  2026-12-12 17:15  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root
+     0.0M  2026-12-12 17:15  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root.weight
+   631.5M  2026-12-09 16:32  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root
+     0.1M  2026-12-09 16:32  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root.weight
+   143.3M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root
+     0.0M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root.weight
+   131.6M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root
+     0.0M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root.weight
+   136.2M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root
+     0.0M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root.weight
+   103.4M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root
+     0.0M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root.weight
+    42.5M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root
+     0.0M  2026-12-09 16:33  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root.weight
+     0.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol0.root
+     0.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol135.root
+     1.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol45.root
+     0.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol90.root
+     4.7M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol0.root
+     4.6M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol135.root
+     4.8M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol45.root
+     4.6M  2026-12-12 17:14  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol90.root
+     6.0M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol0.root
+     5.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol135.root
+     6.1M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol45.root
+     5.9M  2026-12-09 16:30  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol90.root
+     1.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol0.root
+     1.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol135.root
+     1.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol45.root
+     1.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol90.root
+     1.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol0.root
+     1.2M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol135.root
+     1.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol45.root
+     1.2M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol90.root
+     1.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol0.root
+     1.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol135.root
+     1.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol45.root
+     1.3M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol90.root
+     1.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol0.root
+     1.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol135.root
+     1.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol45.root
+     1.0M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol90.root
+     0.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol0.root
+     0.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol135.root
+     0.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol45.root
+     0.4M  2026-12-09 16:31  fitSourceFiles/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol90.root
+     1.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol0.root.weight
+     1.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol135.root.weight
+     1.3M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol45.root.weight
+     1.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0103_pol90.root.weight
+     5.8M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol0.root.weight
+     5.6M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol135.root.weight
+     5.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol45.root.weight
+     5.6M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0110_cosTheta_p075p100_pol90.root.weight
+     7.3M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol0.root.weight
+     7.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol135.root.weight
+     7.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol45.root.weight
+     7.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0125_pol90.root.weight
+     1.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol0.root.weight
+     1.6M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol135.root.weight
+     1.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol45.root.weight
+     1.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0305_pol90.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol0.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol135.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol45.root.weight
+     1.4M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0507_pol90.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol0.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol135.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol45.root.weight
+     1.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t0710_pol90.root.weight
+     1.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol0.root.weight
+     1.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol135.root.weight
+     1.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol45.root.weight
+     1.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1015_pol90.root.weight
+     0.5M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol0.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol0.root.weight
+     0.4M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol135.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol135.root.weight
+     0.4M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol45.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol45.root.weight
+     0.4M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol90.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIDEBAND_SKIM_K892_t1525_pol90.root.weight
+    30.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0103.root.weight
+   191.3M  2026-12-09 10:57  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root
+     0.0M  2026-12-09 10:57  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0110_cosTheta_p075p100.root.weight
+   247.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0125.root.weight
+    56.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0305.root.weight
+    51.6M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0507.root.weight
+    52.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t0710.root.weight
+    39.8M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1015.root.weight
+    15.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root
+     0.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_MC_t1525.root.weight
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol0.root
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol135.root
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol45.root
+     0.6M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0103_pol90.root
+     3.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol0.root
+     3.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol135.root
+     3.2M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol45.root
+     3.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0110_cosTheta_p075p100_pol90.root
+     4.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol0.root
+     4.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol135.root
+     4.1M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol45.root
+     4.0M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0125_pol90.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol0.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol135.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol45.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0305_pol90.root
+     0.8M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol0.root
+     0.8M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol135.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol45.root
+     0.8M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0507_pol90.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol0.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol135.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol45.root
+     0.9M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t0710_pol90.root
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol0.root
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol135.root
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol45.root
+     0.7M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1015_pol90.root
+     0.3M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol0.root
+     0.3M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol135.root
+     0.3M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol45.root
+     0.3M  2026-12-09 10:56  fitSourceFiles_K892_M080100/tree_pipkslamb__B4_M16_M18_SIGNAL_SKIM_K892_t1525_pol90.root
+226 distinct files
