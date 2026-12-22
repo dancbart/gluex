@@ -201,7 +201,7 @@ def info_notes(info):
     else:
         m = "M(Ks #pi^{+}) window: not found in path"
     if info["c_lo"] is not None:
-        m += f",  cos#theta = ({info['c_lo']:.2f} #minus {info['c_hi']:.2f})"
+        m += f",  cos#theta_{{K*}} = ({info['c_lo']:.2f} #minus {info['c_hi']:.2f})"
     model = ("Model: Schilling SDMEs (P wave)" + (" #times BW" if info["has_bw"] else ", no BW")
              + (" + Bern Poly" if info["has_bkg"] else ""))
     return [t, m,

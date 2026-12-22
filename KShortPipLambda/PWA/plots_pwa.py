@@ -110,7 +110,7 @@ def model_label():
 def window_label():
     if CFG.c_lo is None:
         return None
-    return f"cos#theta_{{Ks }} = ({CFG.c_lo:.2f} - {CFG.c_hi:.2f})"
+    return f"cos#theta_{{K*}} = ({CFG.c_lo:.2f} #minus {CFG.c_hi:.2f})"
 
 
 # Keep ROOT objects alive

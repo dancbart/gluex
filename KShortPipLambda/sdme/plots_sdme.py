@@ -108,7 +108,7 @@ def mass_label():
 
 
 def sub_label():
-    return "Data = data - (3D SB)"
+    return "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)"
 
 
 def fit_label():
@@ -122,12 +122,12 @@ def model_label():
 def window_label():
     if CFG.c_lo is None:
         return None
-    return f"cos#theta_{{K_{{S}}}} = ({CFG.c_lo:.2f} - {CFG.c_hi:.2f})"
+    return f"cos#theta_{{K*}} = ({CFG.c_lo:.2f} #minus {CFG.c_hi:.2f})"
 
 def info_notes():
     w = window_label()
     first = t_bin + (f",  {w}" if w else "")
-    return [first, mass_label(), "Data = data - 3D SB", fit_label(), model_label()]
+    return [first, mass_label(), "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)", fit_label(), model_label()]
 
 # -----------------------------
 # Style / setup

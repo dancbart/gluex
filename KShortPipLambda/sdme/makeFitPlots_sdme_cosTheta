@@ -4,7 +4,7 @@ set -e
 WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
 SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
 BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/w/halld-scshelf2101/home/dbarton/gluex,/scratch"
-SCRIPT="plot_sdme_fits_vsCosTheta.py"   # must be in $WORKDIR
+SCRIPT="plot_sdme_fits_vs_cos.py"   # must be in $WORKDIR
 # Fallback if the script doesn't print "Wrote <path>"
 DEFAULT_PDF="$WORKDIR/plots/sdme_vs_cos.pdf"
 
