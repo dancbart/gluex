@@ -10,7 +10,7 @@ Workflow
 Point it at a folder containing one .fit file per t-bin:
 
     python plot_sdme_fits.py /path/to/fit_folder --zlm-csv /path/to/sdme_from_zlm_combined.csv
-    python plot_sdme_fits.py /path/to/fit_folder --zlm-csv <csv> -o plots/sdme_fit_plots.pdf
+    python plot_sdme_fits.py /path/to/fit_folder --zlm-csv <csv> -o plots_sdmeResults/sdme_fit_plots.pdf
     python plot_sdme_fits.py /path/to/fit_folder --zlm-csv <csv> --fixed-ranges --recursive
 
 The -t range of each bin is parsed from the filename token 't<lo><hi>', where
@@ -84,18 +84,171 @@ def load_my_zlm_ref(csv_path, variant):
         ref[p].sort(key=lambda x: x[0])
     return ref
 
-MY_PONLY_BW_BKG = MY_PONLY_BW = MY_PONLY = MY_SP_BW = MY_SP_NOBW = {}   # filled from --zlm-csv in main()
+# My Zlm wavesets: (CSV folder tag, color, marker, t-nudge, legend label).
+# A waveset missing from the CSV is skipped (no points, no legend entry).
+MY_VARIANTS = [
+    ("onlyPwave",                 ROOT.kViolet + 1, 2, -0.050, "PWA: P"),
+    ("onlyPwave_BW",              ROOT.kOrange + 7, 4, -0.030, "PWA: P#times BW"),
+    ("onlyPwave_BW_bkgBernstein", ROOT.kMagenta,    6, -0.010, "PWA: P#times BW + Bern"),
+    ("SPwave",                    ROOT.kRed + 1,    1,  0.010, "PWA: S + P"),
+    ("SPwave_BW",                 ROOT.kBlue + 1,   3,  0.030, "PWA: S + P#times BW"),
+    ("SPwave_BW_bkgBernstein",    ROOT.kGreen + 2,  6,  0.050, "PWA: S + P#times BW + Bern"),
+]
+MY_REFS = {}   # tag -> {par: [(t, v, e)]}, filled from --zlm-csv in main()
 
 def load_my_refs(csv_path):
-    global MY_PONLY_BW_BKG, MY_PONLY_BW, MY_PONLY, MY_SP_BW, MY_SP_NOBW
     if not os.path.isfile(csv_path):
         sys.exit(f"ERROR: Zlm CSV not found: {csv_path}")
     print(f"Zlm overlay CSV: {csv_path}")
-    MY_PONLY_BW_BKG = load_my_zlm_ref(csv_path, "onlyPwave_BW_bkgBernstein")
-    MY_PONLY_BW = load_my_zlm_ref(csv_path, "onlyPwave_BW")
-    MY_PONLY    = load_my_zlm_ref(csv_path, "onlyPwave")
-    MY_SP_BW    = load_my_zlm_ref(csv_path, "SPwave_BW")
-    MY_SP_NOBW  = load_my_zlm_ref(csv_path, "SPwave")
+    for tag, *_ in MY_VARIANTS:
+        MY_REFS[tag] = load_my_zlm_ref(csv_path, tag)
+        n = len(MY_REFS[tag]["rho000"])
+        print(f"    {tag:28s} {n} t-bin(s)" + ("" if n else "   (not in CSV, skipped)"))
+
+
+def get_overlays(ref):
+    """(ref dict, color, marker, t-nudge, legend label) for the chosen overlay set."""
+    if ref == "hao":
+        return [
+            (SCHILLING_REF, ROOT.kGreen + 2,  24, -0.03, "Schilling (K^{+}#pi^{0})"),
+            (ZLM_P_REF,     ROOT.kOrange + 7, 24,  0.00, "Zlm P (K^{+}#pi^{0})"),
+            (ZLM_SP_REF,    ROOT.kBlue + 1,   24,  0.03, "Zlm S+P (K^{+}#pi^{0})"),
+        ]
+    return [(MY_REFS.get(tag, {}), col, mk, dx, lbl) for tag, col, mk, dx, lbl in MY_VARIANTS]
+
+
+# -----------------------------------------------------------------------------
+# Labels parsed from the paths (same conventions as plots_pwa.py)
+# -----------------------------------------------------------------------------
+MASS_RE = re.compile(r"K892_M(\d{3})(\d{3})")
+COS_RE  = re.compile(r"_([pn])(\d{3})([pn])(\d{3})(?=_|$)")
+
+
+def parse_fit_info(fit_bins, zlm_csv=None):
+    """Mass window, model and cos window from the fit folder names; overall -t range from the bins."""
+    names = [os.path.basename(os.path.dirname(os.path.abspath(f))) + "/" + os.path.basename(f)
+             for f, _, _ in fit_bins]
+    paths = [os.path.abspath(f) for f, _, _ in fit_bins]
+
+    def one(values, what):
+        vals = sorted(set(values))
+        if len(vals) > 1:
+            print(f"WARNING: fits disagree on {what}: {vals} -- labels use the first")
+        return vals[0] if vals else None
+
+    mass = one([m.groups() for m in (MASS_RE.search(p) for p in paths) if m], "mass window")
+    has_bw  = one([bool(re.search(r"_BW(_|/|$)", n)) for n in names], "BW")
+    has_bkg = one(["bkgbernstein" in n.lower() for n in names], "Bernstein background")
+    cw      = one([m.groups() for m in (COS_RE.search(n) for n in names) if m], "cos window")
+
+    info = {
+        "mlo": int(mass[0]) / 100 if mass else None,
+        "mhi": int(mass[1]) / 100 if mass else None,
+        "has_bw": has_bw, "has_bkg": has_bkg,
+        "c_lo": (-1 if cw[0] == "n" else 1) * int(cw[1]) / 100 if cw else None,
+        "c_hi": (-1 if cw[2] == "n" else 1) * int(cw[3]) / 100 if cw else None,
+        "tlo": min(b[1] for b in fit_bins), "thi": max(b[2] for b in fit_bins),
+        "nbins": len(fit_bins),
+    }
+    if zlm_csv and mass:
+        mc = MASS_RE.search(os.path.abspath(zlm_csv))
+        if mc and mc.groups() != mass:
+            print(f"WARNING: Zlm CSV is for M{''.join(mc.groups())}, fits are M{''.join(mass)}")
+    return info
+
+
+def model_suffix(info):
+    return (" #times BW" if info["has_bw"] else "") + (" + Bern" if info["has_bkg"] else "")
+
+STAMP_RE = re.compile(r"(\d{8}_\d{6})")
+
+def auto_output_name(info, fit_bins, parity=False, ref="mine"):
+    """plots_sdmeResults/<sdmeVsT|parity>_M<mass>_t<lo><hi>_<BW|noBW>_<bern|nobern>[_cos..][_hao]_<stamp>.pdf"""
+    mass = (f"M{round(info['mlo']*100):03d}{round(info['mhi']*100):03d}"
+            if info["mlo"] is not None else "Munknown")
+    t = f"t{round(info['tlo']*10):02d}{round(info['thi']*10):02d}"
+    cos = ""
+    if info["c_lo"] is not None:
+        f = lambda c: f"{'n' if c < 0 else 'p'}{round(abs(c)*100):03d}"
+        cos = f"_cos{f(info['c_lo'])}{f(info['c_hi'])}"
+    stamps = [m.group(1) for m in (STAMP_RE.search(os.path.abspath(p)) for p, _, _ in fit_bins) if m]
+    stamp = max(stamps) if stamps else "nostamp"
+    tag = (f"{mass}_{t}_{'BW' if info['has_bw'] else 'noBW'}"
+           f"_{'bern' if info['has_bkg'] else 'nobern'}{cos}"
+           f"{'_hao' if ref == 'hao' else ''}")
+    return f"plots_sdmeResults/{'parity' if parity else 'sdmeVsT'}_{tag}_{stamp}.pdf"
+
+def ordered_legend(gr, info, overlays, handles):
+    """2 columns (TLegend fills row by row): left = Schilling + P-only sets, right = S+P sets."""
+    left  = [(gr, "Schilling SDME fit" + model_suffix(info), "pe")]
+    right = [(ROOT.nullptr, "", "")]          # blank so S+P lines up with P
+    for _d, _c, _m, _dx, lbl in overlays:
+        if lbl in handles:
+            (right if ("S +" in lbl or "S+P" in lbl) else left).append((handles[lbl], lbl, "pe"))
+    blank = (ROOT.nullptr, "", "")
+    items = []
+    for i in range(max(len(left), len(right))):
+        items.append(left[i] if i < len(left) else blank)
+        items.append(right[i] if i < len(right) else blank)
+    return items
+
+def info_notes(info):
+    """Bottom-pad text lines, styled like plots_pwa.py."""
+    t = (f"#bf{{#minust = ({info['tlo']:.1f} #minus {info['thi']:.1f}) GeV^{{2}}}}"
+         f",  {info['nbins']} t-bins")
+    if info["mlo"] is not None:
+        m = f"M(Ks #pi^{{+}}) = ({info['mlo']:.2f} #minus {info['mhi']:.2f}) GeV/c^{{2}}"
+    else:
+        m = "M(Ks #pi^{+}) window: not found in path"
+    if info["c_lo"] is not None:
+        m += f",  cos#theta = ({info['c_lo']:.2f} #minus {info['c_hi']:.2f})"
+    model = ("Model: Schilling SDMEs (P wave)" + (" #times BW" if info["has_bw"] else ", no BW")
+             + (" + Bern Poly" if info["has_bkg"] else ""))
+    return [t, m,
+            "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)",
+            model,
+            "Not acceptance-corrected (genmc = accmc)"]
+
+
+def make_canvas_with_bottompad(name, width, height, info_frac=0.20):
+    """Plot pad on top, info/legend pad below (same layout as plots_pwa.py)."""
+    c = ROOT.TCanvas(name, name, width, height)
+    top = ROOT.TPad(f"{name}_plot", "", 0.0, info_frac, 1.0, 1.0)
+    bot = ROOT.TPad(f"{name}_info", "", 0.0, 0.0, 1.0, info_frac)
+    for p in (top, bot):
+        p.SetFillStyle(0); p.SetBorderMode(0); p.Draw()
+    _KEEP.extend([c, top, bot])
+    return c, top, bot
+
+
+def draw_bottom_info_pad(info_pad, title, legend_items, notes, ncol=2):
+    info_pad.cd()
+    line = ROOT.TLine(0.0, 0.98, 1.0, 0.98)
+    line.SetNDC(True); line.SetLineColor(ROOT.kGray + 1); line.Draw()
+    _KEEP.append(line)
+
+    if legend_items:
+        leg = ROOT.TLegend(0.46, 0.08, 0.99, 0.94)
+        leg.SetBorderSize(0); leg.SetFillStyle(0)
+        leg.SetTextFont(132); leg.SetTextSize(0.080)
+        leg.SetNColumns(ncol)
+        for obj, text, opt in legend_items:
+            leg.AddEntry(obj, text, opt)
+        leg.Draw(); _KEEP.append(leg)
+
+    tex = ROOT.TLatex()
+    tex.SetNDC(True); tex.SetTextFont(42); tex.SetTextAlign(13); tex.SetTextSize(0.13)
+    tex.DrawLatex(0.02, 0.93, f"#bf{{{title}}}")
+    _KEEP.append(tex)
+
+    y, step = 0.66, min(0.13, 0.62 / max(len(notes), 1))
+    for note in notes:
+        t = ROOT.TLatex()
+        t.SetNDC(True); t.SetTextFont(42); t.SetTextSize(0.085); t.SetTextAlign(11)
+        t.DrawLatex(0.02, y, note + "#color[0]{^{2}_{y}}")   # phantom keeps line spacing even
+        _KEEP.append(t)
+        y -= step
+    info_pad.Modified(); info_pad.Update()
 
 
 # Schilling fits from Hao (09/30/2026)
@@ -247,7 +400,7 @@ def parity_from_csv(ref_dict):
     return out
 
 
-def parity_asym_plot(fit_bins, out_path="plots/parity_asym.pdf",
+def parity_asym_plot(fit_bins, info, out_path="plots_sdmeResults/parity_asym.pdf",
                      tmin=0.0, tmax=2.5, ref="mine"):
     outdir = os.path.dirname(out_path)
     if outdir:
@@ -263,31 +416,12 @@ def parity_asym_plot(fit_bins, out_path="plots/parity_asym.pdf",
     n = len(my_t)
 
     # --- overlay series (naive errors from CSVs) ---
-    if ref == "hao":
-        overlays = [
-            (SCHILLING_REF, ROOT.kGreen+2,  24, -0.03, "Schilling (K+pi0)"),
-            (ZLM_P_REF,     ROOT.kOrange+7, 24,  0.00, "Zlm P only (K+pi0)"),
-            (ZLM_SP_REF,    ROOT.kBlue+1,   24,  0.03, "Zlm S+P (K+pi0)"),
-        ]
-    else:
-        overlays = [
-            (MY_PONLY_BW, ROOT.kOrange+7,    24, -0.03, "Zlm P-only, BW"),
-            (MY_PONLY,    ROOT.kViolet+1,    25, -0.01, "Zlm P-only, no BW"),
-            (MY_SP_BW,    ROOT.kBlue+1,      26,  0.01, "Zlm S+P, BW"),
-            (MY_SP_NOBW,  ROOT.kRed+1,       32,  0.03, "Zlm S+P, no BW"),
-        ]
+    overlays = get_overlays(ref)
 
-    c = ROOT.TCanvas("c_parity", "Parity asymmetry", 1100, 850)
-
-    leg_pad = ROOT.TPad("pleg_pad", "pleg_pad", 0.0, 0.90, 1.0, 1.0)
-    leg_pad.SetFillStyle(0); leg_pad.SetBorderMode(0); leg_pad.Draw()
-
-    pad = ROOT.TPad("pplot_pad", "pplot_pad", 0.0, 0.0, 1.0, 0.90)
-    pad.SetFillStyle(0); pad.SetBorderMode(0)
+    c, pad, info_pad = make_canvas_with_bottompad("c_parity", 1100, 1100, info_frac=0.24)
     pad.SetLeftMargin(0.15); pad.SetRightMargin(0.05)
-    pad.SetBottomMargin(0.14); pad.SetTopMargin(0.02)
-    pad.Draw(); pad.cd()
-    _KEEP.extend([leg_pad, pad])
+    pad.SetBottomMargin(0.12); pad.SetTopMargin(0.03)
+    pad.cd()
 
     ymin, ymax = -1.2, 1.2
     frame = pad.DrawFrame(tmin, ymin, tmax, ymax)
@@ -327,16 +461,11 @@ def parity_asym_plot(fit_bins, out_path="plots/parity_asym.pdf",
         go.SetMarkerColor(col); go.SetLineColor(col); go.SetLineWidth(2)
         go.Draw("P same"); _KEEP.append(go); handles[lbl] = go
 
-    leg_pad.cd()
-    leg = ROOT.TLegend(0.10, 0.05, 0.90, 0.95)   # fills the strip
-    leg.SetBorderSize(0); leg.SetFillStyle(0); leg.SetTextFont(132); leg.SetTextSize(0.40)
-    leg.SetNColumns(2)
-    leg.AddEntry(gr, "Schilling (this analysis)", "pe")
-    for _d,_c,_m,_dx,lbl in overlays:
-        if lbl in handles: leg.AddEntry(handles[lbl], lbl, "pe")
-    leg.Draw(); _KEEP.append(leg)
-
     pad.RedrawAxis()
+
+    items = ordered_legend(gr, info, overlays, handles)
+    draw_bottom_info_pad(info_pad, "Parity asymmetry P_{#sigma} vs #minust", items, info_notes(info))
+
     c.Update(); c.Print(out_path); _KEEP.append(c)
     return c
 
@@ -344,7 +473,7 @@ def parity_asym_plot(fit_bins, out_path="plots/parity_asym.pdf",
 # -----------------------------------------------------------------------------
 # Plotting
 # -----------------------------------------------------------------------------
-def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
+def sdme_vs_t_plots(fit_bins, info, out_path="plots_sdmeResults/sdme_fit_plots.pdf",
                     tmin=0.0, tmax=2.5, fixed_ranges=False, ref="mine"):
     """
     fit_bins: list of (fit_path, t_low, t_high). Point drawn at bin center with
@@ -375,19 +504,10 @@ def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
     if n == 0:
         raise ValueError("No fit bins to plot.")
 
-    c = ROOT.TCanvas("c_sdme_vs_t", "SDME vs -t", 1300, 920)
-
-    # Top strip for the legend (top 8% of the canvas)
-    leg_pad = ROOT.TPad("leg_pad", "leg_pad", 0.0, 0.92, 1.0, 1.0)
-    leg_pad.SetFillStyle(0); leg_pad.SetBorderMode(0)
-    leg_pad.Draw()
-
-    # Bottom pad holds the 3x3 grid (lower 92%)
-    grid_pad = ROOT.TPad("grid_pad", "grid_pad", 0.0, 0.0, 1.0, 0.92)
-    grid_pad.SetFillStyle(0); grid_pad.SetBorderMode(0)
-    grid_pad.Draw()
+    # 3x3 grid on top, info + legend pad below (like plots_pwa.py)
+    c, grid_pad, info_pad = make_canvas_with_bottompad("c_sdme_vs_t", 1300, 1150, info_frac=0.20)
     grid_pad.Divide(3, 3, 0.001, 0.001)
-    _KEEP.extend([leg_pad, grid_pad])
+    overlays = get_overlays(ref)
 
     legend_handles = {}
     for i, (name, ylabel, schc, pymin, pymax) in enumerate(SDME_PANELS):
@@ -458,22 +578,6 @@ def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
         gr.SetLineWidth(1)
         gr.Draw("P same")
 
-        # (ref dict, color, marker, t-nudge, legend label)
-        if ref == "hao":
-            overlays = [
-                (SCHILLING_REF, ROOT.kGreen+2,  24, -0.03, "Schilling SDME fit"),
-                (ZLM_P_REF,     ROOT.kOrange+7, 24,  0.00, "Zlm PWA, P only"),
-                (ZLM_SP_REF,    ROOT.kBlue+1,   24,  0.03, "Zlm PWA, S+P"),
-            ]
-        else:  # mine
-            overlays = [
-                (MY_PONLY_BW_BKG, ROOT.kMagenta,  24, -0.03, "Zlm_{ wide } P-only #times BW + bkg"),
-                (MY_PONLY_BW, ROOT.kOrange+7,    24, -0.03, "Zlm_{ wide } P-only #times BW"),
-                (MY_PONLY,    ROOT.kViolet+1,    25, -0.01, "Zlm_{ wide } P-only, no BW"),
-                (MY_SP_BW,    ROOT.kBlue+1,      26,  0.01, "Zlm_{ wide } (S+P) #times BW"),
-                (MY_SP_NOBW,  ROOT.kRed+1,       32,  0.03, "Zlm_{ wide } (S+P), no BW"),
-            ]
-        
         for ref_dict, col, mk, dx, _lab in overlays:
             pts = ref_dict.get(name, [])
             if not pts:
@@ -496,19 +600,8 @@ def sdme_vs_t_plots(fit_bins, out_path="plots/sdme_fit_plots.pdf",
 
         _KEEP.extend([frame, line, gr])
 
-    leg_pad.cd()
-    leg = ROOT.TLegend(0.10, 0.05, 0.90, 0.95)  # fills the strip vertically
-    leg.SetBorderSize(0)
-    leg.SetFillStyle(0)
-    leg.SetTextFont(132)   # in the i==2 / legend block
-    leg.SetTextSize(0.2)          # strip is short, so text size is large in its NDC
-    leg.AddEntry(gr, "SDME_{ wide }#times BW + Poly", "pe")
-    for _d, _c, _m, _dx, lbl in overlays:
-        if lbl in legend_handles:
-            leg.AddEntry(legend_handles[lbl], lbl, "pe")
-    leg.SetNColumns(len(overlays) + 1)
-    leg.Draw()
-    _KEEP.append(leg)
+    items = ordered_legend(gr, info, overlays, legend_handles)
+    draw_bottom_info_pad(info_pad, "K*(892) SDMEs vs #minust", items, info_notes(info))
 
     c.Update()
     c.Print(out_path)
@@ -532,7 +625,7 @@ USAGE = """%(prog)s FIT_DIR [FIT_DIR ...] --zlm-csv CSV [options]
   Example:
     python %(prog)s <TwoPiAngles fit folders> \\
       --zlm-csv /work/halld/home/dbarton/gluex/KShortPipLambda/PWA/fits/K892_M064118/sdme_from_zlm_combined.csv \\
-      -o plots/sdme_M064118.pdf"""
+      -o plots_sdmeResults/sdme_M064118.pdf"""
 
 def main():
     ap = argparse.ArgumentParser(
@@ -548,9 +641,8 @@ def main():
     ap.add_argument("fit_dir", nargs="+",
                     help="One or more folders, each containing the .fit files "
                         "for a t-bin. Point at several to build the -t scan.")
-    ap.add_argument("-o", "--output", default="plots/sdme_fit_plots.pdf",
-                    help="Output file (.pdf; a .png is also written). "
-                         "Default: plots/sdme_fit_plots.pdf")
+    ap.add_argument("-o", "--output", default=None,
+                help="Output PDF. Default: plot_sdmeResults/<sdmeVsT|parity>_<mass>_<t>_<model>_<stamp>.pdf")
     ap.add_argument("--fixed-ranges", action="store_true",
                     help="Use the reference paper y-ranges instead of auto-ranging.")
     ap.add_argument("--recursive", action="store_true",
@@ -565,8 +657,6 @@ def main():
     args = ap.parse_args()
     if args.ref == "mine":
         load_my_refs(args.zlm_csv)
-    if args.parity and args.output == "plots/sdme_fit_plots.pdf":
-        args.output = "plots/parity_asym.pdf"
 
     for d in args.fit_dir:
         if not os.path.isdir(d):
@@ -593,11 +683,17 @@ def main():
     for f, lo, hi in bins:
         print(f"    -t = {lo:.2f}-{hi:.2f}   {os.path.basename(f)}")
 
+    info = parse_fit_info(bins, args.zlm_csv)
+    print(f"Labels    : M = {info['mlo']}-{info['mhi']}  BW={info['has_bw']}  "
+          f"Bernstein={info['has_bkg']}  -t = {info['tlo']}-{info['thi']}")
+    if args.output is None:
+        args.output = auto_output_name(info, bins, parity=args.parity, ref=args.ref)
+
     if args.parity:
-        parity_asym_plot(bins, out_path=args.output,
+        parity_asym_plot(bins, info, out_path=args.output,
                          tmin=args.tmin, tmax=args.tmax, ref=args.ref)
     else:
-        sdme_vs_t_plots(bins, out_path=args.output,
+        sdme_vs_t_plots(bins, info, out_path=args.output,
                         tmin=args.tmin, tmax=args.tmax,
                         fixed_ranges=args.fixed_ranges, ref=args.ref)
     print(f"Wrote {args.output}")
