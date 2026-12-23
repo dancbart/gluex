@@ -1,4 +1,5 @@
 import os
+import glob
 import re
 import time
 from dataclasses import dataclass
@@ -103,7 +104,7 @@ def mass_label():
 
 def model_label():
     waves = "S_{wave} + P_{wave}" if CFG.has_swave else "P only"
-    bw = "#timesBW" if CFG.has_bw else "no BW, "
+    bw = "#timesBW" if CFG.has_bw else " (no BW)"
     bkg = " + Bernstein Poly" if CFG.has_bkg else ""
     return f"Model: {waves}{bw}{bkg}"
 
@@ -181,9 +182,9 @@ def load_histograms(filename):
     if not f or f.IsZombie():
         raise RuntimeError(f"Could not open ROOT file: {filename}")
 
-    suffixes = ["dat", "acc_All_Full", "bkg",
-                "acc_1P+1p_BothRefl", "acc_1P+0p_BothRefl",
-                "acc_1P-1p_BothRefl", "acc_1P_BothRefl"]
+    suffixes = ["dat", "acc_All_Full", "bkg", "acc_1P_BothRefl"]
+    for m in ("+1", "+0", "-1"):
+        suffixes += [f"acc_1P{m}p_BothRefl", f"acc_1P{m}n_BothRefl"]
     if CFG.has_swave:
         suffixes.append("acc_0S_BothRefl")
 
@@ -196,6 +197,50 @@ def load_histograms(filename):
     f.Close()
     return hist
 
+# -----------------------------
+# Fit yields +/- errors from the .fit file (FitResults::intensity, full covariance)
+# -----------------------------
+YIELDS = {}   # key (same keys as get_set) -> (yield, error); filled in main()
+
+WAVE_TESTS = {                       # test on the amplitude name (last '::' field)
+    "acc":  lambda a: True,                      # all amplitudes = total fit
+    "S":    lambda a: a.startswith("0S"),
+    "P":    lambda a: a.startswith("1P"),
+    "Pp1":  lambda a: a.startswith("1P+1"),      # 1P+1p and 1P+1n
+    "P0":   lambda a: a.startswith("1P+0"),
+    "Pm1":  lambda a: a.startswith("1P-1"),
+    "bern": lambda a: a.startswith("bernsteinBkg"),
+}
+
+
+def load_fit_yields(fit_dir):
+    """Accepted yields with errors, from the .fit in the matching PWA/fits/<folder>."""
+    d = fit_dir.replace("/outputTrees/", "/fits/")
+    fits = sorted(glob.glob(os.path.join(d, "*.fit")))
+    frs = [(ROOT.FitResults(f), f) for f in fits]
+    frs = [(fr, f) for fr, f in frs if fr.valid()]
+    if not frs:
+        print(f"WARNING: no valid .fit in {d} -- legends show histogram integrals")
+        return {}
+    fr, fpath = min(frs, key=lambda x: x[0].likelihood())   # best of any restarts
+    print(f"Fit file  : {fpath}")
+    amps = [str(a) for a in fr.ampList()]
+    out = {}
+    for key, test in WAVE_TESTS.items():
+        sel = [a for a in amps if test(a.split("::")[-1])]
+        if sel:
+            v = fr.intensity(ROOT.std.vector('string')(sel), False)   # False = accepted yield
+            out[key] = (v.first, v.second)
+    return out
+
+
+def legend_text(key, text, h):
+    if key in YIELDS:
+        v, e = YIELDS[key]
+        if CFG.has_bkg and key in ("acc", "bern"):   # intensity() error unreliable here
+            return f"{text} ({v:.0f})"
+        return f"{text} ({v:.0f} #pm {e:.0f})"
+    return f"{text} (Int: {h.Integral():.0f})"
 
 # -----------------------------
 # Layout helpers
@@ -303,13 +348,18 @@ def close_pdf(canvas, pdf_path):
 def get_set(hist, base, name):
     """Clone everything needed for one variable, with unique ROOT names."""
     g = lambda suf: hist[f"{base}_{suf}"].Clone(f"h_{name}_{suf}")
+    def wave(m):
+        """m-wave summed over both reflectivity amplitudes (1P<m>p + 1P<m>n)."""
+        h = g(f"acc_1P{m}p_BothRefl")
+        h.Add(hist[f"{base}_acc_1P{m}n_BothRefl"])
+        return h
     d = {
         "data":   g("dat"),
         "acc":    g("acc_All_Full"),
         "bkg":    g("bkg"),
-        "Pp1":    g("acc_1P+1p_BothRefl"),
-        "P0":     g("acc_1P+0p_BothRefl"),
-        "Pm1":    g("acc_1P-1p_BothRefl"),
+        "Pp1":    wave("+1"),
+        "P0":     wave("+0"),
+        "Pm1":    wave("-1"),
         "P":      g("acc_1P_BothRefl"),
         "S":      g("acc_0S_BothRefl") if CFG.has_swave else None,
         "bern":   None,
@@ -428,15 +478,16 @@ def draw_fit_page(d, name, xtitle, ytitle, label, pdf_path, first=False, last=Fa
     waves = "S #plus P" if CFG.has_swave else "P"
     bw = " #times BW" if CFG.has_bw else ""
     legend = [(h_data, f"Data (Int: {h_data.Integral():.0f})", "pE"),
-              (h_total, f"Total fit (Model) (Int: {h_total.Integral():.0f})", "f")]
+              (h_total, legend_text("acc", "Total fit (Model)", h_total), "f")]
     if d["bern"] is not None:
-        legend.append((d["bern"], f"Bernstein Poly (Int: {d['bern'].Integral():.0f})", "f"))
+        legend.append((d["bern"], legend_text("bern", "Bernstein Poly", d["bern"]), "f"))
     if d["S"] is not None:
-        legend.append((d["S"], "0S wave", "l"))
-    legend += [(d["Pp1"], "P+1 wave", "l"), (d["P0"], "P0 wave", "l"),
-               (d["Pm1"], "P-1 wave", "l"), (d["P"], "All P waves", "l")]
+        legend.append((d["S"], legend_text("S", "0S wave", d["S"]), "l"))
+    legend += [(d["Pp1"], legend_text("Pp1", "P+1 wave", d["Pp1"]), "l"),
+               (d["P0"],  legend_text("P0",  "P0 wave",  d["P0"]),  "l"),
+               (d["Pm1"], legend_text("Pm1", "P-1 wave", d["Pm1"]), "l"),
+               (d["P"],   legend_text("P",   "All P waves", d["P"]), "l")]
 
-    total_desc = "Total fit = Model"
     w = window_label()
     draw_bottom_info_pad(
         pad_info, label, legend,
@@ -519,6 +570,15 @@ def main():
     gluex_style()
     setup()
     hist = load_histograms(CFG.root_file)
+
+    YIELDS.update(load_fit_yields(CFG.fit_dir))
+    if YIELDS:   # cross-check: .fit yield vs histogram integral (should agree to ~1%)
+        chk = get_set(hist, "hMass23", "yieldcheck")
+        print("Yields    : wave        .fit yield              hist integral")
+        for k, (v, e) in YIELDS.items():
+            h = chk.get(k)
+            hi = f"{h.Integral():10.1f}" if h is not None else "         -"
+            print(f"            {k:6s} {v:10.1f} +/- {e:7.1f}   {hi}")
 
     if SDME_FND:
         compare_phi_to_sdme(hist, SDME_FND)

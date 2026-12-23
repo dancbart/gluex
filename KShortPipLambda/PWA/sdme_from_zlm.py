@@ -41,6 +41,8 @@ SDME_NAMES = [
     "Im_rho2_10", "Im_rho2_1m1",
 ]
 
+OUT_NAMES = SDME_NAMES + ["P_sigma"]
+
 M_VALUES = (-1, 0, 1)
 
 
@@ -259,18 +261,30 @@ def analyze(fr, reaction=None, verbose=True):
                 C[a_, b_] = C_full[ia, ib]
 
     J = jacobian(x, keys)
-    err = np.sqrt(np.clip(np.diag(J @ C @ J.T), 0, None))
+    Cov = J @ C @ J.T
+    err = np.sqrt(np.clip(np.diag(Cov), 0, None))
+    a, b = SDME_NAMES.index("rho1_1m1"), SDME_NAMES.index("rho1_00")
+    P_sig = 2*sd[a] - sd[b]
+    P_err = math.sqrt(max(4*Cov[a, a] + Cov[b, b] - 4*Cov[a, b], 0))
 
-    nP = sum(abs(v) ** 2 for v in P.values())
-    nS = sum(abs(v) ** 2 for v in S.values())
+    # S-wave fraction of the S+P yield, using the normalization integrals (all reactions)
+    s_amps, sp_amps = [], []
+    for a in fr.configInfo().amplitudeList():
+        zargs, _ = zlm_args(a)
+        if zargs and zargs[0] in (0, 1):
+            sp_amps.append(str(a.fullName()))
+            if zargs[0] == 0:
+                s_amps.append(str(a.fullName()))
+    I_sp = fr.intensity(sp_amps, True).first if sp_amps else 0.0
+    I_s  = fr.intensity(s_amps,  True).first if s_amps  else 0.0
     info = {
         "reaction": reac,
         "lnL": fr.likelihood(),
-        "S_fraction": nS / (nS + nP) if (nS + nP) > 0 else float("nan"),
+        "S_fraction": I_s / I_sp if I_sp > 0 else float("nan"),
         "P": {k: P[k] for k in keys},
         "names": names,
     }
-    return dict(zip(SDME_NAMES, sd)), dict(zip(SDME_NAMES, err)), info
+    return (dict(zip(OUT_NAMES, [*sd, P_sig])), dict(zip(OUT_NAMES, [*err, P_err])), info)
 
 
 # --------------------------------------------------------------------------
@@ -415,17 +429,17 @@ def main():
         for k, v in info["P"].items():
             print("   P(eps=%+d, m=%+d) = %+.4g %+.4gi   [%s]"
                   % (k[0], k[1], v.real, v.imag, info["names"][k]))
-        for n in SDME_NAMES:
+        for n in OUT_NAMES:
             print("   %-12s = %+.4f +/- %.4f" % (n, val[n], err[n]))
 
     if args.csv:
         with open(args.csv, "w") as fh:
             fh.write("file,lnL,minuit_status,eMatrix_status,S_fraction," +
-                     ",".join("%s,%s_err" % (n, n) for n in SDME_NAMES) + "\n")
+                     ",".join("%s,%s_err" % (n, n) for n in OUT_NAMES) + "\n")
             for f, val, err, info in results:
                 fh.write("%s,%.6f,%d,%d,%.6f," % (f, info["lnL"], info["status"],
                                                   info["eMatrix"], info["S_fraction"]) +
-                         ",".join("%.6f,%.6f" % (val[n], err[n]) for n in SDME_NAMES) + "\n")
+                         ",".join("%.6f,%.6f" % (val[n], err[n]) for n in OUT_NAMES) + "\n")
         print("\nwrote %s" % args.csv)
 
 

@@ -7,8 +7,8 @@ from datetime import datetime
 timestamp  = datetime.today().strftime("%Y%m%d_%H%M%S")
 
 baseDir    = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/"
-configDir  = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M064118/"
-fitFolder = "fits/K892_M064118"
+configDir  = "/work/halld/home/dbarton/gluex/KShortPipLambda/sdme/config_K892_M080100/"
+fitFolder = "fits/K892_M080100"
 configFiles = sorted([f for f in os.listdir(configDir) if f.endswith(".cfg")])
 
 num_fits      = 30

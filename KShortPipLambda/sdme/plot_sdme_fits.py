@@ -58,7 +58,7 @@ SDME_PANELS = [
 MY_COLS = {
     "rho000":"rho0_00", "rho100":"Re_rho0_10", "rho1m10":"rho0_1m1",
     "rho111":"rho1_11", "rho001":"rho1_00",    "rho101":"Re_rho1_10",
-    "rho1m11":"rho1_1m1","rho102":"Im_rho2_10","rho1m12":"Im_rho2_1m1",
+    "rho1m11":"rho1_1m1","rho102":"Im_rho2_10","rho1m12":"Im_rho2_1m1","P_sigma":"P_sigma",
 }
 
 # filename token: t<2 digits><2 digits>, each read as tenths of GeV^2
@@ -207,7 +207,7 @@ def info_notes(info):
     return [t, m,
             "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)",
             model,
-            "Not acceptance-corrected (genmc = accmc)"]
+            "SDMEs acceptance-corrected (accepted-MC normalization)"]
 
 
 def make_canvas_with_bottompad(name, width, height, info_frac=0.20):
@@ -394,6 +394,8 @@ def read_parity_asym_from_fit(fit_path):
 
 def parity_from_csv(ref_dict):
     """P_sigma per t-bin from a loaded SDME dict (naive error, no covariance)."""
+    if ref_dict.get("P_sigma"):
+        return ref_dict["P_sigma"]
     out = []
     for (t, a, ea), (_, b, eb) in zip(ref_dict["rho1m11"], ref_dict["rho001"]):
         out.append((t, 2.0*a - b, (4.0*ea*ea + eb*eb)**0.5))

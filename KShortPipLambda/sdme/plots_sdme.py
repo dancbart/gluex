@@ -112,7 +112,7 @@ def sub_label():
 
 
 def fit_label():
-    return "Total fit = accepted MC weighted by fit + Bern Poly"
+    return "Total fit = accepted MC weighted by fit" + (" + Bern Poly" if CFG.has_bkg else "")
 
 
 def model_label():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""plot_sdme_vs_cos.py
+"""plot_sdme_fits_vs_cos.py
 
 Draw the nine K*(892) SDMEs versus the production angle cos(theta_K*) (CM frame)
 from AmpTools TwoPiAngles .fit files (one fit per cosTheta window), in the same

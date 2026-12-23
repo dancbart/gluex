@@ -5,14 +5,13 @@ WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/sdme"
 SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
 BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/w/halld-scshelf2101/home/dbarton/gluex,/scratch"
 SCRIPT="plot_sdme_fits_vs_cos.py"   # must be in $WORKDIR
-# Fallback if the script doesn't print "Wrote <path>"
-DEFAULT_PDF="$WORKDIR/plots/sdme_vs_cos.pdf"
 
 # ----- USER INPUT -----
 if [ -z "$1" ]; then
 	echo "Usage:"
 	echo "  $(basename "$0") path/to/fitFolder1/ [path/to/fitFolder2/ ...] [options]"
   echo "  Options: --parity | -o FILE (relative to $WORKDIR) | --recursive | --xmin/--xmax"
+  echo "  Default output: $WORKDIR/plots_sdmeResults/<sdmeVsCos|parityVsCos>_<mass>_<t>_<model>_<cos>_<stamp>.pdf"
 	echo "  Full option list: see argparse in $WORKDIR/$SCRIPT"
 	exit 1
 fi
@@ -40,7 +39,6 @@ apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$
 PDF=$(grep -o "^Wrote .*" "$LOGTMP" | tail -1 | cut -d' ' -f2- || true)
 rm -f "$LOGTMP"
 [[ -n "$PDF" && "$PDF" != /* ]] && PDF="$WORKDIR/$PDF"
-PDF="${PDF:-$DEFAULT_PDF}"
 
 # Open PDF after container exits
 if [[ -f "$PDF" ]]; then
