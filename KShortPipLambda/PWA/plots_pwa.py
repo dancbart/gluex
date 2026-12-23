@@ -218,7 +218,8 @@ def load_fit_yields(fit_dir):
     d = fit_dir.replace("/outputTrees/", "/fits/")
     fits = sorted(glob.glob(os.path.join(d, "*.fit")))
     frs = [(ROOT.FitResults(f), f) for f in fits]
-    frs = [(fr, f) for fr, f in frs if fr.valid()]
+    frs = [(fr, f) for fr, f in frs
+           if fr.valid() and fr.lastMinuitCommandStatus() == 0 and fr.eMatrixStatus() == 3]
     if not frs:
         print(f"WARNING: no valid .fit in {d} -- legends show histogram integrals")
         return {}

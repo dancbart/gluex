@@ -472,7 +472,7 @@ def main():
     setup()
     hist = load_histograms(CFG.root_file)
 
-    angular_plot(hist, allPlots, "cosTheta", "cos#theta_{K_{S}} (Helicity frame)",
+    angular_plot(hist, allPlots, "cosTheta", "cos#theta_{K_{s}} (Helicity frame)",
                  "Not acceptance-corrected", "cos", first=True)
     angular_plot(hist, allPlots, "phi", "#phi_{K_{s}} (rad) (Helicity frame)",
                  "Azimuthal angle of Ks", "phi", yunit=" rad")

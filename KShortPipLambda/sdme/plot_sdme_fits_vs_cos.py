@@ -30,6 +30,7 @@ import glob
 import os
 import re
 import sys
+import csv
 
 import ROOT
 
@@ -146,12 +147,18 @@ def parse_fit(fit_path):
 
 
 def read_best_minimum(fit_path):
-    """The fit's bestMinimum (NLL) from the .fit text, or None."""
+    """bestMinimum (NLL) from the .fit text, or None if the fit did not converge."""
     try:
         with open(fit_path, "r", errors="ignore") as fh:
             for line in fh:
                 parts = line.split()
-                if len(parts) == 2 and parts[0] == "bestMinimum":
+                if len(parts) != 2:
+                    continue
+                if parts[0] == "lastMinuitCommandStatus" and parts[1] != "0":
+                    return None
+                if parts[0] == "eMatrixStatus" and parts[1] != "3":
+                    return None
+                if parts[0] == "bestMinimum":
                     return float(parts[1])
     except (OSError, ValueError):
         pass
@@ -244,7 +251,7 @@ def info_notes(info):
     return [t, m,
             "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)",
             model,
-            "Not acceptance-corrected (genmc = accmc)"]
+            "SDMEs acceptance-corrected (accepted-MC normalization)"]
 
 
 def auto_output_name(info, parity=False):
@@ -264,12 +271,23 @@ def auto_output_name(info, parity=False):
 # -----------------------------------------------------------------------------
 # Fit results
 # -----------------------------------------------------------------------------
+def load_boot(fit_path):
+    """{par: bootstrap error} from bootstrap_errors.csv next to the .fit, or {} if there is none."""
+    f = os.path.join(os.path.dirname(fit_path), "bootstrap_errors.csv")
+    found = os.path.isfile(f)
+    print(f"Errors    : {'BOOTSTRAP' if found else 'MINUIT   '}  {fit_path}")
+    if not found:
+        return {}
+    with open(f) as fh:
+        return {row["par"]: float(row["boot_err"]) for row in csv.DictReader(fh)}
+
 def read_sdmes_from_fit(fit_path, par_names):
     """{par_name: (value, error)} from a .fit file via AmpTools FitResults."""
     r = ROOT.FitResults(fit_path)
     if not r.valid():
         raise RuntimeError(f"Invalid fit results in file: {fit_path}")
-    return {name: (r.parValue(name), r.parError(name)) for name in par_names}
+    boot = load_boot(fit_path)
+    return {name: (r.parValue(name), boot.get(name, r.parError(name))) for name in par_names}
 
 
 def read_parity_asym_from_fit(fit_path):
@@ -283,7 +301,7 @@ def read_parity_asym_from_fit(fit_path):
     cov = r.covariance(a, b)
     P = 2.0 * va - vb
     var = 4.0 * ea * ea + eb * eb - 4.0 * cov
-    return P, (var ** 0.5 if var > 0 else 0.0)
+    return P, load_boot(fit_path).get("P_sigma", var ** 0.5 if var > 0 else 0.0)
 
 
 # -----------------------------------------------------------------------------
