@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -e
+
+SIF="/w/halld-scshelf2101/lng/WORK/PyAmpTools9/pyamptools.sif"
+BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/scratch"
+WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/eventSelection"
+mkdir -p "$WORKDIR/logs"
+LOG="$WORKDIR/logs/runplotsGLOBALCUTS_$(date +%Y%m%d_%H%M%S).txt"
+
+echo "Starting runplots at $(date)" > "$LOG"
+
+# old: bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 plots_globalCuts.py; sync; sleep 0.1"
+nohup apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
+  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 -u plots_globalCuts.py" \
+  >> "$LOG" 2>&1 &
+
+PID=$!
+echo "runplots started in background. Log: $LOG"
+echo "PID: $PID"
+
+exit 0
