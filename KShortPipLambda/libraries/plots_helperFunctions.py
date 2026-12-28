@@ -936,10 +936,18 @@ def compute_figureOfMerit_kstar_2bw(f, xmin, xmax, bin_width=1.0):
 # Other helper functions
 # ------------------------------------------------------------
 
+# def integral_between(hist, xmin, xmax):
+#     ax = hist.GetXaxis()
+#     bin1 = ax.FindBin(xmin)
+#     bin2 = ax.FindBin(xmax)
+#     return hist.Integral(bin1, bin2)
+
 def integral_between(hist, xmin, xmax):
     ax = hist.GetXaxis()
     bin1 = ax.FindBin(xmin)
     bin2 = ax.FindBin(xmax)
+    if ax.GetBinLowEdge(bin2) >= xmax:   # xmax sits on a low edge -> that bin starts at xmax, don't include it
+        bin2 -= 1
     return hist.Integral(bin1, bin2)
 
 # def draw_vertical_lines(hist, xs, color=ROOT.kBlue, style=1, width=2):
@@ -1004,17 +1012,23 @@ def draw_horizontal_lines(hist, ys, color=ROOT.kBlue, style=1, width=2):
     return lines
 
 
+_clone_id = [0]
+
+def _detached_copy(h):
+    """Private copy, so Scale/Add/Divide never modify FSRoot's cached histogram."""
+    _clone_id[0] += 1
+    hc = h.Clone(f"{h.GetName()}_copy{_clone_id[0]}")
+    hc.SetDirectory(0)
+    keep(hc)
+    return hc
+
 def fs_get_th1(file_name, expr, bins, cuts):
     h = ROOT.FSModeHistogram.getTH1F(file_name, NT, MODE_STRING, expr, bins, cuts)
-    keep(h)
-    return h
-
+    return _detached_copy(h)
 
 def fs_get_th2(file_name, expr, bins, cuts):
     h = ROOT.FSModeHistogram.getTH2F(file_name, NT, MODE_STRING, expr, bins, cuts)
-    keep(h)
-    return h
-
+    return _detached_copy(h)
 
 def draw_mc_same(file_name, expr, bins, cuts):
     ROOT.FSModeHistogram.drawMCComponentsSame(file_name, NT, MODE_STRING, expr, bins, cuts)
