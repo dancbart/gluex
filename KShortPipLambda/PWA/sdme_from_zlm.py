@@ -13,8 +13,14 @@ Reflectivity is taken from the Zlm arguments, not from the sum names:
     (+1,+1) Re(1+P)  eps=+     (-1,-1) Im(1-P)  eps=+
     (+1,-1) Re(1-P)  eps=-     (-1,+1) Im(1+P)  eps=-
 
-Errors: linear propagation, sigma^2 = J C J^T, with C the fit covariance of the
-Re/Im parts of the P-wave production parameters and J a numerical Jacobian.
+Errors: BOOTSTRAP if enough converged replicas exist, else MINUIT.
+  bootstrap: standard deviation over the replicas found (from the fit's own path) in
+      .../fits/<window>_BOOTSTRAP/<cfg name>/boot*/<fit name>.fit
+  for a nominal fit in .../fits/<window>/<cfg name>_YYYYMMDD_HHMMSS/.
+  MINUIT: linear propagation, sigma^2 = J C J^T, with C the fit covariance of the
+  Re/Im parts of the P-wave production parameters and J a numerical Jacobian.
+The CSV's <name>_err columns hold the errors in use (see its error_type column);
+the MINUIT errors are kept in <name>_minuit_err.
 
 Usage (inside the PyAmpTools container):
     python sdme_from_zlm.py twoPS_PWA_allPol.fit
@@ -30,7 +36,10 @@ Assumptions (check against your config):
 """
 
 import argparse
+import glob
 import math
+import os
+import re
 import sys
 
 import numpy as np
@@ -288,6 +297,50 @@ def analyze(fr, reaction=None, verbose=True):
 
 
 # --------------------------------------------------------------------------
+# Bootstrap errors
+# --------------------------------------------------------------------------
+def replica_files(nominal_fit):
+    """(bootstrap folder, replica .fit files) belonging to a nominal fit."""
+    path = os.path.abspath(nominal_fit)
+    folder = os.path.dirname(path)
+    fits = os.path.dirname(os.path.dirname(folder))
+    window = os.path.basename(os.path.dirname(folder))
+    name = re.sub(r"_\d{8}_\d{6}$", "", os.path.basename(folder))
+    # <fit>_3.fit is one random start; <fit>.fit is the best of them
+    fit_name = re.sub(r"_\d+\.fit$", ".fit", os.path.basename(path))
+    root = os.path.join(fits, window + "_BOOTSTRAP", name)
+    return root, sorted(glob.glob(os.path.join(root, "boot*", fit_name)))
+
+
+def bootstrap_errors(FitResults, nominal_fit, reaction=None, min_boot=50):
+    """(errors dict or None, number of converged replicas)."""
+    root, files = replica_files(nominal_fit)
+    rows = []
+    for f in files:
+        try:
+            fr = FitResults(f)
+            if not (fr.valid() and fr.lastMinuitCommandStatus() == 0 and fr.eMatrixStatus() == 3):
+                continue
+            val, _, info = analyze(fr, reaction, verbose=False)
+        except Exception as exc:
+            print("   replica %s unreadable: %s" % (f, exc))
+            continue
+        rows.append((os.path.basename(os.path.dirname(f)), info["lnL"], val))
+
+    n = len(rows)
+    print("\n   bootstrap: %d converged of %d replica fits in %s" % (n, len(files), root))
+    if n < max(min_boot, 2):
+        return None, n
+
+    with open(os.path.join(root, "replica_sdmes.csv"), "w") as fh:
+        fh.write("replica,lnL," + ",".join(OUT_NAMES) + "\n")
+        for rep, lnl, val in rows:
+            fh.write("%s,%.6f," % (rep, lnl) + ",".join("%.6f" % val[k] for k in OUT_NAMES) + "\n")
+    err = {k: float(np.std([val[k] for _, _, val in rows], ddof=1)) for k in OUT_NAMES}
+    return err, n
+
+
+# --------------------------------------------------------------------------
 # Self-test (no AmpTools needed)
 # --------------------------------------------------------------------------
 def hand_formulas(P):
@@ -387,6 +440,9 @@ def main():
     ap.add_argument("--csv", help="write results to this CSV file")
     ap.add_argument("--allow-unconverged", action="store_true",
                     help="keep fits whose MINUIT status != 0 or eMatrix status != 3")
+    ap.add_argument("--min-boot", type=int, default=50,
+                    help="converged replicas needed to use bootstrap errors (default 50)")
+    ap.add_argument("--no-boot", action="store_true", help="always use MINUIT errors")
     ap.add_argument("--selftest", action="store_true", help="run math checks and exit")
     args = ap.parse_args()
 
@@ -422,6 +478,16 @@ def main():
     if args.best:
         results = [min(results, key=lambda r: r[3]["lnL"])]
 
+    # swap in bootstrap errors where there are enough replicas
+    for i, (f, val, err, info) in enumerate(results):
+        info["minuit_err"], info["error_type"], info["n_boot"] = err, "minuit", 0
+        if args.no_boot or len(results) != 1:
+            continue
+        boot, info["n_boot"] = bootstrap_errors(FitResults, f, args.reaction, args.min_boot)
+        if boot is not None:
+            info["error_type"] = "bootstrap"
+            results[i] = (f, val, boot, info)
+
     for f, val, err, info in results:
         print("\n%s   reaction %s   -lnL = %.3f   status %d/%d   S fraction = %.3f"
               % (f, info["reaction"], info["lnL"], info["status"], info["eMatrix"],
@@ -430,16 +496,21 @@ def main():
             print("   P(eps=%+d, m=%+d) = %+.4g %+.4gi   [%s]"
                   % (k[0], k[1], v.real, v.imag, info["names"][k]))
         for n in OUT_NAMES:
-            print("   %-12s = %+.4f +/- %.4f" % (n, val[n], err[n]))
+            print("   %-12s = %+.4f +/- %.4f   (minuit %.4f)"
+                  % (n, val[n], err[n], info["minuit_err"][n]))
+        print("   ERRORS USED: %s (%d replicas)" % (info["error_type"].upper(), info["n_boot"]))
 
     if args.csv:
         with open(args.csv, "w") as fh:
             fh.write("file,lnL,minuit_status,eMatrix_status,S_fraction," +
-                     ",".join("%s,%s_err" % (n, n) for n in OUT_NAMES) + "\n")
+                     ",".join("%s,%s_err" % (n, n) for n in OUT_NAMES) + ",error_type,n_boot," +
+                     ",".join("%s_minuit_err" % n for n in OUT_NAMES) + "\n")
             for f, val, err, info in results:
                 fh.write("%s,%.6f,%d,%d,%.6f," % (f, info["lnL"], info["status"],
                                                   info["eMatrix"], info["S_fraction"]) +
-                         ",".join("%.6f,%.6f" % (val[n], err[n]) for n in OUT_NAMES) + "\n")
+                         ",".join("%.6f,%.6f" % (val[n], err[n]) for n in OUT_NAMES) +
+                         ",%s,%d," % (info["error_type"], info["n_boot"]) +
+                         ",".join("%.6f" % info["minuit_err"][n] for n in OUT_NAMES) + "\n")
         print("\nwrote %s" % args.csv)
 
 

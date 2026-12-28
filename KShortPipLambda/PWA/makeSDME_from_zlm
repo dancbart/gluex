@@ -8,6 +8,7 @@ if [ -z "$1" ]; then
 	echo
 	echo "Each folder holds the randomized restarts (*.fit) for one t-bin."
 	echo "The best converged fit is used; results go to <folder>/sdme_from_zlm.csv"
+	echo "Errors are bootstrap if replicas exist (runFitter_PWA_BOOTSTRAP_ALL.py), else MINUIT."
 	exit 1
 fi
 
@@ -35,6 +36,7 @@ apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$
     cd "'"$WORKDIR"'"; source /etc/bash.bashrc
     for d in "$@"; do
       echo "########## $d"
+      rm -f "$d/sdme_from_zlm.csv"   # never combine a stale CSV from an earlier run
       shopt -s nullglob
       fits=("$d"/*.fit)
       if [ ${#fits[@]} -eq 0 ]; then
@@ -73,7 +75,7 @@ LOG="$PWD/sdme_from_zlm_combined.out"
 ANALYZE="$PWD/sdme_from_zlm_combined_ANALYZE_RESULTS.out"
 sleep 1   # let tee finish writing $LOG
 
-n_good=0; n_ok=0; n_bad=0
+n_good=0; n_ok=0; n_bad=0; n_boot=0
 table=""; details=""
 for d in "$@"; do
   b=$(basename "$d")
@@ -101,6 +103,9 @@ for d in "$@"; do
     lower="$(basename "$bestfile") is $(awk -v k="$kept" -v b="$best" 'BEGIN{printf "%.3f", k-b}') below kept -lnL"
   fi
 
+  errs=$(grep -o "ERRORS USED: .*" <<< "$seg" | head -1 | sed 's/ERRORS USED: //')
+  [[ "$errs" == BOOTSTRAP* ]] && n_boot=$((n_boot+1))
+
   # verdict
   if [[ -z "$kept" ]] || grep -q "FAILED\|no converged fits" <<< "$seg"; then
     verdict="BAD "; why="no usable fit (all restarts failed or script error)"; n_bad=$((n_bad+1))
@@ -114,9 +119,11 @@ for d in "$@"; do
     verdict="OK  "; why="$((total-used)) rejected (Hessian forced pos-def: $e2, approx only: $e1, not computed: $e0; MIGRAD failed: $mf); all on same minimum"
     n_ok=$((n_ok+1))
   fi
-  table+="$(printf '%s  %-45s %2s/%-2s converged | %s' "$verdict" "$b" "$used" "$total" "$why")"$'\n'
+  table+="$(printf '%s  %-45s %2s/%-2s converged | %s' "$verdict" "$b" "$used" "$total" "$why")"
+  table+=" | errors: ${errs:-none}"$'\n'
 
   details+="== $b"$'\n'
+  details+="  errors: ${errs:-none}"$'\n'
   details+="  kept:  -lnL = ${kept:-none}   (MINUIT status/eMatrix status = ${kst:-n/a})"$'\n'
   details+="  rejected: Hessian forced pos-def (eMatrix 2): $e2 | approx only (eMatrix 1): $e1 | not computed (eMatrix 0): $e0 | MIGRAD failed (status!=0): $mf"$'\n'
   details+="  lowest bestMinimum among all restarts:"$'\n'
@@ -133,6 +140,7 @@ fi
 {
   echo "OVERALL: $overall"
   echo "         GOOD: $n_good   OK: $n_ok   BAD: $n_bad"
+  echo "ERRORS : BOOTSTRAP in $n_boot of $nbins bins (MINUIT or none in the rest)"
   echo
   echo "Fit-quality summary   $(date)"
   echo "Run directory: $PWD"
@@ -158,4 +166,5 @@ fi
 } > "$ANALYZE"
 
 echo "OVERALL: $overall"
+echo "ERRORS : BOOTSTRAP in $n_boot of $nbins bins (MINUIT or none in the rest)"
 echo "Fit-quality summary: $ANALYZE"
