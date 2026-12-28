@@ -10,8 +10,11 @@ Lives in .../sdme/ next to bootstrap_sdme.py.  Plain python3 on ifarm, no contai
   python3 bootstrapAll_SDME.py submit -n 100 --dry-run
   python3 bootstrapAll_SDME.py submit -n 100
 
-  # 3) in the morning: write bootstrap_errors.csv into each nominal fit folder
+  # 3) once fits are complete: write bootstrap_errors.csv into each nominal fit folder
   python3 bootstrapAll_SDME.py collect
+    It should end with: wrote bootstrap_errors.csv for ## (e.g. 48) fits.  Look over the used, median ratio and max |shift| columns before trusting the numbers.
+
+  # 4) then run: makdFitPlots_sdme and makeFitPlots_sdme_cosTheta.  All the bootstrapped errors will automatically be used when plotting (i.e. the plotters pull errors from bootstrap error csv files which the above script placed in all the matching fit folders.  It's like magic!)
 """
 import argparse, csv, glob, os, re, statistics, subprocess, sys
 from datetime import datetime

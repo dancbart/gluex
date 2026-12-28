@@ -345,6 +345,14 @@ def angular_plot(hist, pdf_path, key, xtitle, label_text, name, yunit="", first=
     h_data_minus_3D_SB = h_data.Clone(f"h_{name}_data_minus3DSB")
     h_data_minus_3D_SB.Sumw2()
     h_data_minus_3D_SB.Add(h_3D_SB, -1)
+    if key == "phi":
+        for tag, h in (("raw data", h_data), ("sidebands", h_3D_SB), ("subtracted", h_data_minus_3D_SB), ("accepted MC", h_accmc)):
+            n = h.GetNbinsX()
+            neg = sum(h.GetBinContent(i) for i in range(1, n//2 + 1))
+            pos = sum(h.GetBinContent(i) for i in range(n//2 + 1, n + 1))
+            err = sum(h.GetBinError(i)**2 for i in range(1, n + 1))**0.5
+            if pos + neg != 0:
+                print(f"phi asymmetry ({tag}): {(pos-neg)/(pos+neg):+.3f} +- {err/(pos+neg):.3f}")
     h_data_minus_3D_SB.SetLineColor(ROOT.kBlack)
     h_data_minus_3D_SB.SetMarkerStyle(20)
     h_data_minus_3D_SB.SetMarkerSize(0.8)

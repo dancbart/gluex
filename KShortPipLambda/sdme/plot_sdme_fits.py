@@ -180,8 +180,9 @@ def auto_output_name(info, fit_bins, parity=False, ref="mine"):
 
 def ordered_legend(gr, info, overlays, handles):
     """2 columns (TLegend fills row by row): left = Schilling + P-only sets, right = S+P sets."""
-    left  = [(gr, "Schilling SDME fit" + model_suffix(info), "pe")]
-    right = [(ROOT.nullptr, "", "")]          # blank so S+P lines up with P
+    left  = [(gr, "Schilling SDME fit" + " #bf{(bootstrap errors)}", "pe")]
+    # right = [(ROOT.nullptr, "", "")]          # blank so S+P lines up with P
+    right = [(ROOT.nullptr, "PWA errors: MINUIT", "")]          # using this line for note about PWA errors
     for _d, _c, _m, _dx, lbl in overlays:
         if lbl in handles:
             (right if ("S +" in lbl or "S+P" in lbl) else left).append((handles[lbl], lbl, "pe"))
@@ -207,7 +208,7 @@ def info_notes(info):
     return [t, m,
             "Data = data #minus Sidebands (Ks, #Lambda, accidental #gamma)",
             model,
-            "SDMEs acceptance-corrected (accepted-MC normalization)"]
+            "acceptance-corrected (accepted-MC normalization)"]
 
 
 def make_canvas_with_bottompad(name, width, height, info_frac=0.20):
@@ -436,7 +437,7 @@ def parity_asym_plot(fit_bins, info, out_path="plots_sdmeResults/parity_asym.pdf
     # --- overlay series (naive errors from CSVs) ---
     overlays = get_overlays(ref)
 
-    c, pad, info_pad = make_canvas_with_bottompad("c_parity", 1100, 1100, info_frac=0.24)
+    c, pad, info_pad = make_canvas_with_bottompad("c_parity", 1200, 1100, info_frac=0.24)
     pad.SetLeftMargin(0.15); pad.SetRightMargin(0.05)
     pad.SetBottomMargin(0.12); pad.SetTopMargin(0.03)
     pad.cd()
@@ -465,7 +466,6 @@ def parity_asym_plot(fit_bins, info, out_path="plots_sdmeResults/parity_asym.pdf
         gr.SetPoint(j, my_t[j], my_P[j]); gr.SetPointError(j, my_th[j], my_E[j])
     gr.SetMarkerStyle(20); gr.SetMarkerSize(1.0)
     gr.SetMarkerColor(ROOT.kBlack); gr.SetLineColor(ROOT.kBlack); gr.SetLineWidth(2)
-    gr.Draw("P same"); _KEEP.append(gr)
 
     # overlays
     handles = {}
@@ -479,6 +479,7 @@ def parity_asym_plot(fit_bins, info, out_path="plots_sdmeResults/parity_asym.pdf
         go.SetMarkerColor(col); go.SetLineColor(col); go.SetLineWidth(2)
         go.Draw("P same"); _KEEP.append(go); handles[lbl] = go
 
+    gr.Draw("P same"); _KEEP.append(gr)
     pad.RedrawAxis()
 
     items = ordered_legend(gr, info, overlays, handles)
@@ -523,7 +524,7 @@ def sdme_vs_t_plots(fit_bins, info, out_path="plots_sdmeResults/sdme_fit_plots.p
         raise ValueError("No fit bins to plot.")
 
     # 3x3 grid on top, info + legend pad below (like plots_pwa.py)
-    c, grid_pad, info_pad = make_canvas_with_bottompad("c_sdme_vs_t", 1300, 1150, info_frac=0.20)
+    c, grid_pad, info_pad = make_canvas_with_bottompad("c_sdme_vs_t", 1400, 1150, info_frac=0.20)
     grid_pad.Divide(3, 3, 0.001, 0.001)
     overlays = get_overlays(ref)
 
@@ -594,7 +595,6 @@ def sdme_vs_t_plots(fit_bins, info, out_path="plots_sdmeResults/sdme_fit_plots.p
         gr.SetMarkerColor(ROOT.kBlack)
         gr.SetLineColor(ROOT.kBlack)
         gr.SetLineWidth(1)
-        gr.Draw("P same")
 
         for ref_dict, col, mk, dx, _lab in overlays:
             pts = ref_dict.get(name, [])
@@ -613,6 +613,7 @@ def sdme_vs_t_plots(fit_bins, info, out_path="plots_sdmeResults/sdme_fit_plots.p
             _KEEP.append(go)
             legend_handles[_lab] = go   # overwrites each panel; any one works
 
+        gr.Draw("P same")
         # pad.SetFrameLineWidth(1)
         pad.RedrawAxis()   # redraw the frame box/ticks on top of the grid
 
