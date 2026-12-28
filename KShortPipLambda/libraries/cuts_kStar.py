@@ -260,13 +260,6 @@ MC_signalWeights_friendTree   = "CUTWT(KShort,Lambda)"  # no t_cut_name needed h
 MC_thrownCuts                 = "CUT({thrown_t_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN_wide)"
 MC_thrownCuts_cosThetaBins    = "CUT({thrown_t_cut_name},{cosTheta_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN_wide)"
 
-# ----------- USE FOR EVENT SELECTION PLOTS ------------ #
-# Like signalCuts / MC_signalCuts but with selectKSTAR892 included,
-# since event-selection skims are not pre-filtered by the general skim's selectKSTAR892 cut.
-# t-bin cut built dynamically: signalCuts_eventSelection.format(t_cut_name=t_cut_name)
-signalCuts_eventSelection    = "CUT({t_cut_name},rf,KShort,Lambda,selectKSTAR892)"
-MC_signalCuts_eventSelection = "CUT({t_cut_name},rf,KShort,Lambda,selectKSTAR892)"
-
 # ----------- FOR CUT-COMPARISON PLOTS ------------ #
 signalCuts_weights = "CUTWT(rf,KShort,Lambda)"
 baseCuts           = "flightLengthKShort,flightLengthLambda,rejectSigma1385"
