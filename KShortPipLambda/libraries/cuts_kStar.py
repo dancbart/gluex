@@ -26,7 +26,7 @@ Usage:
 """
 
 import ROOT
-
+import os
 
 # =========================================================
 # PARTICLE DEFINITIONS
@@ -153,14 +153,14 @@ def setup(t_bins, event_selection_t_bins):
         1.0)
     ROOT.FSCut.defineCut("Lambda",
         f"abs(MASS({DecayingLambda})-1.115) < 0.010",
-        f"(abs(MASS({DecayingLambda})-1.115 + 0.032875)<0.006875 || abs(MASS({DecayingLambda})-1.115 - 0.032125)<0.006875)",
+        f"(abs(MASS({DecayingLambda})-1.115 + 0.032875)<0.005 || abs(MASS({DecayingLambda})-1.115 - 0.032125)<0.005)",
         1.0)
     ROOT.FSCut.defineCut("selectKSTAR892",
         f"MASS({DecayingKShort},{PiPlus1})>0.80 && MASS({DecayingKShort},{PiPlus1})<1.00")
     ROOT.FSCut.defineCut("selectKSTAR892_wide",
         f"MASS({DecayingKShort},{PiPlus1})>0.64 && MASS({DecayingKShort},{PiPlus1})<1.18")
     ROOT.FSCut.defineCut("rejectSigma1385",
-        f"MASS({DecayingLambda},{PiPlus1})>2.00")
+        f"MASS({DecayingLambda},{PiPlus1})>1.50")
     # Outside Lambda window — used to check for non-Lambda K*'s and understand K* background
     ROOT.FSCut.defineCut("nonLambda", "MASS(1a,1b)>1.14 && MASS(1a,1b)<1.675")
 
@@ -196,7 +196,13 @@ def setup_genmc(t_bins, event_selection_t_bins):
         "abs(MCMASS(1)-1.119)<0.01375",
         "(abs(MCMASS(1)-1.119+0.032875)<0.006875 || abs(MCMASS(1)-1.119-0.032125)<0.006875)",
         1.0)
-    ROOT.FSCut.defineCut("coherentPeakTHROWN", "MCEnPB>8.2 && MCEnPB<8.6")
+    ROOT.FSCut.defineCut(
+        "coherentPeakTHROWN",
+        "("
+        "(Run>=30000 && Run<70000 && MCEnPB>8.2 && MCEnPB<8.8) ||"
+        "(Run>=70000 && Run<=122000 && MCEnPB>8.0 && MCEnPB<8.6) ||"
+        "(Run>=130000 && Run<=139999 && MCEnPB>8.3 && MCEnPB<8.9)"
+        ")")
     ROOT.FSCut.defineCut("selectKSTAR892THROWN", "MCMASS(2,3)>0.80 && MCMASS(2,3)<1.00")
     ROOT.FSCut.defineCut("selectKSTAR892THROWN_wide", "MCMASS(2,3)>0.64 && MCMASS(2,3)<1.18")
     ROOT.FSCut.defineCut("rejectSigma1385THROWN", "MCMASS(1,3)>2.00 && MCMASS(1,3)<4.0")
@@ -235,10 +241,17 @@ KPiSystemCuts_weights = "CUTWT(rf,KShort,Lambda)"
 # These are intermediate files to speed up iteration on signal cuts.
 # Toggle off skim_K892_data_GENERAL_SKIMS() and skim_K892_accmc_GENERAL_SKIMS()
 # safely — t-bin cuts are applied downstream in the signal/sideband loop.
-# --- selectKSTAR892 Mass(0.8, 1.0) GeV cut --- #
-# generalCuts_noT = "CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892)"
-# --- selectKSTAR892_wide Mass(0.64, 1.18) GeV cut --- #
-generalCuts_noT = "CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,flightLengthKShort,flightLengthLambda,rejectSigma1385,selectKSTAR892_wide)"
+
+# K* mass window, chosen at launch: runSKIMS M064118 | M080100
+KSTAR_WINDOWS = {
+    "M064118": ("selectKSTAR892_wide", "selectKSTAR892THROWN_wide"),
+    "M080100": ("selectKSTAR892",      "selectKSTAR892THROWN"),
+}
+KSTAR_WINDOW = os.environ.get("KSTAR_WINDOW", "M064118")
+_KSTAR_RECO, _KSTAR_THROWN = KSTAR_WINDOWS[KSTAR_WINDOW]
+
+generalCuts_noT = ("CUT(bestCombo,chi2DOF,unusedTracks,coherentPeak,targetZ,"
+                   f"flightLengthKShort,flightLengthLambda,rejectSigma1385,{_KSTAR_RECO})")
 
 # Signal / sideband skims: t-bin cut strings built dynamically per bin inside loops.
 # Usage:  signalCuts_t = signalCuts.format(t_cut_name=t_cut_name)
@@ -253,12 +266,13 @@ sidebandWeights_friendTree    = "CUTSBWT(rf,KShort,Lambda)"  # no t_cut_name nee
 MC_signalCuts                 = "CUT({t_cut_name},KShort,Lambda)"
 MC_signalCuts_cosThetaBins    = "CUT({t_cut_name},{cosTheta_cut_name},KShort,Lambda)"
 # MC background skim not used — MC sideband weights applied to signal file via friend tree instead.
-MC_signalWeights_friendTree   = "CUTWT(KShort,Lambda)"  # no t_cut_name needed here
+MC_signalWeights_friendTree   = "CUTWT(KShort,Lambda)"   # = 1 for every event (signal-region skim); kept for tutorial consistency.  # no t_cut_name needed here
+
 
 # MC thrown skim (no RF cut, no signal-cleaning cuts — preserves full phase space for acceptance corrections).
 # Usage:  MC_thrownCuts_t = MC_thrownCuts.format(thrown_t_cut_name=thrown_t_cut_name)
-MC_thrownCuts                 = "CUT({thrown_t_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN_wide)"
-MC_thrownCuts_cosThetaBins    = "CUT({thrown_t_cut_name},{cosTheta_cut_name},coherentPeakTHROWN,selectKSTAR892THROWN_wide)"
+MC_thrownCuts              = f"CUT({{thrown_t_cut_name}},coherentPeakTHROWN,{_KSTAR_THROWN})"
+MC_thrownCuts_cosThetaBins = f"CUT({{thrown_t_cut_name}},{{cosTheta_cut_name}},coherentPeakTHROWN,{_KSTAR_THROWN})"
 
 # ----------- FOR CUT-COMPARISON PLOTS ------------ #
 signalCuts_weights = "CUTWT(rf,KShort,Lambda)"

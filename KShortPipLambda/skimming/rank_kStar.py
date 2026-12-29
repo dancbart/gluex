@@ -6,8 +6,14 @@ One-time preprocessing step. Run BEFORE skim_kStar.py.
 
 Workflow: flatten --> rank (this script) --> skim --> AmpTools
 
-Friend trees are written alongside the flat _sum.root files on /volatile.
 No cuts are applied here; all cuts remain in cuts_kStar.py / skim_kStar.py.
+
+Merged accmc (read by plots_globalCuts.py) was hadd'ed by hand on Dec 23 2026:
+  tree and .HybridChi2Rank friend merged in the same period order.
+  Verified: GetEntries("HybridChi2RankVar != int(1000*Chi2)") == 0 (12,340,168 rows).
+  If either file is ever re-hadd'ed, redo both in the same order and re-run this check.
+  MAIN POINT: must hadd .root trees and .root.HybridChi2Rank sidecars in same order
+  (period-by-period), otherwise the entries are misaligned (and the above text would not = 0)
 """
 
 import sys
@@ -39,8 +45,8 @@ RANK_VAR   = "1000*Chi2"
 
 # ---------------------------------------------------------------------------
 # Data: 4 polarisations
-# Grouping: (Run, Event) uniquely identify a physics event in data.
-# Third variable (EnPB*100000 + RFDeltaT*100) discriminates beam bunches
+# Grouping: (Run, Event, EnPB*100000+RFDeltaT*100) uniquely identify a physics event in data.
+# Third variable 'EnPB*100000+RFDeltaT*100' discriminates beam bunches
 # so that each RF bunch is ranked independently.
 # ---------------------------------------------------------------------------
 def rank_data():
@@ -61,7 +67,7 @@ def rank_data():
 
 # ---------------------------------------------------------------------------
 # Accepted MC (reconstructed): 3 run periods
-# Grouping: (Run, Event, MCPxP2*10000)
+# Grouping: (Run, Event, EnPB*100000+RFDeltaT*100)
 # A third variable is added because Run/Event may not be globally unique
 # across independently generated MC batches.  MCPxP2 (thrown beam 4-momentum
 # x-component) is unique per thrown event and provides that disambiguation.

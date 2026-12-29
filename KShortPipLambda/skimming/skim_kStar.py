@@ -11,6 +11,27 @@ atiSetup.setup(globals(), use_fsroot=True)
 # path to shared libraries
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "libraries"))
 
+
+if len(sys.argv) != 2 or sys.argv[1] not in ("M064118", "M080100"):
+    sys.exit("usage: skim_kStar.py M064118|M080100")
+os.environ["KSTAR_WINDOW"] = sys.argv[1]
+
+from cuts_kStar import (  # noqa: I001
+    ALL_T_BINS, EVENT_SELECTION_T_BINS,
+    ALL_COS_THETA_BINS, COS_THETA_T_BINS,
+    setup, setup_genmc,
+    generalCuts_eventSelection, thrownCuts_eventSelection,
+    KPiSystemCuts, KPiSystemCuts_weights,
+    generalCuts_noT,
+    signalCuts, signalCuts_cosThetaBins,
+    sidebandWeights, sidebandWeights_cosThetaBins, sidebandWeights_friendTree,
+    MC_signalCuts, MC_signalCuts_cosThetaBins, MC_signalWeights_friendTree,
+    MC_thrownCuts, MC_thrownCuts_cosThetaBins,
+)
+
+T_BINS = ALL_T_BINS
+T_BIN_EVENT_SELECTION = EVENT_SELECTION_T_BINS
+
 NT = "ntFSGlueX_100000000_1100"
 
 # ---------------------- inputs (DATA & MC) ---------------------
@@ -31,11 +52,6 @@ FND_THROWN_sp20 = "/volatile/halld/home/dbarton/pipkslamb/mc/spring2020/PS100920
 # =========================================================
 # OUTPUT file locations
 # =========================================================
-# ------ for event selection plots only, not for AmpTools. ------
-baseDir_eventSelection = "/volatile/halld/home/dbarton/pipkslamb/skims/"
-# ------ for AmpTools. Files needed for AmpTools go here. -------
-baseDir = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/"
-
 
 # =========================================================
 # CUT DEFINITIONS
@@ -50,21 +66,15 @@ baseDir = "/work/halld/home/dbarton/gluex/KShortPipLambda/fitSourceFiles/"
 # guaranteeing the cut expressions are identical across both workflows.
 # =========================================================
 
-from cuts_kStar import (  # noqa: I001
-    ALL_T_BINS, EVENT_SELECTION_T_BINS,
-    ALL_COS_THETA_BINS, COS_THETA_T_BINS,
-    setup, setup_genmc,
-    generalCuts_eventSelection, thrownCuts_eventSelection,
-    KPiSystemCuts, KPiSystemCuts_weights,
-    generalCuts_noT,
-    signalCuts, signalCuts_cosThetaBins,
-    sidebandWeights, sidebandWeights_cosThetaBins, sidebandWeights_friendTree,
-    MC_signalCuts, MC_signalCuts_cosThetaBins, MC_signalWeights_friendTree,
-    MC_thrownCuts, MC_thrownCuts_cosThetaBins,
-)
-
-T_BINS = ALL_T_BINS
-T_BIN_EVENT_SELECTION = EVENT_SELECTION_T_BINS
+# ------ for event selection plots only, not for AmpTools. ------
+baseDir_eventSelection = "/volatile/halld/home/dbarton/pipkslamb/skims/"
+# ------ for AmpTools. Files needed for AmpTools go here. -------
+from cuts_kStar import KSTAR_WINDOW
+baseDir = f"/volatile/halld/home/dbarton/pipkslamb/fitSourceFiles_K892_{KSTAR_WINDOW}/"
+print(f"K* window: {KSTAR_WINDOW}  ->  {baseDir}")
+print(f"generalCuts_noT: {generalCuts_noT}")
+os.makedirs(baseDir, exist_ok=True)
+os.makedirs(baseDir_eventSelection, exist_ok=True)
 
 # =========================================================
 # OUTPUT file names — EVENT SELECTION (static, not looped)
@@ -388,13 +398,13 @@ def skim_K892():
     # skim_MONTE_CARLO_EVENT_SELECTION_SKIMS()
     # skim_THROWN_MC_EVENT_SELECTION_SKIMS()
     # skim_DATA_KPI_SYSTEM_SKIMS()
-    # skim_K892_data_GENERAL_SKIMS()
-    # skim_K892_accmc_GENERAL_SKIMS()
-    # skim_K892_data_SIG_BKGND_SKIMS()
+    skim_K892_data_GENERAL_SKIMS()
+    skim_K892_accmc_GENERAL_SKIMS()
+    skim_K892_data_SIG_BKGND_SKIMS()
     skim_K892_data_SIG_BKGND_SKIMS_cosTheta()
-    # skim_K892_accmc()
+    skim_K892_accmc()
     skim_K892_accmc_cosTheta()
-    # skim_K892_genmc()
+    skim_K892_genmc()
     skim_K892_genmc_cosTheta()
 
 if __name__ == "__main__":

@@ -4,18 +4,40 @@ set -euo pipefail
 SIF="/work/halld/home/dbarton/software/PyAmpTools/pyamptools.sif"
 BIND="/volatile/halld/home/dbarton,/cache/halld/home/dbarton,/work/halld/home/dbarton/gluex,/scratch"
 WORKDIR="/work/halld/home/dbarton/gluex/KShortPipLambda/skimming"
-LOGFILE="$WORKDIR/skimLOG.txt"
+usage() {
+    cat <<EOF
+usage: runSKIMS <K* mass window>
+
+  <K* mass window> is the suffix of the output folder fitSourceFiles_K892_<window>/:
+      M064118   wide window   0.64 < M(KS pi+) < 1.18 GeV
+      M080100   narrow window 0.80 < M(KS pi+) < 1.00 GeV
+
+example:  ./runSKIMS M080100
+EOF
+    exit 1
+}
+
+[[ $# -eq 1 ]] || usage
+case "$1" in
+    M064118|M080100) WINDOW="$1" ;;
+    -h|--help|*)     usage ;;
+esac
+LOGFILE="${RUNSKIMS_LOG:-$WORKDIR/logs/runSKIMS_${WINDOW}_$(date +%Y%m%d_%H%M%S).txt}"
 
 # ------------------------------------------------------------
 # If not already running in background, re-launch with nohup
 # ------------------------------------------------------------
 if [[ "${RUNSKIMS_NOHUP:-0}" != "1" ]]; then
+    mkdir -p "$WORKDIR/logs"
+    LOCK="$WORKDIR/logs/runSKIMS.lock"
+    exec 9>"$LOCK"
+    flock -n 9 || { echo "runSKIMS already running -- not starting a second copy"; exit 1; }
+
     echo "Starting runSKIMS in background..."
     echo "Log file: $LOGFILE"
-
-    export RUNSKIMS_NOHUP=1
+    echo "K* window: $WINDOW"
+    export RUNSKIMS_NOHUP=1 RUNSKIMS_LOG="$LOGFILE"
     nohup "$0" "$@" > "$LOGFILE" 2>&1 &
-
     disown
     exit 0
 fi
@@ -29,14 +51,21 @@ echo "Host: $(hostname)"
 echo "Working dir: $WORKDIR"
 echo "=================================================="
 
+status=0
 apptainer exec --contain --writable-tmpfs -B "$BIND" --env BASH_ENV=/dev/null "$SIF" \
-  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 -u skim_kStar.py; sync; sleep 0.1"
-
-status=$?
+  bash -lc "cd '$WORKDIR'; source /etc/bash.bashrc; python3 -u skim_kStar.py '$WINDOW'; rc=\$?; sync; exit \$rc" \
+  || status=$?
 
 echo "=================================================="
 echo "runSKIMS finished: $(date)"
 echo "Exit status: $status"
 echo "=================================================="
+
+# ------------------------------------------------------------
+# Email notification
+# ------------------------------------------------------------
+EMAIL="dbart013@odu.edu"   # change if needed
+if [[ $status -eq 0 ]]; then RESULT="OK"; else RESULT="FAILED (exit $status)"; fi
+tail -n 40 "$LOGFILE" | mail -s "runSKIMS $WINDOW $RESULT on $(hostname)" "$EMAIL" || true
 
 exit $status
