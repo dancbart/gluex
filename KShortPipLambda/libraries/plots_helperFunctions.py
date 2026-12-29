@@ -2,6 +2,7 @@
 import ROOT
 import textwrap
 import math
+from array import array
 
 """
 plots_helperFunctions.py
@@ -936,12 +937,6 @@ def compute_figureOfMerit_kstar_2bw(f, xmin, xmax, bin_width=1.0):
 # Other helper functions
 # ------------------------------------------------------------
 
-# def integral_between(hist, xmin, xmax):
-#     ax = hist.GetXaxis()
-#     bin1 = ax.FindBin(xmin)
-#     bin2 = ax.FindBin(xmax)
-#     return hist.Integral(bin1, bin2)
-
 def integral_between(hist, xmin, xmax):
     ax = hist.GetXaxis()
     bin1 = ax.FindBin(xmin)
@@ -950,33 +945,14 @@ def integral_between(hist, xmin, xmax):
         bin2 -= 1
     return hist.Integral(bin1, bin2)
 
-# def draw_vertical_lines(hist, xs, color=ROOT.kBlue, style=1, width=2):
-#     ymax = hist.GetMaximum()
-#     lines = []
-#     for x in xs:
-#         ln = ROOT.TLine(x, 0.0, x, ymax)
-#         ln.SetLineColor(color)
-#         ln.SetLineStyle(style)
-#         ln.SetLineWidth(width)
-#         ln.Draw("same")
-#         lines.append(keep(ln))
-#     return lines
-
-# frame-aware version of draw_vertical_lines, which uses the pad's y-range instead of the histogram's maximum
-# def draw_vertical_lines(hist, xs, color=ROOT.kBlue, style=1, width=2):
-#     pad = ROOT.gPad
-#     pad.Update()                      # ensure the frame range is computed
-#     ylo = pad.GetUymin()
-#     yhi = pad.GetUymax()
-#     lines = []
-#     for x in xs:
-#         ln = ROOT.TLine(x, ylo, x, yhi)
-#         ln.SetLineColor(color)
-#         ln.SetLineStyle(style)
-#         ln.SetLineWidth(width)
-#         ln.Draw("same")
-#         lines.append(keep(ln))
-#     return lines
+def set_periwinkle_palette(ncont=99):
+    """periwinkle"""
+    stops = array("d", [0.00, 0.50, 1.00])
+    red   = array("d", [0.95, 0.70, 0.45])
+    green = array("d", [0.95, 0.70, 0.45])
+    blue  = array("d", [1.00, 1.00, 1.00])
+    ROOT.TColor.CreateGradientColorTable(len(stops), stops, red, green, blue, ncont)
+    return ncont
 
 # frame-aware version, with log scale support
 def draw_vertical_lines(hist, xs, color=ROOT.kBlue, style=1, width=2):
@@ -1032,3 +1008,4 @@ def fs_get_th2(file_name, expr, bins, cuts):
 
 def draw_mc_same(file_name, expr, bins, cuts):
     ROOT.FSModeHistogram.drawMCComponentsSame(file_name, NT, MODE_STRING, expr, bins, cuts)
+

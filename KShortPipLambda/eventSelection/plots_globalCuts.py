@@ -241,6 +241,7 @@ from plots_helperFunctions import (  # noqa: I001
     fs_get_th1,
     fs_get_th2,
     draw_mc_same,
+    set_periwinkle_palette,
 )
 
 
@@ -268,7 +269,8 @@ def unusedShowerEnergy(pdf_path):
     h1b.SetXTitle("Unused shower energy [GeV]")
     h1b.SetYTitle("Combos")
     h1b.SetLineColor(ROOT.kBlue)
-    h1b.SetFillColor(ROOT.kBlue - 5)
+    h1b.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h1b.SetFillStyle(1001)
 
     integral_data = integral_between(h1, 0.1, 2.5)
     integral_MC_raw = integral_between(h1b, 0.1, 2.5)
@@ -277,9 +279,6 @@ def unusedShowerEnergy(pdf_path):
     else:
         print("WARNING: MC integral is zero, not scaling")
     integral_MC_scaled = integral_between(h1b, 0.1, 2.5)
-
-    h1b.SetMinimum(0.5)
-    h1.SetMinimum(0.5)
 
     h1b.Draw("hist")
     h1.Draw("pE same")
@@ -336,7 +335,8 @@ def unusedTracks(pdf_path):
     h2.SetXTitle("Unused tracks")
     h2.SetYTitle("Combos")
     h2.SetLineColor(ROOT.kBlue)
-    h2.SetFillColor(ROOT.kBlue - 5)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h2.SetFillStyle(1001)
 
     integral_data = integral_between(h1, -1.25, 1.25)
     integral_MC_raw = integral_between(h2, -1.25, 1.25)
@@ -404,8 +404,8 @@ def numberOfCombos(pdf_path):
     hData.SetMarkerColor(ROOT.kBlack)
 
     hData_best.SetLineColor(ROOT.kBlue)
-    hData_best.SetLineWidth(2)
-    hData_best.SetFillColor(ROOT.kBlue - 5)
+    hData_best.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    hData_best.SetFillStyle(1001)
 
     hData.SetMinimum(0.0)
     hData.Draw("pE")
@@ -462,6 +462,7 @@ def RFDeltaT_vs_numberOfCombos(pdf_path):
 
     hData_RFDeltaT_vs_bestCombo.SetXTitle("RFDeltaT [ns]")
     hData_RFDeltaT_vs_bestCombo.SetYTitle("NumCombos per event")
+    hData_RFDeltaT_vs_bestCombo.SetContour(set_periwinkle_palette())
     hData_RFDeltaT_vs_bestCombo.Draw("colz")
 
     draw_info_pad(
@@ -470,7 +471,6 @@ def RFDeltaT_vs_numberOfCombos(pdf_path):
         legend_items=[],
         notes=[
             "All cuts except rf and bestCombo",
-            "(the two plotted axes)",
         ],
         legend_box=(0.38, 0.18, 0.96, 0.84),
         legend_text_size=0.13,
@@ -487,6 +487,7 @@ def RFDeltaT_vs_numberOfCombos(pdf_path):
     )
 
     c.Print(pdf_path)
+    gluex_style()        # restore the default palette for later pages
 
 # ============================================================
 # RFDeltaT  --  effect of the rf (prompt) cut
@@ -527,18 +528,21 @@ def RFDeltaT(pdf_path):
     hNm1.SetXTitle("RFDeltaT [ns]")
     hNm1.SetYTitle("Combos")
     hNm1.SetLineColor(ROOT.kGray + 2)
-    hNm1.SetFillColor(ROOT.kGray)
 
-    hAll.SetLineColor(ROOT.kRed + 1)
-    hAll.SetFillColorAlpha(ROOT.kRed - 4, 0.70)
+    hAll.SetLineColor(ROOT.kBlue)
+    hAll.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    hAll.SetFillStyle(1001)
 
-    hSB.SetLineColor(ROOT.kMagenta + 1)
-    hSB.SetFillColorAlpha(ROOT.kMagenta, 0.55)
+    # hSB.SetLineColor(ROOT.kRed + 1)
+    # hSB.SetFillColorAlpha(ROOT.kRed + 1, 0.55)
     hSB.Scale(RF_SB_SCALE)                    # show the unweighted sideband sample
+    hSB.SetLineColor(ROOT.kRed)
+    hSB.SetFillColorAlpha(ROOT.kRed, 0.40)
+    hSB.SetFillStyle(1001)
 
-    hMC.SetLineColor(ROOT.kBlue)
+    hMC.SetLineColor(ROOT.kBlack)
     hMC.SetLineWidth(2)
-    hMC.SetFillColorAlpha(ROOT.kBlue, 0.40)
+    hMC.SetFillColorAlpha(ROOT.kBlack, 0.50)
     hMC.SetFillStyle(3004)
 
     hNm1.SetMinimum(0.0)
@@ -567,8 +571,8 @@ def RFDeltaT(pdf_path):
         legend_text_size=0.10,
         label_pos=(0.06, 0.90),
         label_size=0.14,
-        notes_start_y=0.30,
-        notes_text_size=0.10,
+        notes_start_y=0.70,
+        notes_text_size=0.12,
         notes_step=0.12,
     )
     draw_notes_pad(
@@ -605,27 +609,29 @@ def productionVertex(pdf_path):
     h1 = fs_get_th1(F, "ProdVz", "(100,40.0,90.0)", C_ex)
     h1.SetXTitle("Production vertex z-position [cm]")
     h1.SetYTitle("Combos")
-    h1.Draw("pE")
 
     h2 = fs_get_th1(F, "ProdVz", "(100,40.0,90.0)", C_all)
     h2.SetXTitle("Production vertex z-position [cm]")
     h2.SetYTitle("Combos")
     h2.SetLineColor(ROOT.kBlue)
-    h2.SetFillColor(ROOT.kBlue - 5)
-    h2.Draw("hist same")
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h2.SetFillStyle(1001)
 
     h3 = fs_get_th1(F_M, "ProdVz", "(100,40.0,90.0)", C_mc)
     h3.SetXTitle("Production vertex z-position [cm]")
     h3.SetYTitle("Combos")
-    h3.SetLineColor(ROOT.kMagenta)
-    h3.SetFillColorAlpha(ROOT.kMagenta, 0.40)
+    h3.SetLineColor(ROOT.kRed)
+    h3.SetFillColorAlpha(ROOT.kRed, 0.40)
+    h3.SetFillStyle(1001)
+
     integral_data = integral_between(h1, 40.0, 90.0)
     integral_MC_raw = integral_between(h3, 40.0, 90.0)
     if integral_MC_raw > 0:
         h3.Scale(integral_data / integral_MC_raw)
+    
+    h2.Draw("hist")
     h3.Draw("hist same")
-
-    draw_vertical_lines(h1, [51.2, 78.8])
+    h1.Draw("pE same")
 
     draw_info_pad(
         p["info_main"],
@@ -704,7 +710,8 @@ def tRange(pdf_path):
     hGenMC.SetXTitle("-t [GeV^{2}]")
     hGenMC.SetYTitle("Combos")
     hGenMC.SetLineColor(ROOT.kBlue)
-    hGenMC.SetFillColor(ROOT.kBlue - 5)
+    hGenMC.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    hGenMC.SetFillStyle(1001)
 
     integral_data = integral_between(hData_effCorr, 0.0, 3.0)
     integral_MC = integral_between(hGenMC, 0.0, 3.0)
@@ -793,7 +800,8 @@ def coherentPeak(pdf_path):
     h2.SetXTitle("E_{beam} [GeV]")
     h2.SetYTitle("Combos")
     h2.SetLineColor(ROOT.kBlue)
-    h2.SetFillColor(ROOT.kBlue - 5)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h2.SetFillStyle(1001)
     h2.Draw("hist same")
 
     draw_vertical_lines(h1, [8.2, 8.8])
@@ -849,7 +857,8 @@ def chi2DOF(pdf_path):
     h2.SetXTitle("#chi^{2}/dof")
     h2.SetYTitle("Combos")
     h2.SetLineColor(ROOT.kBlue)
-    h2.SetFillColor(ROOT.kBlue - 5)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h2.SetFillStyle(1001)
     h2.Draw("hist same")
 
     draw_vertical_lines(h1, [5.0])
@@ -901,7 +910,8 @@ def flightLengthLambda(pdf_path):
     h2.SetXTitle("#Lambda flight length [cm]")
     h2.SetYTitle("Combos")
     h2.SetLineColor(ROOT.kBlue)
-    h2.SetFillColor(ROOT.kBlue - 5)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h2.SetFillStyle(1001)
     h2.Draw("hist same")
 
     draw_info_pad(
@@ -951,7 +961,8 @@ def flightLengthKShort(pdf_path):
     h2.SetXTitle("K_{S} flight length [cm]")
     h2.SetYTitle("Combos")
     h2.SetLineColor(ROOT.kBlue)
-    h2.SetFillColor(ROOT.kBlue - 5)
+    h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    h2.SetFillStyle(1001)
     h2.Draw("hist same")
 
     draw_info_pad(

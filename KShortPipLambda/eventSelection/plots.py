@@ -59,7 +59,8 @@ def main():
         massPlots_KStar_flightLength,
         massPlots_KStar_DATA_and_MC_eventSelectionCuts,
         massPlots_KStar_RF_SIDEBANDS,
-        massPlots_KStar_SIDEBANDS,
+        massPlots_KStar_KS_LAMB_SIDEBANDS,
+        massPlots_KStar_ALL_SIDEBANDS,
 
         massPlots_KStar_FINAL_SELECTION,
         massPlots_KStar_relROOFIT,
@@ -286,6 +287,7 @@ from plots_helperFunctions import (  # noqa: I001
     fs_get_th1,
     fs_get_th2,
     draw_mc_same,
+    set_periwinkle_palette,
 )
 
 
@@ -337,7 +339,7 @@ def massPlots_KShort_flightLength(pdf_path):
         p1=0.3,
         p2=0.0,
     )
-    hData_FLon.SetLineColor(ROOT.kBlue - 3)
+    hData_FLon.SetLineColor(ROOT.kBlue)
     hData_FLon.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hData_FLon.SetFillStyle(1001)
     hData_FLoff.SetLineColor(ROOT.kBlack)
@@ -345,6 +347,7 @@ def massPlots_KShort_flightLength(pdf_path):
     hData_FLoff.SetYTitle("combos / 5 MeV")
     hData_FLoff.Draw("pE")
     hData_FLon.Draw("hist same")
+    hData_FLoff.Draw("pE same")
 
     fit_FLon.SetParLimits(2, 0.0001, 0.01)   # sigma
     fit_FLon.SetParLimits(3, 0.0001, 0.01)   # width
@@ -439,21 +442,21 @@ def massPlots_KShort_sideBands(pdf_path):
     hData.SetXTitle("M(#pi^{+}#pi^{-}) [GeV/c^{2}]")
     hData.SetYTitle("combos / 5 MeV")
     hData.SetLineColor(ROOT.kBlack)
-    hSig.SetLineColor(ROOT.kBlue - 3)
     hSig.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig.SetFillStyle(1001)
-    hSig.SetLineColor(ROOT.kBlack)
+    hSig.SetLineColor(ROOT.kBlue)
 
     hData.Draw("pE")
     hSig.Draw("hist same")
+    hData.Draw("pE same")
 
     xmin, xmax = 0.4976 - 0.03, 0.4976 + 0.03
     integral_ks    = integral_between(hData, xmin, xmax)
     integral_ksSig = integral_between(hSig,  xmin, xmax)
 
     draw_vertical_lines(hData, [xmin, xmax])
-    draw_vertical_lines(hData, [0.4976 + 0.0974 - 0.015, 0.4976 + 0.0974 + 0.015], color=ROOT.kRed)
-    draw_vertical_lines(hData, [0.4976 - 0.1226 - 0.015, 0.4976 - 0.1226 + 0.015], color=ROOT.kRed)
+    draw_vertical_lines(hData, [0.4976 - 0.0974 - 0.015, 0.4976 - 0.0974 + 0.015], color=ROOT.kRed)
+    draw_vertical_lines(hData, [0.4976 + 0.1226 - 0.015, 0.4976 + 0.1226 + 0.015], color=ROOT.kRed)
 
     draw_info_pad(
         p["info_main"],
@@ -499,13 +502,13 @@ def massPlots_KShort_FINAL_SELECTION(pdf_path):
     hData.SetXTitle("M(#pi^{+}#pi^{-}) [GeV/c^{2}]")
     hData.SetYTitle("combos / 5 MeV")
     hData.SetLineColor(ROOT.kBlack)
-    hSig.SetLineColor(ROOT.kBlue - 3)
+    hSig.SetLineColor(ROOT.kBlue)
     hSig.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig.SetFillStyle(1001)
-    hSig.SetLineColor(ROOT.kBlue)
 
     hData.Draw("pE")
     hSig.Draw("hist same")
+    hData.Draw("pE same")
 
     xmin, xmax = 0.4976 - 0.03, 0.4976 + 0.03   # K_S mass 0.4976 +/- 0.03
     integral_ks    = integral_between(hData, xmin, xmax)
@@ -579,18 +582,19 @@ def massPlots_Lambda_flightLength(pdf_path):
         p2=0.0,
     )
 
-    # hData_FLon.SetLineColor(ROOT.kBlue)
-    # hData_FLon.SetFillColor(ROOT.kBlue - 5)
-    hData_FLon.SetLineColor(ROOT.kBlue - 3)
+    fit_FLoff.SetParLimits(2, 0.0001, 0.01)
+    fit_FLoff.SetParLimits(3, 0.0001, 0.01)
+
+    hData_FLon.SetLineColor(ROOT.kBlue)
     hData_FLon.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hData_FLon.SetFillStyle(1001)
-    hData_FLon.SetLineColor(ROOT.kBlue)
     
     hData_FLoff.SetLineColor(ROOT.kBlack)
     hData_FLoff.SetXTitle("M(p #pi^{-}) [GeV/c^{2}]")
     hData_FLoff.SetYTitle("combos / 2 MeV")
     hData_FLoff.Draw("pE")
     hData_FLon.Draw("hist same")
+    hData_FLoff.Draw("pE same")
 
     fit_FLon.SetParLimits(2, 0.0001, 0.01)   # sigma
     fit_FLon.SetParLimits(3, 0.0001, 0.01)   # width
@@ -675,7 +679,7 @@ def massPlots_Lambda_sideBands(pdf_path):
 
     # Plotted: M(p pi-).  Studied: Lambda sideband subtraction.
     FULL = dict(exclude="Lambda")        # full M(p pi-) spectrum
-    SIG  = dict(sub="Lambda")            # Lambda sideband-subtracted
+    SIG  = dict(sub="Lambda")           # Lambda sideband-subtracted
     # BKG = dict(sub="Lambda", sb=True)  # the Lambda sideband sample itself
 
     hData = fs_get_th1(DATA, LAM_MASS, "(90,1.07,1.16)", all_cuts(**FULL))
@@ -684,21 +688,22 @@ def massPlots_Lambda_sideBands(pdf_path):
     hData.SetXTitle("M(p#pi^{-}) [GeV/c^{2}]")
     hData.SetYTitle("combos / 1 MeV")
     hData.SetLineColor(ROOT.kBlack)
-    hSig.SetLineColor(ROOT.kBlue - 3)
+    hSig.SetLineColor(ROOT.kBlue)
     hSig.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig.SetFillStyle(1001)
-    hSig.SetLineColor(ROOT.kBlue)
 
     hData.Draw("pE")
     hSig.Draw("hist same")
+    hData.Draw("pE same")
 
     xmin, xmax = 1.115 - 0.010, 1.115 + 0.010   # Lambda mass 1.115 +/- 0.01
     integral_Lamb    = integral_between(hData, xmin, xmax)
     integral_LambSig = integral_between(hSig,  xmin, xmax)
 
-    draw_vertical_lines(hData, [1.115, xmin, xmax])
-    draw_vertical_lines(hData, [1.115 + 0.032875 - 0.006875, 1.115 + 0.032875 + 0.006875], color=ROOT.kRed)
-    draw_vertical_lines(hData, [1.115 - 0.032125 - 0.006875, 1.115 - 0.032125 + 0.006875], color=ROOT.kRed)
+    draw_vertical_lines(hData, [1.115], style=2)  # Lambda cut centre (PDG nominal Lambda mass -- slightly to left of this "GlueX reconstructed" Lambda)
+    draw_vertical_lines(hData, [1.115 - 0.010, 1.115 + 0.010]) # signal window
+    draw_vertical_lines(hData, [1.115 - 0.032875 - 0.005, 1.115 - 0.032875 + 0.005], color=ROOT.kRed)  # left sideband
+    draw_vertical_lines(hData, [1.115 + 0.032125 - 0.005, 1.115 + 0.032125 + 0.005], color=ROOT.kRed)  # right sideband
 
     draw_info_pad(
         p["info_main"],
@@ -744,13 +749,13 @@ def massPlots_Lambda_FINAL_SELECTION(pdf_path):
     hData.SetXTitle("M(p #pi^{-}) [GeV/c^{2}]")
     hData.SetYTitle("combos / 1 MeV")
     hData.SetLineColor(ROOT.kBlack)
-    hSig.SetLineColor(ROOT.kBlue - 3)
+    hSig.SetLineColor(ROOT.kBlue)
     hSig.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig.SetFillStyle(1001)
-    hSig.SetLineColor(ROOT.kBlue)
 
     hData.Draw("pE")
     hSig.Draw("hist same")
+    hData.Draw("pE same")
 
     xmin, xmax = 1.115 - 0.010, 1.115 + 0.010
     integral_lam    = integral_between(hData, xmin, xmax)
@@ -805,12 +810,14 @@ def massPlots_lambdaPiBackground2D(pdf_path):
     )
     h2.SetXTitle("M(#Lambda#pi^{+}) [GeV/c^{2}]")
     h2.SetYTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
+    h2.SetContour(set_periwinkle_palette())
+    h2.SetMinimum(0.0)          # sub="all" can leave negative bins; keep them white
     h2.Draw("colz")
 
-    # vertical line at x = 2.0: the Sigma(1385) veto
+    # vertical line at x = 1.5: the Sigma(1385) veto
     ylo = h2.GetYaxis().GetXmin()
     yhi = h2.GetYaxis().GetXmax()
-    cutLine = ROOT.TLine(2.0, ylo, 2.0, yhi)
+    cutLine = ROOT.TLine(1.5, ylo, 1.5, yhi)
     cutLine.SetLineColor(ROOT.kRed)
     cutLine.SetLineWidth(2)
     cutLine.Draw("same")
@@ -826,7 +833,7 @@ def massPlots_lambdaPiBackground2D(pdf_path):
         label_pos=(0.06, 0.90),
         label_size=0.12,
         notes_start_y=0.68,
-        notes_text_size=0.12,
+        notes_text_size=0.16,
         notes_step=0.12,
     )
     draw_notes_pad(
@@ -836,6 +843,7 @@ def massPlots_lambdaPiBackground2D(pdf_path):
     )
 
     c.Print(pdf_path)
+    gluex_style()
 
 
 # ------------------------------------------------------------
@@ -856,14 +864,16 @@ def massPlots_lambdaPiBackground1D(pdf_path):
     h1.SetYTitle("combos")
     h1.SetMinimum(0.0)
     h1.SetLineColor(ROOT.kBlack)
-    h1.Draw("pE")
 
     SPEC_sigmaCut = dict(t="tRange0125", sub="all")
     h2 = fs_get_th1(DATA, LAMPI_MASS, "(80,1.20,3.60)", all_cuts(**SPEC_sigmaCut))
-    h2.SetLineColor(ROOT.kBlue - 3)
+    h2.SetLineColor(ROOT.kBlue)
     h2.SetFillColorAlpha(ROOT.kBlue, 0.30)
     h2.SetFillStyle(1001)
+
+    h1.Draw("pE")
     h2.Draw("hist same")
+    h1.Draw("pE same")
 
     draw_info_pad(
         p["info_main"],
@@ -872,18 +882,18 @@ def massPlots_lambdaPiBackground1D(pdf_path):
             (h1, "Data", "pE"),
             (h2, "Data w/#Sigma(1385) veto", "f"),
             ],
-        notes=["#Sigma(1385) veto: 2.0 < M(#Lambda#pi^{+})"],
+        notes=["#Sigma(1385) veto: 1.5 < M(#Lambda#pi^{+})"],
         legend_box=(0.48, 0.22, 0.96, 0.84),
-        legend_text_size=0.10,
+        legend_text_size=0.14,
         label_pos=(0.06, 0.90),
         label_size=0.12,
         notes_start_y=0.68,
-        notes_text_size=0.16,
+        notes_text_size=0.18,
         notes_step=0.12,
     )
     draw_notes_pad(
         p["info_notes"],
-        notes=cut_notes(("Data", SPEC)),
+        notes=cut_notes(("Data", SPEC), ("Data w/ veto", SPEC_sigmaCut)),
         **NOTES_PAD,
     )
 
@@ -929,26 +939,25 @@ def massPlots_KStar_unusedEnergyStudy(pdf_path):
     BINS = "(60,0.5,2.0)"
 
     # Plotted: M(K_S pi+) -> K* window off.  Studied: an extra unused-shower-energy cut.
-    S1 = dict(exclude="selectKSTAR892_wide", sub="all")
-    S2 = dict(exclude="selectKSTAR892_wide", sub="all", extra="unusedE")
+    S1 = dict(exclude="selectKSTAR892_wide", t="tRange0125", sub="all")
+    S2 = dict(exclude="selectKSTAR892_wide", t="tRange0125", sub="all", extra="unusedE")
 
     hSig1 = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**S1))
     hSig2 = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**S2))
 
     hSig1.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
     hSig1.SetYTitle("combos / 25 MeV")
-    hSig1.SetLineColor(ROOT.kBlue - 3)
+    hSig1.SetLineColor(ROOT.kBlue)
     hSig1.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig1.SetFillStyle(1001)
-    hSig1.SetLineColor(ROOT.kBlue)
     hSig2.SetLineColor(ROOT.kBlack)
 
     hSig1.SetMinimum(0.0)
     hSig1.Draw("hist")
     hSig2.Draw("pE same")
 
-    integral_kStarSig1 = integral_between(hSig1, 0.64, 1.18)
-    integral_kStarSig2 = integral_between(hSig2, 0.64, 1.18)
+    integral_kStarSig1 = integral_between(hSig1, 0.5, 2.00)
+    integral_kStarSig2 = integral_between(hSig2, 0.5, 2.00)
 
     fit1_kstar = _fit_kstar_2voigt(hSig1, amp2=200.0)
     fit2_kstar = _fit_kstar_2voigt(hSig2, amp2=400.0)
@@ -969,7 +978,7 @@ def massPlots_KStar_unusedEnergyStudy(pdf_path):
         file_label(DATA),
         legend_items=[
             (hSig1, "M(Ks #pi^{+}) Sig1 (no unused shower Int: " f"{integral_kStarSig1:.0f})", "f"),
-            (hSig2, "M(Ks #pi^{+}) Sig2 (w/unused shower Int: " f"{integral_kStarSig2:.0f})", "l"),
+            (hSig2, "M(Ks #pi^{+}) Sig2 (w/unused shower Int: " f"{integral_kStarSig2:.0f})", "pE"),
         ],
         notes=[
             (0.08, "Unused Shower Energy Study"),
@@ -1010,10 +1019,10 @@ def massPlots_KStar_flightLength(pdf_path):
     p["plot"].cd()
 
     # Plotted: M(K_S pi+) -> K* window always off.  Studied: the two flight-length cuts.
-    S1 = dict(exclude={"selectKSTAR892_wide", "flightLengthKShort", "flightLengthLambda"}, sub="all")  # no FL
-    S2 = dict(exclude={"selectKSTAR892_wide", "flightLengthLambda"}, sub="all")                        # Ks FL only
-    S3 = dict(exclude={"selectKSTAR892_wide", "flightLengthKShort"}, sub="all")                        # Lambda FL only
-    S4 = dict(exclude={"selectKSTAR892_wide"}, sub="all")                                              # both FL
+    S1 = dict(exclude={"selectKSTAR892_wide", "flightLengthKShort", "flightLengthLambda"}, t="tRange0125", sub="all")  # no FL
+    S2 = dict(exclude={"selectKSTAR892_wide", "flightLengthLambda"}, t="tRange0125", sub="all")                        # Ks FL only
+    S3 = dict(exclude={"selectKSTAR892_wide", "flightLengthKShort"}, t="tRange0125", sub="all")                        # Lambda FL only
+    S4 = dict(exclude={"selectKSTAR892_wide"}, t="tRange0125", sub="all")                                              # both FL
 
     hSig1 = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**S1))
     hSig2 = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**S2))
@@ -1027,20 +1036,19 @@ def massPlots_KStar_flightLength(pdf_path):
     hSig1.SetLineColor(ROOT.kBlack)
     hSig2.SetLineColor(ROOT.kMagenta)
     hSig3.SetLineColor(ROOT.kGreen - 2)
-    hSig4.SetLineColor(ROOT.kBlue - 3)
+    hSig4.SetLineColor(ROOT.kBlue)
     hSig4.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig4.SetFillStyle(1001)
-    hSig4.SetLineColor(ROOT.kBlue)
 
     hSig1.Draw("hist")
     hSig2.Draw("hist same")
     hSig3.Draw("hist same")
     hSig4.Draw("hist same")
 
-    integral_kStarSig1 = integral_between(hSig1, 0.64, 1.18)
-    integral_kStarSig2 = integral_between(hSig2, 0.64, 1.18)
-    integral_kStarSig3 = integral_between(hSig3, 0.64, 1.18)
-    integral_kStarSig4 = integral_between(hSig4, 0.64, 1.18)
+    integral_kStarSig1 = integral_between(hSig1, 0.5, 2.00)
+    integral_kStarSig2 = integral_between(hSig2, 0.5, 2.00)
+    integral_kStarSig3 = integral_between(hSig3, 0.5, 2.00)
+    integral_kStarSig4 = integral_between(hSig4, 0.5, 2.00)
 
     # ----- Fitting (fits are computed for the FOM numbers; not drawn)
     fit1_kstar = _fit_kstar_2voigt(hSig1, amp2=200.0)
@@ -1125,7 +1133,7 @@ def massPlots_KStar_DATA_and_MC_eventSelectionCuts(pdf_path):
     hData.SetLineColor(ROOT.kBlack)
     hData.SetMinimum(0.0)
 
-    hMC.SetLineColor(ROOT.kBlue - 3)
+    hMC.SetLineColor(ROOT.kBlue)
     hMC.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hMC.SetFillStyle(1001)
     hMC.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
@@ -1137,6 +1145,7 @@ def massPlots_KStar_DATA_and_MC_eventSelectionCuts(pdf_path):
 
     hData.Draw("pE")
     hMC.Draw("hist E same")
+    hData.Draw("pE same")
 
     # draw_vertical_lines(hData, [0.50, 2.00])
 
@@ -1206,9 +1215,9 @@ def massPlots_KStar_RF_SIDEBANDS(pdf_path):
     hSig_totalFit.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig_totalFit.SetFillStyle(1001)
     
-    hBkg.SetLineColor(ROOT.kMagenta)
-    hBkg.SetFillColorAlpha(ROOT.kMagenta, 0.40)
-    hBkg.SetFillStyle(1001)
+    hBkg.SetLineColor(ROOT.kRed)
+    hBkg.SetFillColorAlpha(ROOT.kRed, 0.40)
+    hBkg.SetFillStyle(3004)
 
     hData.Draw("pE")
     hSig_totalFit.Draw("hist same")
@@ -1252,9 +1261,89 @@ def massPlots_KStar_RF_SIDEBANDS(pdf_path):
     c.Print(pdf_path)
 
 # ------------------------------------------------------------
-# KSTAR MASS PLOTS -- SIDEBANDS
+# KSTAR MASS PLOTS -- K_S AND LAMBDA SIDEBANDS
 # ------------------------------------------------------------
-def massPlots_KStar_SIDEBANDS(pdf_path):
+def massPlots_KStar_KS_LAMB_SIDEBANDS(pdf_path):
+    c = ROOT.TCanvas("c_kstar_v0_sidebands", "c_kstar_v0_sidebands", 1000, 1300)
+    keep(c)
+
+    panels = make_panel_grid(c, ncols=1, nrows=1, info_frac=0.36)
+    p = panels[0]
+    p["plot"].cd()
+    BINS = "(60,0.5,2.0)"
+    INTEGRAL_LOW = 0.5
+    INTEGRAL_HIGH = 2.0
+
+    # Plotted: M(K_S pi+) -> K* window off.  Studied: K_S and Lambda sidebands only (rf stays a hard prompt cut).
+    COMMON = dict(exclude={"selectKSTAR892_wide", "flightLengthKShort", "flightLengthLambda"},
+                  t="tRange0125")
+    V0  = ("KShort", "Lambda")
+    RAW = dict(COMMON)                      # K_S & Lambda signal windows, raw
+    SIG = dict(COMMON, sub=V0)              # K_S & Lambda sideband-subtracted
+    BKG = dict(COMMON, sub=V0, sb=True)     # K_S x Lambda sideband sample itself
+
+    hData = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**RAW))
+    hSig  = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**SIG))
+    hBkg  = fs_get_th1(DATA, KPI_MASS, BINS, all_cuts(**BKG))
+
+    hData.SetXTitle("M(K_{S}#pi^{+}) [GeV/c^{2}]")
+    hData.SetYTitle("combos / 25 MeV")
+    hData.SetLineColor(ROOT.kBlack)
+
+    hSig_totalFit = hSig.Clone("hSig_totalFit_v0"); keep(hSig_totalFit)
+    hSig_totalFit.Add(hBkg)
+    hSig_totalFit.SetLineColor(ROOT.kBlue)
+    hSig_totalFit.SetFillColorAlpha(ROOT.kBlue, 0.30)
+    hSig_totalFit.SetFillStyle(1001)
+
+    hBkg.SetLineColor(ROOT.kRed)
+    hBkg.SetFillColorAlpha(ROOT.kRed, 0.40)
+    hBkg.SetFillStyle(3004)
+
+    hData.Draw("pE")
+    hSig_totalFit.Draw("hist same")
+    hBkg.Draw("hist same")
+    hData.Draw("pE same")  # draw data again so points show up
+
+    integral_hData = integral_between(hData, INTEGRAL_LOW, INTEGRAL_HIGH)
+    integral_hSig  = integral_between(hSig,  INTEGRAL_LOW, INTEGRAL_HIGH)
+    integral_hBkg  = integral_between(hBkg,  INTEGRAL_LOW, INTEGRAL_HIGH)
+
+    p["plot"].Modified()
+    p["plot"].Update()
+
+    draw_info_pad(
+        p["info_main"],
+        file_label(DATA) + " #bf{#it{minus}} K_{S} & #Lambda sideband study",
+        legend_items=[
+            (hData,         f"M(Ks #pi^{{+}}) Data {integral_hData:.0f}", "pE"),
+            (hSig_totalFit, f"M(Ks #pi^{{+}}) Signal {integral_hSig:.0f}", "f"),
+            (hBkg,          f"M(Ks #pi^{{+}}) K_{{S}} & #Lambda sidebands {integral_hBkg:.0f}", "f"),
+        ],
+        notes=[
+            (0.08, "#bf{Stacked histograms}"),
+            (0.12, "K_{S} #times #Lambda mass sidebands"),
+        ],
+        legend_box=(0.48, 0.18, 0.96, 0.84),
+        legend_text_size=0.10,
+        label_pos=(0.06, 0.90),
+        label_size=0.10,
+        notes_start_y=0.78,
+        notes_text_size=0.12,
+        notes_step=0.15,
+    )
+    draw_notes_pad(
+        p["info_notes"],
+        notes=cut_notes(("Data", RAW), ("Signal", SIG), ("Bkg", BKG)),
+        **NOTES_PAD,
+    )
+
+    c.Print(pdf_path)
+
+# ------------------------------------------------------------
+# KSTAR MASS PLOTS -- ALL SIDEBANDS!!!
+# ------------------------------------------------------------
+def massPlots_KStar_ALL_SIDEBANDS(pdf_path):
     c = ROOT.TCanvas("c_kstar_sidebands", "c_kstar_sidebands", 1000, 1300)
     keep(c)
 
@@ -1356,7 +1445,7 @@ def massPlots_KStar_FINAL_SELECTION(pdf_path):
     hSig.SetYTitle("combos / 25 MeV")
     hSig.SetLineColor(ROOT.kBlack)
 
-    hSig_kStar.SetLineColor(ROOT.kBlue - 3)
+    hSig_kStar.SetLineColor(ROOT.kBlue)
     hSig_kStar.SetFillColorAlpha(ROOT.kBlue, 0.30)
     hSig_kStar.SetFillStyle(1001)
 
@@ -1557,11 +1646,9 @@ def massPlots_KStar_relROOFIT(pdf_path):
 
 
 
-
 # ------------------------------------------------------------
 # ANGULAR PLOTS
 # ------------------------------------------------------------
-
 
 
 # ------- cosThetaProduction Event Selection plot --------
@@ -1582,7 +1669,7 @@ def cosThetaProduction_kStar_eventSelectionSkim(pdf_path):
 
     D = dict(exclude="selectKSTAR892_wide", t="tRange0125", sub="all")
     M = dict(D, mc=True)
-    THROWN_CUTS = "CUT()"
+    THROWN_CUTS = "CUT(tRangeTHROWN0125)"
 
     h1 = fs_get_th1(DATA,   COSTHETA_PROD,        BINS, all_cuts(**D))
     h2 = fs_get_th1(MC,     COSTHETA_PROD,        BINS, all_cuts(**M))
@@ -1602,7 +1689,7 @@ def cosThetaProduction_kStar_eventSelectionSkim(pdf_path):
     h1.SetMarkerStyle(20); h1.SetMarkerColor(ROOT.kBlack); h1.SetMarkerSize(0.8)
     h1.SetMinimum(0.0)
 
-    h2.SetLineColor(ROOT.kBlue - 3)
+    h2.SetLineColor(ROOT.kBlue)
     h2.SetFillColorAlpha(ROOT.kBlue, 0.30); h2.SetFillStyle(1001)
     if integral_MC > 0:
         h2.Scale(integral_data / integral_MC)
@@ -1612,6 +1699,7 @@ def cosThetaProduction_kStar_eventSelectionSkim(pdf_path):
     if integral_MC_THROWN > 0:
         h3.Scale(integral_data / integral_MC_THROWN)
 
+    h2.SetMinimum(0.0)
     h2.Draw("hist E")
     h3.Draw("hist E same")
     h1.Draw("pE same")
@@ -1672,12 +1760,14 @@ def cosTheta_vs_lambdaPi_eventSelection(pdf_path):
     h.SetYTitle("cos#theta_{Helicity}(K_{S})")
     h.GetXaxis().SetNdivisions(505)
     h.SetMinimum(0.0)
+    h.SetContour(set_periwinkle_palette())
     h.Draw("colz")
 
     draw_info_pad(
         p["info_main"],
         file_label(DATA) + "#bf{ (Not acceptance-corrected)}",
-        legend_items=[(h, "Event Selection skim", "colz")],
+        # legend_items=[(h, "Event Selection skim", "f")],
+        legend_items=[],
         notes=[],
         legend_box=(0.55, 0.32, 0.95, 0.80),
         legend_text_size=0.16,
